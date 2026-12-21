@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Artificial Intelligence &amp; Machine Learning — Chapter 6 Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL Master Notes Shell
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#f8faff; --ink:#17233c; --muted:#66728a;
+  --line:#dfe5f0; --navy:#101a33; --navy2:#182748; --blue:#4263eb; --cyan:#25a6b8;
+  --coral:#e76f51; --green:#23856d; --gold:#a86b16; --shadow:0 12px 32px rgba(21,37,71,.08);
+  --code:#111b31; --codeink:#e5efff; --quote:#eef4ff; --tablehead:#eaf0ff;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526; --panel:#151f34; --panel2:#1a2740; --ink:#edf2ff; --muted:#a7b3ca;
+  --line:#2c3a56; --navy:#080f1e; --navy2:#121e35; --blue:#91a6ff; --cyan:#62d1dc;
+  --coral:#ff9a7d; --green:#67c8a9; --gold:#f1bd68; --shadow:0 12px 32px rgba(0,0,0,.22);
+  --code:#080f1e; --codeink:#e5efff; --quote:#1b2a46; --tablehead:#202f4e;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em;
+  background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:1px 6px;color:var(--blue);
+}
+pre{
+  position:relative;background:var(--code);color:var(--codeink);
+  border:1px solid var(--line);border-radius:12px;padding:15px 18px;
+  overflow-x:auto;font:12.5px/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;
+  margin:12px 0 16px;white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:8px;right:8px;background:#223354;color:#e5efff;
+  border:1px solid #3c5482;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+
+/* Progress Bar & Sticky Topbar */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:40px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:14px;display:grid;place-items:center;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:8px 54px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* 2-Column Layout & Sidebar */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:272px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:5.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:30px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1040px}
+
+/* Hero Banner */
+.hero{
+  background:linear-gradient(125deg,#101a33 0%,#182748 52%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"AI";position:absolute;right:24px;bottom:-44px;font-size:185px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.1;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);border-radius:999px;color:#edf6ff;
+}
+
+/* Chapter Cards */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:15px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:16px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:10px 24px 24px}
+.chapter-body h3{font-size:17.5px;margin:20px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:5px}
+.chapter-body h3:first-child{margin-top:8px}
+.chapter-body h4{font-size:14.5px;margin:14px 0 6px;color:var(--blue)}
+.chapter-body p{margin:8px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* Semantic Callout Boxes */
+.def-box,.analogy-box,.formula-box,.example-box,.trap-box{
+  margin:13px 0;padding:12px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.analogy-box{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula-box{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.trap-box{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.example-box{
+  border-left-color:var(--blue);background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] .analogy-box{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .trap-box{background:rgba(255,154,125,.11)}
+.box-lbl{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:5px;color:#fff;background:var(--blue);
+}
+.analogy-box .box-lbl{background:var(--gold)}
+.formula-box .box-lbl{background:var(--green)}
+.trap-box .box-lbl{background:var(--coral)}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* Grids, Tables & SVGs */
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:10px 0}
+.mini-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.2px;
+}
+.mini-card strong{display:block;color:var(--blue);margin-bottom:4px}
+.table-wrap{overflow-x:auto;margin:11px 0 16px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.svg-wrap{
+  margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);text-align:center;
+}
+.svg-wrap svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* GA Bit Blocks */
+.bit-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;font-family:ui-monospace,monospace;font-size:13px;font-weight:800}
+.bit-p1{background:var(--blue);color:#fff;padding:3px 9px;border-radius:6px}
+.bit-p2{background:var(--coral);color:#fff;padding:3px 9px;border-radius:6px}
+
+/* Calculators */
+.calc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.calc-tab{
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+.calc-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.calc-panel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.calc-panel.active{display:block}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.calc-field input{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;overflow-x:auto;
+}
+.metric-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}
+.m-bar-card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.m-bar-track{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:4px}
+.m-bar-fill{height:100%;border-radius:999px}
+
+/* Practice Lab (50 MCQs) */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;margin:8px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard span.hl{color:var(--blue)}.quiz-scoreboard span.ok{color:var(--green)}.quiz-scoreboard span.bad{color:var(--coral)}
+.quiz-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.q-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel);margin-bottom:11px}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;color:#fff;background:var(--blue)}
+.q-id.bonus{background:var(--gold)}
+.q-topic{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.q-text{font-weight:700;font-size:14px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.q-toggle{
+  margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--blue);
+  border-radius:7px;padding:4px 10px;font-size:11.8px;font-weight:700;
+}
+.explanation{
+  display:none;margin-top:9px;padding:11px 14px;border-radius:10px;
+  background:rgba(35,133,109,.08);border-left:4px solid var(--green);font-size:13px;line-height:1.58;
+}
+.explanation.show{display:block}
+.exp-wrong{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink);font-size:12.5px}
+
+/* Checklist */
+.chk-bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.chk-track{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.chk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:232px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}.hero::after{font-size:115px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}.chapter-body{padding:8px 14px 20px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:9.8pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.calc-tabs,.calc-grid,.quiz-controls,.q-toggle,.footer,.hero-tags,#sec-calcs{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 10px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:5px 0}
+  .def-box,.analogy-box,.formula-box,.example-box,.trap-box,.svg-wrap,.table-wrap,pre,.q-card{break-inside:avoid}
+  .explanation{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">AI</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 6 · AI &amp; Machine Learning</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search A*, Bayes, ID3, HMM, SVM, PAC…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand all</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Chapter Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete Beginner-Friendly Notes · Chapter 6</div>
+      <h1>Artificial Intelligence &amp; Machine Learning</h1>
+      <p>Search &amp; A*, game trees, logic &amp; frames, Bayes &amp; fuzzy uncertainty, ML &amp; evaluation, PAC learning, decision trees, HMMs, neural networks, SVMs, genetic algorithms &amp; boosting — sab kuch bilkul simple Hinglish mein.</p>
+      <div class="hero-tags">
+        <span>14 sections</span>
+        <span>17 worked examples</span>
+        <span>10 SVG diagrams</span>
+        <span>4 live calculators</span>
+        <span>50 interactive MCQs</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Chapter Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- 6.1 WHAT IS AI? -->
+      <details class="chapter" id="sec-6-1" data-num="6.1" open>
+        <summary><span class="ch-badge">6.1</span> What Is Artificial Intelligence? &amp; Intelligent Agents</summary>
+        <div class="chapter-body">
+          <div class="def-box">
+            <span class="box-lbl">Learning Objectives</span>
+            <ul>
+              <li>Represent problems as state spaces and apply uninformed, heuristic &amp; adversarial search;</li>
+              <li>Use propositional &amp; first-order logic, rules, frames &amp; semantic networks;</li>
+              <li>Handle uncertainty with Bayes' theorem, belief functions, certainty factors &amp; fuzzy sets;</li>
+              <li>Explain learnability, PAC learning &amp; the main approaches to machine learning;</li>
+              <li>Apply decision trees, Bayesian learning, HMMs, neural networks, SVMs, GAs &amp; boosting;</li>
+              <li>Evaluate classifiers using accuracy, precision and recall.</li>
+            </ul>
+          </div>
+          <p><strong>AI (Artificial Intelligence)</strong> computers ko aise kaam karne layak banata hai jinke liye insaan ko intelligence chahiye (language, face recognition, theorem proving, route planning, games, learning). Term coined by <strong>John McCarthy</strong> at the <strong>Dartmouth Conference (1956)</strong>. Earlier, <strong>Alan Turing (1950)</strong> proposed the <strong>Turing Test</strong>: agar ek text-only human questioner machine aur insaan mein reliably farq na kar paye, toh machine intelligent hai.</p>
+          <div class="two-col">
+            <div class="mini-card"><strong>Traditional Programming</strong><code>Rules + Data → Answers</code><br>Programmer saare rules khud likhta hai.</div>
+            <div class="mini-card"><strong>Machine Learning (ML)</strong><code>Data + Answers → Rules</code><br>Computer data se khud rules seekhta hai; <strong>Deep Learning</strong> = multi-layer neural networks.</div>
+          </div>
+
+          <!-- SVG 1: Figure 6.1 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 6.1 AI contains ML contains DL">
+              <g font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">
+                <ellipse cx="220" cy="92" rx="190" ry="80" fill="var(--quote)" stroke="var(--blue)" stroke-width="2"/>
+                <text x="115" y="44" font-size="13" fill="var(--blue)">AI</text>
+                <ellipse cx="245" cy="100" rx="132" ry="56" fill="var(--panel)" stroke="var(--green)" stroke-width="2"/>
+                <text x="200" y="72" font-size="12" fill="var(--green)">Machine Learning</text>
+                <ellipse cx="272" cy="112" rx="74" ry="30" fill="rgba(231,111,81,.16)" stroke="var(--coral)" stroke-width="2"/>
+                <text x="272" y="116" font-size="11.5" fill="var(--coral)">Deep Learning</text>
+
+                <!-- Mini pipeline -->
+                <rect x="448" y="34" width="232" height="50" rx="9" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="564" y="54" font-size="10.5" fill="var(--blue)">Traditional Programming</text>
+                <text x="564" y="72" font-size="10.5" fill="var(--ink)">Rules + Data → Answers</text>
+                <rect x="448" y="102" width="232" height="50" rx="9" fill="var(--quote)" stroke="var(--green)" stroke-width="1.5"/>
+                <text x="564" y="122" font-size="10.5" fill="var(--green)">Machine Learning</text>
+                <text x="564" y="140" font-size="10.5" fill="var(--ink)">Data + Answers → Rules</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 1 (Figure 6.1) — AI ⊃ Machine Learning ⊃ Deep Learning &amp; Traditional vs ML paradigm.</div>
+          </div>
+
+          <h3>6.1.1 Intelligent Agents &amp; PEAS</h3>
+          <p>Agent apne environment ko <strong>sensors</strong> se perceive karta hai aur <strong>actuators</strong> se act karta hai.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>PEAS Letter</th><th>Meaning</th><th>Self-Driving Car Example</th></tr></thead>
+              <tbody>
+                <tr><td><strong>P</strong></td><td>Performance measure</td><td>Safe, fast, legal, comfortable trip</td></tr>
+                <tr><td><strong>E</strong></td><td>Environment</td><td>Roads, traffic, pedestrians, weather</td></tr>
+                <tr><td><strong>A</strong></td><td>Actuators</td><td>Steering, accelerator, brakes, horn</td></tr>
+                <tr><td><strong>S</strong></td><td>Sensors</td><td>Cameras, radar, LiDAR, GPS, speedometer</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>6 Environment Pairs:</strong> Fully/Partially observable · Deterministic/Stochastic · Episodic/Sequential · Static/Dynamic · Discrete/Continuous · Single-/Multi-agent.</p>
+          <p><strong>5 Agent Types (Simple → Smart):</strong> Simple reflex (condition-action rules) → Model-based reflex (internal state) → Goal-based → Utility-based (maximises "happiness") → Learning agent.</p>
+        </div>
+      </details>
+
+      <!-- 6.2 SEARCH -->
+      <details class="chapter" id="sec-6-2" data-num="6.2" open>
+        <summary><span class="ch-badge">6.2</span> Problem Solving by Search, A*, Games &amp; CSP</summary>
+        <div class="chapter-body">
+          <h3>6.2.1 State-Space Representation</h3>
+          <p>5 components: <strong>states, initial state, actions/operators, goal test, path cost</strong>. Other paradigms: problem reduction (<strong>AND-OR graph</strong>, solved by <code>AO*</code>), CSP, logic. <strong>Satisficing</strong> (any solution) vs <strong>Optimal</strong> (best solution). State space explodes as <code>O(b<sup>d</sup>)</code>.</p>
+          <div class="example-box">
+            <span class="box-lbl">Example 6.1 — Water Jug Problem (4L &amp; 3L → 2L in 4L jug)</span>
+            <!-- SVG 2: Water Jug -->
+            <div class="svg-wrap" style="margin:8px 0">
+              <svg viewBox="0 0 740 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Water jug state chain">
+                <defs><marker id="awj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+                <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                  <rect x="8" y="16" width="66" height="32" rx="7" fill="var(--panel)" stroke="var(--blue)"/><text x="41" y="36" fill="var(--ink)">(0,0)</text>
+                  <line x1="74" y1="32" x2="108" y2="32" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#awj)"/><text x="91" y="64" font-size="8.5" fill="var(--muted)">fill 3L</text>
+                  <rect x="112" y="16" width="66" height="32" rx="7" fill="var(--quote)" stroke="var(--cyan)"/><text x="145" y="36" fill="var(--ink)">(0,3)</text>
+                  <line x1="178" y1="32" x2="212" y2="32" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#awj)"/><text x="195" y="64" font-size="8.5" fill="var(--muted)">pour→4L</text>
+                  <rect x="216" y="16" width="66" height="32" rx="7" fill="var(--quote)" stroke="var(--cyan)"/><text x="249" y="36" fill="var(--ink)">(3,0)</text>
+                  <line x1="282" y1="32" x2="316" y2="32" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#awj)"/><text x="299" y="64" font-size="8.5" fill="var(--muted)">fill 3L</text>
+                  <rect x="320" y="16" width="66" height="32" rx="7" fill="var(--quote)" stroke="var(--cyan)"/><text x="353" y="36" fill="var(--ink)">(3,3)</text>
+                  <line x1="386" y1="32" x2="420" y2="32" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#awj)"/><text x="403" y="64" font-size="8.5" fill="var(--muted)">fill 4L</text>
+                  <rect x="424" y="16" width="66" height="32" rx="7" fill="var(--quote)" stroke="var(--gold)"/><text x="457" y="36" fill="var(--ink)">(4,2)</text>
+                  <line x1="490" y1="32" x2="524" y2="32" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#awj)"/><text x="507" y="64" font-size="8.5" fill="var(--muted)">empty 4L</text>
+                  <rect x="528" y="16" width="66" height="32" rx="7" fill="var(--quote)" stroke="var(--gold)"/><text x="561" y="36" fill="var(--ink)">(0,2)</text>
+                  <line x1="594" y1="32" x2="628" y2="32" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#awj)"/><text x="611" y="64" font-size="8.5" fill="var(--muted)">pour→4L</text>
+                  <rect x="632" y="16" width="76" height="32" rx="7" fill="var(--green)"/><text x="670" y="36" fill="#fff">(2,0) ✓</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <h3>6.2.2 Uninformed (Blind) Search — Corrected Table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Strategy</th><th>Time</th><th>Space</th><th>Complete</th><th>Optimal</th></tr></thead>
+              <tbody>
+                <tr><td><strong>BFS</strong> (FIFO queue)</td><td><code>O(b<sup>d</sup>)</code></td><td><code>O(b<sup>d</sup>)</code></td><td>Yes</td><td>Yes (unit costs)</td></tr>
+                <tr><td><strong>Uniform-Cost (UCS)</strong></td><td><code>O(b<sup>1+⌊C*/ε⌋</sup>)</code></td><td>same</td><td>Yes (ε&gt;0)</td><td>Yes</td></tr>
+                <tr><td><strong>DFS</strong> (Stack)</td><td><code>O(b<sup>m</sup>)</code></td><td><strong><code>O(bm)</code></strong></td><td>No</td><td>No</td></tr>
+                <tr><td><strong>IDDFS</strong> (limits 0,1,2…)</td><td><code>O(b<sup>d</sup>)</code></td><td><strong><code>O(bd)</code></strong></td><td>Yes</td><td>Yes (unit costs)</td></tr>
+                <tr><td><strong>Bidirectional</strong></td><td><code>O(b<sup>d/2</sup>)</code></td><td><code>O(b<sup>d/2</sup>)</code></td><td>Yes</td><td>Yes (unit costs)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Example 6.2 — BFS Worst-Case Nodes (b=3, d=4)</span>
+            <p><code>1 + 3 + 9 + 27 + 81 = </code><strong><code>121</code></strong> (Formula check: <code>(b<sup>d+1</sup>−1)/(b−1) = (243−1)/2 = 121</code>).</p>
+          </div>
+
+          <h3>6.2.3 Heuristic (Informed) Search &amp; A*</h3>
+          <div class="formula-box">
+            <span class="box-lbl">A* Evaluation Function</span>
+            <p><code>f(n) = g(n) + h(n)</code> · <strong>Admissible:</strong> <code>h(n) ≤ h*(n)</code> (never overestimates ⇒ optimal) · <strong>Consistent:</strong> <code>h(n) ≤ c(n,n') + h(n')</code> (implies admissibility). With <code>h=0</code>, A* becomes UCS.</p>
+          </div>
+          <!-- SVG 3: Figure 6.2 A* Graph -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 6.2 A* Search Graph">
+              <defs><marker id="a3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--green)"/></marker><marker id="a3m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--muted)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <line x1="94" y1="74" x2="226" y2="38" stroke="var(--green)" stroke-width="2.6" marker-end="url(#a3g)"/><text x="155" y="45" fill="var(--green)">1</text>
+                <line x1="94" y1="86" x2="226" y2="122" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a3m)"/><text x="155" y="118" fill="var(--muted)">4</text>
+                <line x1="264" y1="42" x2="394" y2="75" stroke="var(--green)" stroke-width="2.6" marker-end="url(#a3g)"/><text x="330" y="50" fill="var(--green)">2</text>
+                <path d="M262 24 Q420 -8 546 66" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#a3m)"/><text x="415" y="20" fill="var(--muted)">12</text>
+                <line x1="264" y1="120" x2="394" y2="85" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a3m)"/><text x="330" y="116" fill="var(--muted)">2</text>
+                <line x1="436" y1="80" x2="540" y2="80" stroke="var(--green)" stroke-width="2.6" marker-end="url(#a3g)"/><text x="488" y="72" fill="var(--green)">3</text>
+
+                <circle cx="72" cy="80" r="22" fill="var(--blue)"/><text x="72" y="77" fill="#fff">S</text><text x="72" y="91" font-size="9" fill="#d8e4ff">h=6</text>
+                <circle cx="244" cy="34" r="22" fill="var(--green)"/><text x="244" y="31" fill="#fff">A</text><text x="244" y="45" font-size="9" fill="#eafaf4">h=4</text>
+                <circle cx="244" cy="126" r="22" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.6"/><text x="244" y="123" fill="var(--ink)">B</text><text x="244" y="137" font-size="9" fill="var(--muted)">h=3</text>
+                <circle cx="414" cy="80" r="22" fill="var(--green)"/><text x="414" y="77" fill="#fff">C</text><text x="414" y="91" font-size="9" fill="#eafaf4">h=1</text>
+                <circle cx="564" cy="80" r="22" fill="var(--green)"/><text x="564" y="77" fill="#fff">G</text><text x="564" y="91" font-size="9" fill="#eafaf4">h=0</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 3 (Figure 6.2) — Optimal A* path S → A → C → G (cost 6) highlighted in green.</div>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Example 6.3 — A* vs Greedy Best-First Trace</span>
+            <p><strong>A*:</strong> Expand <code>S</code> → <code>A(f=1+4=5), B(f=4+3=7)</code> → Expand <code>A</code> → <code>C(g=3,f=4), G(g=13,f=13)</code> → Expand <code>C</code> → <code>G</code> improves to <code>g=6, f=6</code> → Expand <code>G</code>. Path: <strong><code>S→A→C→G</code> (cost 6)</strong>. Greedy picks <code>B</code> first (smaller h=3) → <code>S→B→C→G</code> (cost 9, suboptimal).</p>
+          </div>
+          <div class="trap-box">
+            <span class="box-lbl">Subtle Exam Check</span>
+            <p>Is graph mein <code>h</code> <strong>admissible</strong> hai (<code>h(S)=6≤6, h(A)=4≤5, h(B)=3≤5, h(C)=1≤3</code>), par edge <code>S→A</code> par <strong>consistent nahi</strong> hai kyunki <code>h(S)=6 &gt; c(S,A)+h(A) = 1+4 = 5</code>!</p>
+          </div>
+          <p><strong>Local Search:</strong> Hill climbing (local maxima, plateau, ridge) · Simulated annealing (accepts worse move w/ prob <code>e<sup>−ΔE/T</sup></code>) · Local beam · Genetic algorithms. <strong>8-puzzle:</strong> Manhattan <code>h₂</code> dominates misplaced tiles <code>h₁</code>.</p>
+
+          <h3>6.2.4 Game Playing &amp; Alpha-Beta Pruning</h3>
+          <p><strong>Minimax</strong> (MAX highest, MIN lowest). <strong>Alpha-Beta:</strong> prunes when <strong><code>α ≥ β</code></strong>; reduces <code>O(b<sup>m</sup>)</code> → <strong><code>O(b<sup>m/2</sup>)</code></strong> (perfect ordering).</p>
+          <!-- SVG 4: Example 6.4 Game Tree -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example 6.4 Alpha-Beta Game Tree">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <line x1="350" y1="30" x2="120" y2="86" stroke="var(--blue)" stroke-width="2"/>
+                <line x1="350" y1="30" x2="350" y2="86" stroke="var(--blue)" stroke-width="2"/>
+                <line x1="350" y1="30" x2="580" y2="86" stroke="var(--blue)" stroke-width="2"/>
+                <!-- leaves group 1 -->
+                <line x1="120" y1="96" x2="60" y2="146" stroke="var(--muted)"/><line x1="120" y1="96" x2="120" y2="146" stroke="var(--muted)"/><line x1="120" y1="96" x2="180" y2="146" stroke="var(--muted)"/>
+                <!-- leaves group 2 (pruned 4,6) -->
+                <line x1="350" y1="96" x2="290" y2="146" stroke="var(--muted)"/>
+                <line x1="350" y1="96" x2="350" y2="146" stroke="var(--coral)" stroke-dasharray="4 3"/>
+                <line x1="350" y1="96" x2="410" y2="146" stroke="var(--coral)" stroke-dasharray="4 3"/>
+                <line x1="330" y1="118" x2="425" y2="118" stroke="var(--coral)" stroke-width="2.2"/>
+                <text x="442" y="116" fill="var(--coral)" font-size="9.5">CUT (α≥β)</text>
+                <!-- leaves group 3 -->
+                <line x1="580" y1="96" x2="520" y2="146" stroke="var(--muted)"/><line x1="580" y1="96" x2="580" y2="146" stroke="var(--muted)"/><line x1="580" y1="96" x2="640" y2="146" stroke="var(--muted)"/>
+
+                <rect x="302" y="10" width="96" height="30" rx="7" fill="var(--blue)"/><text x="350" y="29" fill="#fff">MAX = 3</text>
+                <rect x="78" y="74" width="84" height="28" rx="6" fill="var(--green)"/><text x="120" y="92" fill="#fff">MIN=3 (α=3)</text>
+                <rect x="308" y="74" width="84" height="28" rx="6" fill="var(--coral)"/><text x="350" y="92" fill="#fff">MIN=2</text>
+                <rect x="538" y="74" width="84" height="28" rx="6" fill="var(--cyan)"/><text x="580" y="92" fill="#061a24">MIN=2</text>
+
+                <circle cx="60" cy="154" r="15" fill="var(--panel)" stroke="var(--blue)"/><text x="60" y="158" fill="var(--ink)">3</text>
+                <circle cx="120" cy="154" r="15" fill="var(--panel)" stroke="var(--blue)"/><text x="120" y="158" fill="var(--ink)">12</text>
+                <circle cx="180" cy="154" r="15" fill="var(--panel)" stroke="var(--blue)"/><text x="180" y="158" fill="var(--ink)">8</text>
+                <circle cx="290" cy="154" r="15" fill="var(--panel)" stroke="var(--coral)"/><text x="290" y="158" fill="var(--ink)">2</text>
+                <circle cx="350" cy="154" r="15" fill="var(--panel2)" stroke="var(--coral)" stroke-dasharray="3 2"/><text x="350" y="158" fill="var(--coral)" text-decoration="line-through">4</text>
+                <circle cx="410" cy="154" r="15" fill="var(--panel2)" stroke="var(--coral)" stroke-dasharray="3 2"/><text x="410" y="158" fill="var(--coral)" text-decoration="line-through">6</text>
+                <circle cx="520" cy="154" r="15" fill="var(--panel)" stroke="var(--cyan)"/><text x="520" y="158" fill="var(--ink)">14</text>
+                <circle cx="580" cy="154" r="15" fill="var(--panel)" stroke="var(--cyan)"/><text x="580" y="158" fill="var(--ink)">5</text>
+                <circle cx="640" cy="154" r="15" fill="var(--panel)" stroke="var(--cyan)"/><text x="640" y="158" fill="var(--ink)">2</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 4 (Example 6.4) — Root minimax value = 3; leaves 4 and 6 are pruned because α=3 ≥ β=2.</div>
+          </div>
+          <p><strong>6.2.5 CSP:</strong> Backtracking + MRV (minimum remaining values), LCV (least constraining value), forward checking, arc consistency.</p>
+        </div>
+      </details>
+
+      <!-- 6.3 KNOWLEDGE REPRESENTATION -->
+      <details class="chapter" id="sec-6-3" data-num="6.3" open>
+        <summary><span class="ch-badge">6.3</span> Knowledge Representation and Reasoning</summary>
+        <div class="chapter-body">
+          <p><strong>6.3.1 Propositional Logic:</strong> Connectives <code>¬, ∧, ∨, →, ↔</code>. <strong><code>P → Q ≡ ¬P ∨ Q ≡ ¬Q → ¬P</code></strong> (contrapositive — NOT converse <code>Q → P</code>!). Truth table has <code>2<sup>n</sup></code> rows. <em>Modus Ponens</em> (<code>P, P→Q ⊢ Q</code>), <em>Modus Tollens</em> (<code>¬Q, P→Q ⊢ ¬P</code>).</p>
+          <div class="example-box">
+            <span class="box-lbl">Example 6.5 — Resolution Proof of R from P→Q, Q→R, P</span>
+            <p>CNF clauses: <code>¬P∨Q</code>, <code>¬Q∨R</code>, <code>P</code>, plus negated goal <code>¬R</code>. Resolve <code>(¬Q∨R, ¬R) → ¬Q</code> → <code>(¬P∨Q, ¬Q) → ¬P</code> → <code>(P, ¬P) → □</code> (empty clause!). Proved: <strong>R</strong>.</p>
+          </div>
+          <p><strong>Horn Clause:</strong> max 1 positive literal. <strong>Forward Chaining</strong> (data-driven) vs <strong>Backward Chaining</strong> (goal-driven, <strong>Prolog</strong>).</p>
+          <p><strong>6.3.2 First-Order Logic (FOL):</strong> <code>∀</code> pairs with <code>→</code>; <code>∃</code> pairs with <code>∧</code>. Quantifier negation: <code>¬∀x P(x) ≡ ∃x ¬P(x)</code>. Unification example: <code>Knows(John, x)</code> &amp; <code>Knows(y, Mother(y))</code> ⇒ <code>{y/John, x/Mother(John)}</code>. Skolemisation removes <code>∃</code>.</p>
+          <p><strong>6.3.3 Non-Monotonic Reasoning:</strong> New fact purane conclusion retract kar sakta hai (Tweety is bird → learns penguin → cannot fly). Tools: default logic, circumscription, CWA, TMS.</p>
+          <p><strong>6.3.4 Rules, Frames &amp; Semantic Networks:</strong> Expert systems: <strong>MYCIN</strong> (blood infections), <strong>DENDRAL</strong> (chemical analysis), <strong>XCON</strong> (computer config). <strong>Frames</strong> (Marvin Minsky: slots/fillers/defaults). <strong>Scripts</strong> (event sequences). <strong>Ontology</strong> (formal domain specs).</p>
+          <!-- SVG 5: Semantic Network -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 560 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 6.3 Semantic Network">
+              <defs><marker id="asn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <rect x="80" y="14" width="110" height="32" rx="7" fill="var(--quote)" stroke="var(--blue)"/><text x="135" y="34" fill="var(--blue)">Animal</text>
+                <rect x="370" y="14" width="110" height="32" rx="7" fill="var(--panel)" stroke="var(--cyan)"/><text x="425" y="34" fill="var(--ink)">Skin</text>
+                <line x1="190" y1="30" x2="366" y2="30" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#asn)"/><text x="278" y="23" font-size="10" fill="var(--muted)">HAS</text>
+
+                <rect x="80" y="64" width="110" height="32" rx="7" fill="var(--quote)" stroke="var(--blue)"/><text x="135" y="84" fill="var(--blue)">Bird</text>
+                <rect x="370" y="64" width="110" height="32" rx="7" fill="var(--panel)" stroke="var(--cyan)"/><text x="425" y="84" fill="var(--ink)">Wings</text>
+                <line x1="190" y1="80" x2="366" y2="80" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#asn)"/><text x="278" y="73" font-size="10" fill="var(--muted)">HAS</text>
+                <line x1="135" y1="64" x2="135" y2="49" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#asn)"/><text x="108" y="59" font-size="9.5" fill="var(--green)">IS-A</text>
+
+                <rect x="80" y="114" width="110" height="32" rx="7" fill="var(--quote)" stroke="var(--blue)"/><text x="135" y="134" fill="var(--blue)">Canary</text>
+                <rect x="370" y="114" width="110" height="32" rx="7" fill="var(--panel)" stroke="var(--gold)"/><text x="425" y="134" fill="var(--gold)">Yellow</text>
+                <line x1="190" y1="130" x2="366" y2="130" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#asn)"/><text x="278" y="123" font-size="10" fill="var(--muted)">COLOUR</text>
+                <line x1="135" y1="114" x2="135" y2="99" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#asn)"/><text x="108" y="109" font-size="9.5" fill="var(--green)">IS-A</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 5 (Figure 6.3) — Semantic Network (Quillian): Canary inherits Wings &amp; Skin via IS-A links.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6.4 UNCERTAINTY -->
+      <details class="chapter" id="sec-6-4" data-num="6.4" open>
+        <summary><span class="ch-badge">6.4</span> Reasoning Under Uncertainty</summary>
+        <div class="chapter-body">
+          <div class="formula-box">
+            <span class="box-lbl">Bayes' Theorem &amp; Uncertainty Formulas</span>
+            <p><code>P(A|B) = P(B|A)·P(A) / P(B)</code> · <strong>MYCIN CF:</strong> scale <code>[−1, +1]</code>; combine positive: <code>CF₁ + CF₂(1 − CF₁)</code></p>
+            <p><strong>Fuzzy Sets (Zadeh, 1965):</strong> Union = <code>max(μ<sub>A</sub>, μ<sub>B</sub>)</code> · Intersection = <code>min(μ<sub>A</sub>, μ<sub>B</sub>)</code> · Complement = <code>1 − μ<sub>A</sub></code></p>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Examples 6.6 &amp; 6.7</span>
+            <p><strong>Ex 6.6 (Bayes):</strong> Disease 1%, sens 90%, FP 5% → <code>P(+) = 0.9×0.01 + 0.05×0.99 = 0.0585</code> → <code>P(D|+) = 0.009/0.0585 ≈ </code><strong><code>0.154 (15.4%)</code></strong> — disease rare hone ki wajah se positive test ke baad bhi prob kam hai!<br>
+            <strong>Dempster-Shafer:</strong> mass 0.6 to <code>{flu}</code>, 0.4 to ignorance ⇒ <code>[Belief, Plausibility] = [0.6, 1.0]</code>.<br>
+            <strong>MYCIN CF:</strong> <code>0.6</code> &amp; <code>0.5</code> combine ⇒ <code>0.6 + 0.5(0.4) = </code><strong><code>0.8</code></strong>.<br>
+            <strong>Ex 6.7 (Fuzzy):</strong> <code>μ<sub>A</sub>=0.7, μ<sub>B</sub>=0.4</code> ⇒ Union=<strong><code>0.7</code></strong>, Inter=<strong><code>0.4</code></strong>, Comp(A)=<strong><code>0.3</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6.5 MACHINE LEARNING BASICS -->
+      <details class="chapter" id="sec-6-5" data-num="6.5" open>
+        <summary><span class="ch-badge">6.5</span> Machine Learning: Basic Ideas &amp; Evaluation</summary>
+        <div class="chapter-body">
+          <p><strong>Arthur Samuel (1959)</strong> &amp; <strong>Tom Mitchell (T–E–P)</strong>: Task <code>T</code>, Experience <code>E</code>, Performance <code>P</code>. <strong>4 ML Types:</strong> Supervised (labelled), Unsupervised (unlabelled — clustering, PCA), Semi-supervised, Reinforcement (rewards/penalties, Q-learning). Overfitting (high variance) fixes: more data, simpler model, L1/L2 regularisation, pruning, dropout, k-fold CV.</p>
+          <!-- SVG 6: Confusion Matrix + Under/Good/Overfit -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Confusion matrix and bias-variance fit curves">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="165" y="18" fill="var(--blue)">2×2 Confusion Matrix (Ex 6.8)</text>
+                <rect x="65" y="32" width="96" height="44" rx="6" fill="rgba(35,133,109,.2)" stroke="var(--green)"/><text x="113" y="51" fill="var(--green)">TP = 40</text><text x="113" y="67" font-size="9" fill="var(--muted)">Pred + / Act +</text>
+                <rect x="169" y="32" width="96" height="44" rx="6" fill="rgba(231,111,81,.16)" stroke="var(--coral)"/><text x="217" y="51" fill="var(--coral)">FP = 10</text><text x="217" y="67" font-size="9" fill="var(--muted)">Pred + / Act −</text>
+                <rect x="65" y="84" width="96" height="44" rx="6" fill="rgba(231,111,81,.16)" stroke="var(--coral)"/><text x="113" y="103" fill="var(--coral)">FN = 20</text><text x="113" y="119" font-size="9" fill="var(--muted)">Pred − / Act +</text>
+                <rect x="169" y="84" width="96" height="44" rx="6" fill="rgba(35,133,109,.2)" stroke="var(--green)"/><text x="217" y="103" fill="var(--green)">TN = 30</text><text x="217" y="119" font-size="9" fill="var(--muted)">Pred − / Act −</text>
+
+                <text x="515" y="18" fill="var(--blue)">Underfit / Good Fit / Overfit</text>
+                <line x1="360" y1="118" x2="455" y2="38" stroke="var(--coral)" stroke-width="2"/><text x="408" y="132" font-size="9.5" fill="var(--coral)">Underfit (Bias)</text>
+                <path d="M475 112 Q515 36 565 48" fill="none" stroke="var(--green)" stroke-width="2.4"/><text x="520" y="132" font-size="9.5" fill="var(--green)">Good Fit ✓</text>
+                <path d="M585 108 L602 42 L620 116 L640 34 L660 112 L680 46" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="634" y="132" font-size="9.5" fill="var(--blue)">Overfit (Var)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 6 — Confusion matrix (Ex 6.8) &amp; visual bias–variance trade-off.</div>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Examples 6.8 &amp; 6.9</span>
+            <p><strong>Ex 6.8:</strong> <code>TP=40, FP=10, FN=20, TN=30</code> ⇒ <strong>Acc = 0.70</strong>, <strong>Prec = 40/50 = 0.80</strong>, <strong>Recall = 40/60 ≈ 0.67</strong>, <em>(F1 ≈ 0.727, Spec = 30/40 = 0.75)</em>.<br>
+            <strong>Simple Learners:</strong> Linear regression (<code>(1,2),(2,4),(3,6) → ŷ=2x</code>), Logistic regression (classifier w/ sigmoid), Gradient Descent (<code>w ← w − η∂J/∂w</code>), k-NN (lazy learner).<br>
+            <strong>Ex 6.9 (k-means):</strong> <code>1,2,3,8,9,10</code>, <code>k=2</code>, init <code>2,9</code> → clusters <code>{1,2,3}</code> (mean 2) &amp; <code>{8,9,10}</code> (mean 9), converged!</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6.6 LEARNABILITY -->
+      <details class="chapter" id="sec-6-6" data-num="6.6" open>
+        <summary><span class="ch-badge">6.6</span> Learnability, PAC Learning &amp; VC Dimension</summary>
+        <div class="chapter-body">
+          <p><strong>Gold (1967):</strong> Identification in the limit. <strong>Valiant (1984): PAC</strong> (Probably Approximately Correct, <code>ε, δ</code>). <strong>VC dimension:</strong> largest set shattered; lines in 2D = <strong>3</strong>. <strong>Angluin's oracle learning:</strong> membership &amp; equivalence queries.</p>
+          <div class="formula-box"><span class="box-lbl">PAC Sample Size Formula &amp; Ex 6.10</span><p><code>m ≥ (1/ε)(ln|H| + ln(1/δ))</code>. <strong>Ex 6.10:</strong> <code>|H|=1000, ε=0.1, δ=0.05</code> ⇒ <code>10(6.91 + 3.00) = 99.03</code> ⇒ <strong><code>100 examples</code></strong>.</p></div>
+        </div>
+      </details>
+
+      <!-- 6.7 DECISION TREES -->
+      <details class="chapter" id="sec-6-7" data-num="6.7" open>
+        <summary><span class="ch-badge">6.7</span> Decision Tree Learning (ID3, C4.5, CART)</summary>
+        <div class="chapter-body">
+          <p><strong>ID3 (Quinlan):</strong> Information Gain · <strong>C4.5:</strong> Gain Ratio · <strong>CART:</strong> Gini Index. Overfitting fixed by <strong>pruning</strong>.</p>
+          <div class="formula-box"><span class="box-lbl">Entropy, Info Gain &amp; Gini</span><p><code>H(S) = −∑ pᵢ log₂ pᵢ</code> (pure=0, 50:50=1) · <code>IG = H(S) − ∑ (|Sᵥ|/|S|)H(Sᵥ)</code> · <code>Gini = 1 − ∑ pᵢ²</code></p></div>
+          <div class="example-box"><span class="box-lbl">Example 6.11 — Information Gain on Wind</span><p><code>9+/5−</code> (14): <code>H(S) ≈ 0.940</code>. Weak <code>(6+,2−)</code>: <code>H ≈ 0.811</code>. Strong <code>(3+,3−)</code>: <code>H = 1.0</code>. <code>IG = 0.940 − (8/14)(0.811) − (6/14)(1) ≈ </code><strong><code>0.048</code></strong>.</p></div>
+        </div>
+      </details>
+
+      <!-- 6.8 BAYESIAN LEARNING -->
+      <details class="chapter" id="sec-6-8" data-num="6.8" open>
+        <summary><span class="ch-badge">6.8</span> Bayesian Learning, Naive Bayes &amp; Belief Networks</summary>
+        <div class="chapter-body">
+          <p><strong>MAP:</strong> max <code>P(D|h)P(h)</code> · <strong>ML:</strong> max <code>P(D|h)</code> (coin = <code>k/n</code>). <strong>Naive Bayes:</strong> features conditionally independent given class + <strong>Laplace smoothing</strong>.</p>
+          <div class="example-box"><span class="box-lbl">Example 6.12 — Spam Email Classifier</span><p>6 spam / 4 not; <code>"offer"</code> in 4 spam &amp; 1 non-spam → Spam: <code>0.6×4/6 = 0.4</code> · Not: <code>0.4×1/4 = 0.1</code> → <strong>Spam</strong> (posterior <code>0.4/0.5 = 0.8</code>).</p></div>
+          <!-- SVG 7: Bayesian Network DAG -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bayesian Belief Network DAG">
+              <defs><marker id="abn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="85" y="14" width="110" height="32" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="140" y="34" fill="var(--blue)">Rain (R)</text>
+                <rect x="345" y="14" width="110" height="32" rx="8" fill="var(--quote)" stroke="var(--cyan)"/><text x="400" y="34" fill="var(--cyan)">Sprinkler (S)</text>
+                <rect x="200" y="76" width="140" height="32" rx="8" fill="var(--panel)" stroke="var(--green)"/><text x="270" y="96" fill="var(--green)">WetGrass (W)</text>
+                <line x1="160" y1="46" x2="242" y2="74" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#abn)"/>
+                <line x1="380" y1="46" x2="298" y2="74" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#abn)"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 7 — Bayesian Network DAG: P(R,S,W) = P(R) · P(S) · P(W | R, S).</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6.9 HMM -->
+      <details class="chapter" id="sec-6-9" data-num="6.9" open>
+        <summary><span class="ch-badge">6.9</span> Hidden Markov Models (HMM) &amp; MEMM / CRF</summary>
+        <div class="chapter-body">
+          <p><code>λ = (A, B, π)</code>. 3 problems: <strong>Evaluation</strong> → Forward <code>O(N²T)</code> · <strong>Decoding</strong> → <strong>Viterbi</strong> · <strong>Learning</strong> → <strong>Baum-Welch (EM)</strong>. Generative (HMM) vs Discriminative (<strong>MEMM</strong> suffers <em>label bias</em> → fixed by <strong>CRF</strong>).</p>
+          <!-- SVG 8: HMM Schematic -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HMM Schematic">
+              <defs><marker id="ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="56" y="34" fill="var(--gold)">π →</text>
+                <circle cx="110" cy="30" r="18" fill="var(--quote)" stroke="var(--blue)"/><text x="110" y="34" fill="var(--blue)">s₁</text>
+                <line x1="128" y1="30" x2="262" y2="30" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ahm)"/><text x="195" y="22" font-size="10" fill="var(--muted)">A</text>
+                <circle cx="282" cy="30" r="18" fill="var(--quote)" stroke="var(--blue)"/><text x="282" y="34" fill="var(--blue)">s₂</text>
+                <line x1="300" y1="30" x2="434" y2="30" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ahm)"/><text x="367" y="22" font-size="10" fill="var(--muted)">A</text>
+                <circle cx="454" cy="30" r="18" fill="var(--quote)" stroke="var(--blue)"/><text x="454" y="34" fill="var(--blue)">s₃</text>
+
+                <line x1="110" y1="48" x2="110" y2="76" stroke="var(--green)" stroke-width="1.8" marker-end="url(#ahm)"/><text x="124" y="66" font-size="9.5" fill="var(--green)">B</text>
+                <line x1="282" y1="48" x2="282" y2="76" stroke="var(--green)" stroke-width="1.8" marker-end="url(#ahm)"/><text x="296" y="66" font-size="9.5" fill="var(--green)">B</text>
+                <line x1="454" y1="48" x2="454" y2="76" stroke="var(--green)" stroke-width="1.8" marker-end="url(#ahm)"/><text x="468" y="66" font-size="9.5" fill="var(--green)">B</text>
+
+                <rect x="82" y="80" width="56" height="28" rx="6" fill="var(--panel)" stroke="var(--cyan)"/><text x="110" y="98" fill="var(--ink)">o₁</text>
+                <rect x="254" y="80" width="56" height="28" rx="6" fill="var(--panel)" stroke="var(--cyan)"/><text x="282" y="98" fill="var(--ink)">o₂</text>
+                <rect x="426" y="80" width="56" height="28" rx="6" fill="var(--panel)" stroke="var(--cyan)"/><text x="454" y="98" fill="var(--ink)">o₃</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 8 — Hidden Markov Model λ = (A, B, π).</div>
+          </div>
+          <div class="example-box"><span class="box-lbl">Example 6.13</span><p><code>π=(0.6, 0.4)</code>, emission <code>0.2 (Hot), 0.5 (Cold)</code> ⇒ <code>α₁(Hot)=0.12</code>, <strong><code>α₁(Cold)=0.20</code></strong> (Cold more likely).</p></div>
+        </div>
+      </details>
+
+      <!-- 6.10 OPTIMISATION METHODS -->
+      <details class="chapter" id="sec-6-10" data-num="6.10" open>
+        <summary><span class="ch-badge">6.10</span> Neural Networks, SVMs, Genetic Algorithms &amp; Boosting</summary>
+        <div class="chapter-body">
+          <p><strong>6.10.1 Neural Nets:</strong> McCulloch-Pitts (1943), Rosenblatt Perceptron (1958, rule <code>wᵢ ← wᵢ + η(t−o)xᵢ</code>). Single perceptron cannot learn <strong>XOR</strong>. <strong>Ex 6.14:</strong> <code>w=(0.5,0.5), b=−0.7</code> → <code>(1,1)→1, (1,0)→0, (0,1)→0, (0,0)→0</code> (AND gate). Activations: <strong>Sigmoid</strong> (0..1, 0.5 at 0), <strong>tanh</strong> (−1..1), <strong>ReLU</strong> <code>max(0,x)</code>, <strong>Softmax</strong>. CNN (images), RNN/LSTM (sequences), Transformers (LLMs).</p>
+          <!-- SVG 9: 4-5-3 MLP -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-5-3 MLP Architecture Example 6.15">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="120" y="16" fill="var(--blue)">Input (4)</text><text x="300" y="16" fill="var(--cyan)">Hidden (5)</text><text x="480" y="16" fill="var(--green)">Output (3)</text>
+                <g stroke="var(--line)" stroke-width="1">
+                  <line x1="120" y1="36" x2="300" y2="28"/><line x1="120" y1="36" x2="300" y2="76"/><line x1="120" y1="62" x2="300" y2="52"/><line x1="120" y1="88" x2="300" y2="100"/><line x1="120" y1="114" x2="300" y2="124"/>
+                  <line x1="300" y1="28" x2="480" y2="44"/><line x1="300" y1="52" x2="480" y2="76"/><line x1="300" y1="76" x2="480" y2="108"/><line x1="300" y1="100" x2="480" y2="76"/><line x1="300" y1="124" x2="480" y2="108"/>
+                </g>
+                <circle cx="120" cy="36" r="9" fill="var(--blue)"/><circle cx="120" cy="62" r="9" fill="var(--blue)"/><circle cx="120" cy="88" r="9" fill="var(--blue)"/><circle cx="120" cy="114" r="9" fill="var(--blue)"/>
+                <circle cx="300" cy="28" r="9" fill="var(--cyan)"/><circle cx="300" cy="52" r="9" fill="var(--cyan)"/><circle cx="300" cy="76" r="9" fill="var(--cyan)"/><circle cx="300" cy="100" r="9" fill="var(--cyan)"/><circle cx="300" cy="124" r="9" fill="var(--cyan)"/>
+                <circle cx="480" cy="44" r="9" fill="var(--green)"/><circle cx="480" cy="76" r="9" fill="var(--green)"/><circle cx="480" cy="108" r="9" fill="var(--green)"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 9 (Example 6.15) — 4–5–3 MLP trainable params = (4×5 + 5) + (5×3 + 3) = 25 + 18 = 43.</div>
+          </div>
+
+          <p><strong>6.10.2 SVM:</strong> Hyperplane <code>w·x+b=0</code>, margin <strong><code>2/‖w‖</code></strong>. <strong>Ex 6.16:</strong> <code>w=(3,4), b=−1, x=(1,0)</code> ⇒ <code>‖w‖=5</code>, margin=<strong><code>0.4</code></strong>, <code>w·x+b=2&gt;0</code> ⇒ positive class.</p>
+          <!-- SVG 10: SVM Max Margin -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SVM Max Margin Hyperplane">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <line x1="80" y1="100" x2="480" y2="20" stroke="var(--blue)" stroke-width="2.4"/>
+                <line x1="60" y1="78" x2="460" y2="-2" stroke="var(--muted)" stroke-dasharray="5 3"/>
+                <line x1="100" y1="122" x2="500" y2="42" stroke="var(--muted)" stroke-dasharray="5 3"/>
+                <circle cx="150" cy="60" r="8" fill="none" stroke="var(--coral)" stroke-width="2"/><circle cx="150" cy="60" r="4" fill="var(--coral)"/>
+                <circle cx="310" cy="80" r="8" fill="none" stroke="var(--green)" stroke-width="2"/><circle cx="310" cy="80" r="4" fill="var(--green)"/>
+                <circle cx="110" cy="36" r="4" fill="var(--coral)"/><circle cx="400" cy="90" r="4" fill="var(--green)"/>
+                <text x="410" y="22" fill="var(--blue)">w·x+b = 0</text>
+                <text x="230" y="106" fill="var(--gold)">Margin = 2 / ‖w‖</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 10 — SVM maximum-margin hyperplane with circled support vectors.</div>
+          </div>
+
+          <p><strong>6.10.3 Genetic Algorithms (John Holland):</strong> Selection, Crossover, Mutation. <strong>Ex 6.17:</strong></p>
+          <div class="bit-row"><span>Parents:</span><span class="bit-p1">11</span><span class="bit-p1">001</span><span>×</span><span class="bit-p2">00</span><span class="bit-p2">110</span><span>→ Children:</span><span class="bit-p1">11</span><span class="bit-p2">110</span><span>&amp;</span><span class="bit-p2">00</span><span class="bit-p1">001</span></div>
+          <p><strong>6.10.4 Ensembles:</strong> <strong>Bagging</strong> (parallel, bootstrap, reduces <em>variance</em> — Random Forest). <strong>Boosting</strong> (sequential, reduces <em>bias</em> — <strong>AdaBoost</strong>: <code>α = ½ ln((1−ε)/ε)</code>).</p>
+        </div>
+      </details>
+
+      <!-- 6.11 APPLICATIONS -->
+      <details class="chapter" id="sec-6-11" data-num="6.11" open>
+        <summary><span class="ch-badge">6.11</span> Applications, Languages &amp; Hardware</summary>
+        <div class="chapter-body">
+          <p><strong>Applications:</strong> Text learning, Speech (HMMs/DL), Data mining, Bioinformatics (gene finding). <strong>Languages:</strong> <strong>LISP</strong> (McCarthy, 1958), <strong>Prolog</strong> (1972, Horn clauses + backward chaining), <strong>Python</strong> (<code>scikit-learn, TensorFlow, PyTorch</code>). <strong>Hardware:</strong> LISP machines, GPUs, Google TPUs, FPGAs, neuromorphic chips.</p>
+        </div>
+      </details>
+
+      <!-- 6.12 SUMMARY (42 POINTS) -->
+      <details class="chapter" id="sec-6-12" data-num="6.12" open>
+        <summary><span class="ch-badge">6.12</span> Summary — All 42 Rapid-Recall Points</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="sum42"><thead><tr><th>#</th><th>Key Point</th><th>#</th><th>Key Point</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE CALCULATORS (4 LIVE TOOLS) -->
+      <details class="chapter" id="sec-calcs" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> 4 Live Offline Calculators</summary>
+        <div class="chapter-body">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-ct="cm" type="button">1. Confusion Matrix</button>
+            <button class="calc-tab" data-ct="bu" type="button">2. Bayes / CF / Fuzzy</button>
+            <button class="calc-tab" data-ct="dt" type="button">3. Entropy / IG / Gini</button>
+            <button class="calc-tab" data-ct="ml" type="button">4. PAC / MLP / SVM / Ada</button>
+          </div>
+          <div class="calc-panel active" id="cp-cm">
+            <div class="calc-grid">
+              <div class="calc-field"><label>TP</label><input id="cmTP" type="number" value="40"></div>
+              <div class="calc-field"><label>FP</label><input id="cmFP" type="number" value="10"></div>
+              <div class="calc-field"><label>FN</label><input id="cmFN" type="number" value="20"></div>
+              <div class="calc-field"><label>TN</label><input id="cmTN" type="number" value="30"></div>
+            </div>
+            <div class="calc-out" id="outCM"></div>
+          </div>
+          <div class="calc-panel" id="cp-bu">
+            <div class="calc-grid">
+              <div class="calc-field"><label>P(D)</label><input id="bPD" type="number" step="0.01" value="0.01"></div>
+              <div class="calc-field"><label>P(+|D)</label><input id="bSens" type="number" step="0.05" value="0.9"></div>
+              <div class="calc-field"><label>P(+|¬D)</label><input id="bFP" type="number" step="0.01" value="0.05"></div>
+              <div class="calc-field"><label>CF1 / CF2</label><input id="bCF" type="text" value="0.6,0.5"></div>
+              <div class="calc-field"><label>μA / μB</label><input id="bFz" type="text" value="0.7,0.4"></div>
+            </div>
+            <div class="calc-out" id="outBU"></div>
+          </div>
+          <div class="calc-panel" id="cp-dt">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Left (+,−)</label><input id="dtL" type="text" value="6,2"></div>
+              <div class="calc-field"><label>Right (+,−)</label><input id="dtR" type="text" value="3,3"></div>
+            </div>
+            <div class="calc-out" id="outDT"></div>
+          </div>
+          <div class="calc-panel" id="cp-ml">
+            <div class="calc-grid">
+              <div class="calc-field"><label>PAC |H|</label><input id="mlH" type="number" value="1000"></div>
+              <div class="calc-field"><label>ε / δ</label><input id="mlED" type="text" value="0.1,0.05"></div>
+              <div class="calc-field"><label>MLP Layers</label><input id="mlLay" type="text" value="4,5,3"></div>
+              <div class="calc-field"><label>SVM w1,w2</label><input id="mlW" type="text" value="3,4"></div>
+              <div class="calc-field"><label>Ada ε</label><input id="mlErr" type="number" step="0.05" value="0.2"></div>
+            </div>
+            <div class="calc-out" id="outML"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6.13 PRACTICE LAB (50 MCQs) -->
+      <details class="chapter" id="sec-6-13" data-num="6.13" open>
+        <summary><span class="ch-badge">6.13</span> Interactive Practice Lab — 50 MCQs (32 Book + 18 Bonus)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div>Attempted: <span class="hl" id="qAtt">0</span>/50 &nbsp;|&nbsp; Correct: <span class="ok" id="qOk">0</span> &nbsp;|&nbsp; Accuracy: <span class="hl" id="qAcc">0%</span></div>
+            <div style="display:flex;gap:6px"><button class="quiz-btn" id="qShowAll" type="button">Show All Solutions</button><button class="quiz-btn" id="qReset" type="button">Reset Quiz</button></div>
+          </div>
+          <div class="quiz-controls">
+            <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+            <button class="quiz-chip" data-qf="book" type="button">Book 32</button>
+            <button class="quiz-chip" data-qf="bonus" type="button">Bonus 18</button>
+            <button class="quiz-chip" data-qf="unanswered" type="button">Unanswered</button>
+            <button class="quiz-chip" data-qf="wrong" type="button">Wrong Only</button>
+          </div>
+          <div id="quizGrid"></div>
+        </div>
+      </details>
+
+      <!-- 6.14 EXAM HOTSPOTS & CHECKLIST -->
+      <details class="chapter" id="sec-6-14" data-num="6.14" open>
+        <summary><span class="ch-badge">6.14</span> Exam Hotspots (14 Topics) &amp; Mastery Checklist</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>AI basics</td><td>Turing test (1950); AI by John McCarthy (1956, Dartmouth); rational agents; PEAS.</td></tr>
+                <tr><td>2</td><td>Uninformed search</td><td>BFS complete &amp; optimal (unit costs); DFS low memory; UCS; IDDFS.</td></tr>
+                <tr><td>3</td><td>Informed search</td><td>A* f(n)=g(n)+h(n); admissible never overestimates; greedy best-first; hill climbing.</td></tr>
+                <tr><td>4</td><td>Game search</td><td>Minimax; alpha-beta pruning cuts without changing value.</td></tr>
+                <tr><td>5</td><td>Knowledge rep.</td><td>Prop &amp; FOL; resolution; forward/backward chaining; semantic nets &amp; frames.</td></tr>
+                <tr><td>6</td><td>Uncertainty</td><td>Bayes' theorem; Bayesian nets; conditional independence.</td></tr>
+                <tr><td>7</td><td>ML types</td><td>Supervised, unsupervised, reinforcement learning.</td></tr>
+                <tr><td>8</td><td>Learnability</td><td>Bias–variance; over/underfitting; train/val/test; PAC; VC dimension.</td></tr>
+                <tr><td>9</td><td>Decision trees</td><td>ID3 (IG), entropy, CART (Gini), pruning.</td></tr>
+                <tr><td>10</td><td>Bayesian learning</td><td>Naive Bayes conditional independence; MAP &amp; ML estimates.</td></tr>
+                <tr><td>11</td><td>HMMs</td><td>Forward (eval), Viterbi (decode), Baum-Welch (train).</td></tr>
+                <tr><td>12</td><td>Optimisation</td><td>Gradient descent; lin/log reg; SVM margin; NN backprop; k-means.</td></tr>
+                <tr><td>13</td><td>Evaluation</td><td>Confusion matrix; accuracy, precision, recall, F1; CV.</td></tr>
+                <tr><td>14</td><td>Apps &amp; languages</td><td>LISP, Prolog; Python libs; MYCIN; NLP, CV.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Mastery Checklist (Auto-Saved)</h4>
+          <div class="chk-bar-row"><strong id="chkCount">0 / 14 mastered</strong><div class="chk-track"><div class="chk-fill" id="chkFill"></div></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+    </div>
+    <div class="no-results" id="noResults">No matching section found.</div>
+    <div class="footer">BHEL Technical Exam · Chapter 6: Artificial Intelligence &amp; Machine Learning · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+  // Theme
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('bhel_ch6_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  themeToggle.addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_ch6_theme',n)}catch(e){}
+  });
+
+  // Summary 42
+  const s42=[
+    'AI term coined by: John McCarthy (1956).','Test for machine intelligence: Turing Test.','PEAS: Performance, Environment, Actuators, Sensors.',
+    'Least memory search: DFS.','Complete/optimal blind low-mem: IDDFS.','A* evaluation function: f(n) = g(n) + h(n).',
+    'Never overestimates: admissible.','A* with h=0 becomes: uniform cost search.','Hill climbing problem: local maxima.',
+    'Game playing search: minimax.','Alpha-beta best-case time: O(b^(m/2)).','AND-OR graph search: AO*.',
+    'At most 1 positive literal: Horn clause.','Retracts conclusions on new facts: non-monotonic.','Frames introduced by: Marvin Minsky.',
+    'First medical expert system: MYCIN.','PAC: Probably Approximately Correct.','PAC proposed by: Leslie Valiant.',
+    'VC dimension of 2D line: 3.','Labelled data learning: supervised learning.','Clustering is: unsupervised learning.',
+    'Q-learning is: reinforcement learning.','ID3 uses: information gain.','CART uses: Gini index.',
+    'Entropy of pure node: 0.','Fuzzy sets by: Lotfi Zadeh.','Fuzzy union operator: max.',
+    'Certainty factors used in: MYCIN.','Naive Bayes assumes: conditional independence.','Bayesian net graph type: DAG.',
+    'HMM decode state sequence: Viterbi.','HMM train parameters: Baum-Welch (EM).','MEMM is a: discriminative model.',
+    'Single perceptron cannot learn: XOR.','Sigmoid output range: 0 to 1.','SVM margin: 2 / ‖w‖.',
+    'Points defining SVM hyperplane: support vectors.','GA diversity operator: mutation.','AdaBoost is a type of: boosting.',
+    'Random forest uses: bagging.','Logic AI language: Prolog.','LISP developed by: John McCarthy.'
+  ];
+  const tb42=document.querySelector('#sum42 tbody');
+  for(let i=0;i<21;i++){
+    tb42.innerHTML+=`<tr><td class="num"><strong>${i+1}</strong></td><td>${s42[i]}</td><td class="num"><strong>${i+22}</strong></td><td>${s42[i+21]}</td></tr>`;
+  }
+
+  // Calc Tabs
+  document.querySelectorAll('.calc-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.calc-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.toggle('active',p.id==='cp-'+b.dataset.ct));
+  }));
+
+  // Calc 1: Confusion Matrix
+  function runCM(){
+    const tp=+cmTP.value||0, fp=+cmFP.value||0, fn=+cmFN.value||0, tn=+cmTN.value||0;
+    const tot=Math.max(1,tp+fp+fn+tn), acc=(tp+tn)/tot, pre=tp/Math.max(1,tp+fp), rec=tp/Math.max(1,tp+fn), spec=tn/Math.max(1,tn+fp), f1=2*pre*rec/Math.max(1e-9,pre+rec);
+    const bar=(lbl,v,c)=>`<div class="m-bar-card"><strong>${lbl}: ${(v*100).toFixed(1)}%</strong> (${v.toFixed(3)})<div class="m-bar-track"><div class="m-bar-fill" style="width:${(v*100).toFixed(1)}%;background:${c}"></div></div></div>`;
+    outCM.innerHTML=`<div class="metric-bars">${bar('Accuracy',acc,'var(--blue)')}${bar('Precision',pre,'var(--cyan)')}${bar('Recall',rec,'var(--green)')}${bar('F1-Score',f1,'var(--gold)')}${bar('Specificity',spec,'var(--coral)')}</div>`;
+  }
+  ['cmTP','cmFP','cmFN','cmTN'].forEach(id=>document.getElementById(id).addEventListener('input',runCM)); runCM();
+
+  // Calc 2: Bayes / CF / Fuzzy
+  function runBU(){
+    const pd=+bPD.value||0.01, se=+bSens.value||0.9, fp=+bFP.value||0.05;
+    const pp=se*pd+fp*(1-pd), post=(se*pd)/Math.max(1e-9,pp);
+    const [c1,c2]=bCF.value.split(',').map(Number); const cf=(c1||0)+(c2||0)*(1-(c1||0));
+    const [ua,ub]=bFz.value.split(',').map(Number);
+    outBU.innerHTML=`<strong>Bayes:</strong> P(+)=${pp.toFixed(4)} · P(D|+) = <strong>${(post*100).toFixed(2)}%</strong><br><strong>MYCIN CF:</strong> ${cf.toFixed(3)} · <strong>Fuzzy:</strong> Union=<strong>${Math.max(ua||0,ub||0)}</strong>, Inter=<strong>${Math.min(ua||0,ub||0)}</strong>, Comp(A)=<strong>${(1-(ua||0)).toFixed(2)}</strong>`;
+  }
+  ['bPD','bSens','bFP','bCF','bFz'].forEach(id=>document.getElementById(id).addEventListener('input',runBU)); runBU();
+
+  // Calc 3: Entropy / IG / Gini
+  function ent(p,n){const t=p+n;if(!t||!p||!n)return 0;const a=p/t,b=n/t;return -(a*Math.log2(a)+b*Math.log2(b));}
+  function gini(p,n){const t=p+n;if(!t)return 0;const a=p/t,b=n/t;return 1-(a*a+b*b);}
+  function runDT(){
+    const [lp,ln]=dtL.value.split(',').map(Number), [rp,rn]=dtR.value.split(',').map(Number);
+    const P=(lp||0)+(rp||0), N=(ln||0)+(rn||0), T=Math.max(1,P+N), tl=(lp||0)+(ln||0), tr=(rp||0)+(rn||0);
+    const hs=ent(P,N), hl=ent(lp||0,ln||0), hr=ent(rp||0,rn||0), ig=hs-(tl/T)*hl-(tr/T)*hr;
+    outDT.innerHTML=`<strong>Parent (${P}+, ${N}−):</strong> H(S)=${hs.toFixed(3)}, Gini=${gini(P,N).toFixed(3)}<br><strong>H(Left)=</strong>${hl.toFixed(3)} · <strong>H(Right)=</strong>${hr.toFixed(3)} · <strong>Info Gain = ${ig.toFixed(3)}</strong>`;
+  }
+  ['dtL','dtR'].forEach(id=>document.getElementById(id).addEventListener('input',runDT)); runDT();
+
+  // Calc 4: PAC / MLP / SVM / Ada
+  function runML(){
+    const H=Math.max(1,+mlH.value||1000), [e,d]=mlED.value.split(',').map(Number);
+    const m=Math.ceil((1/Math.max(1e-6,e||0.1))*(Math.log(H)+Math.log(1/Math.max(1e-6,d||0.05))));
+    const lays=mlLay.value.split(',').map(Number).filter(x=>x>0);
+    let params=0; for(let i=0;i<lays.length-1;i++) params+=lays[i]*lays[i+1]+lays[i+1];
+    const [w1,w2]=mlW.value.split(',').map(Number); const norm=Math.hypot(w1||0,w2||0);
+    const err=Math.min(0.49,Math.max(0.01,+mlErr.value||0.2)), ada=0.5*Math.log((1-err)/err);
+    outML.innerHTML=`<strong>PAC m ≥</strong> ${m} examples · <strong>MLP Params:</strong> ${params} · <strong>SVM Margin:</strong> ${(2/Math.max(1e-6,norm)).toFixed(3)} (‖w‖=${norm.toFixed(2)}) · <strong>AdaBoost α:</strong> ${ada.toFixed(3)}`;
+  }
+  ['mlH','mlED','mlLay','mlW','mlErr'].forEach(id=>document.getElementById(id).addEventListener('input',runML)); runML();
+
+  // 50 MCQs (32 Book + 18 Bonus)
+  const quiz=[
+    {id:1,g:'book',q:'Father of AI who coined the term',o:['Alan Turing','John McCarthy','Marvin Minsky','Herbert Simon'],a:1,e:'Dartmouth Conference 1956 mein John McCarthy ne AI term diya.',w:'Turing ne Turing Test diya; Minsky ne Frames; Simon decision-making/GPS se jude hain.'},
+    {id:2,g:'book',q:'Search strategy that uses a FIFO queue',o:['DFS','BFS','A*','Hill climbing'],a:1,e:'BFS level-by-level FIFO queue use karta hai.',w:'DFS stack; A* priority queue; Hill climbing current state only.'},
+    {id:3,g:'book',q:'Space complexity of DFS (b branching, m depth)',o:['O(b^m)','O(bm)','O(b^d)','O(m)'],a:1,e:'DFS sirf current path + siblings store karta hai → O(bm).',w:'O(b^m) time hai; O(b^d) BFS space hai.'},
+    {id:4,g:'book',q:'A* is optimal when the heuristic is',o:['Overestimating','Admissible','Zero always','Random'],a:1,e:'Admissible h(n) ≤ h*(n) kabhi overestimate nahi karta.',w:'Overestimating suboptimal ho sakta hai; zero always UCS ban jaata hai.'},
+    {id:5,g:'book',q:'Which search can get stuck in a local maximum?',o:['BFS','A*','Hill climbing','UCS'],a:2,e:'Greedy local search sirf better neighbour dekhta hai.',w:'BFS, A*, UCS systematic global search hain.'},
+    {id:6,g:'book',q:'Alpha-beta pruning gives',o:['Different result than minimax','Same result as minimax, faster','Approximate result','Only for 1-player games'],a:1,e:'Pruned branches final minimax decision nahi badalti.',w:'Exact same optimal value milti hai.'},
+    {id:7,g:'book',q:'P → Q is equivalent to',o:['Q → P','¬P → ¬Q','¬Q → ¬P','P ∧ Q'],a:2,e:'Implication hamesha apne contrapositive ¬Q → ¬P ke equal hota hai.',w:'Q→P converse hai; ¬P→¬Q inverse hai.'},
+    {id:8,g:'book',q:'Prolog uses',o:['Forward chaining','Backward chaining','Breadth-first resolution','Fuzzy rules'],a:1,e:'Goal-driven backward chaining with Horn clauses.',w:'Forward chaining data-driven hota hai.'},
+    {id:9,g:'book',q:'Semantic networks represent knowledge as',o:['Rules','Graphs of nodes and links','Tables','Probabilities'],a:1,e:'Concepts = nodes, relations (IS-A, HAS-A) = labelled links.',w:'Baaki rules/tables/probabilities alag representations hain.'},
+    {id:10,g:'book',q:'Learning from labelled data is',o:['Unsupervised','Supervised','Reinforcement','Clustering'],a:1,e:'Har input (x) ke saath label (y) diya hota hai.',w:'Unsupervised unlabelled hai; RL rewards use karta hai.'},
+    {id:11,g:'book',q:'k-means is an example of',o:['Classification','Regression','Clustering','Reinforcement learning'],a:2,e:'Unsupervised grouping into k clusters.',w:'Classification/Regression supervised hain.'},
+    {id:12,g:'book',q:'Model performs well on training data but poorly on test data',o:['Underfitting','Overfitting','Regularization','Bias'],a:1,e:'Noise memorize karne se high variance (overfitting) hoti hai.',w:'Underfitting dono par poor perform karta hai.'},
+    {id:13,g:'book',q:'Precision is',o:['TP/(TP+FN)','TP/(TP+FP)','TN/(TN+FP)','(TP+TN)/Total'],a:1,e:'Predicted positives mein se kitne asli positive hain.',w:'(a) Recall; (c) Specificity; (d) Accuracy.'},
+    {id:14,g:'book',q:'Entropy of a 50:50 binary split',o:['0','0.5','1','2'],a:2,e:'−(0.5 log₂0.5 + 0.5 log₂0.5) = 1 bit.',w:'0 pure node ka hota hai; 0.5 binary Gini hai.'},
+    {id:15,g:'book',q:'ID3 selects attributes using',o:['Gini index','Information gain','Chi-square','Gain ratio'],a:1,e:'Quinlan\'s ID3 Info Gain maximize karta hai.',w:'CART Gini; C4.5 Gain Ratio.'},
+    {id:16,g:'book',q:'Naive Bayes assumes features are',o:['Dependent','Conditionally independent given the class','Normally distributed only','Binary only'],a:1,e:'Yehi "naive" assumption hai.',w:'Gaussian NB normal use karta hai, general NB nahi.'},
+    {id:17,g:'book',q:'P(A)=0.3, P(B|A)=0.5, P(B)=0.25. Find P(A|B)',o:['0.6','0.15','0.5','0.3'],a:0,e:'(0.5 × 0.3) / 0.25 = 0.15 / 0.25 = 0.6.',w:'0.15 sirf numerator joint probability hai.'},
+    {id:18,g:'book',q:'Algorithm used for finding the most likely state sequence in an HMM',o:['Forward','Baum-Welch','Viterbi','EM only'],a:2,e:'Dynamic programming decoding = Viterbi.',w:'Forward = likelihood; Baum-Welch = training.'},
+    {id:19,g:'book',q:'Baum-Welch is a special case of',o:['Gradient descent','EM algorithm','Genetic algorithm','Simulated annealing'],a:1,e:'Expectation-Maximization (EM) local optimum par converge hota hai.',w:'Baaki continuous/search optimizers hain.'},
+    {id:20,g:'book',q:'A single-layer perceptron cannot solve',o:['AND','OR','XOR','NOT'],a:2,e:'XOR linearly separable nahi hai.',w:'AND, OR, NOT linearly separable hain.'},
+    {id:21,g:'book',q:'ReLU(−3) equals',o:['−3','0','3','1'],a:1,e:'max(0, −3) = 0.',w:'Negative inputs zero par clamp ho jaate hain.'},
+    {id:22,g:'book',q:'Margin of an SVM is',o:['‖w‖','1/‖w‖','2/‖w‖','‖w‖²'],a:2,e:'Do support hyperplanes +1 aur −1 ke beech distance = 2/‖w‖.',w:'1/‖w‖ half-margin hai.'},
+    {id:23,g:'book',q:'Kernel trick is used in',o:['k-means','SVM','Apriori','Naive Bayes'],a:1,e:'Non-linear boundaries ke liye implicit high-dim mapping.',w:'Baaki algos kernel trick use nahi karte.'},
+    {id:24,g:'book',q:'GA operator that combines two parents',o:['Mutation','Selection','Crossover','Fitness'],a:2,e:'Crossover do parents ke bits exchange karke children banata hai.',w:'Mutation random bit flip (diversity).'},
+    {id:25,g:'book',q:'Boosting mainly reduces',o:['Variance','Bias','Data size','Features'],a:1,e:'Sequential learners pichle errors theek karke bias ghatate hain.',w:'Bagging mainly variance ghatata hai.'},
+    {id:26,g:'book',q:'Random forest is based on',o:['Boosting','Bagging','Stacking','Clustering'],a:1,e:'Bootstrap aggregation (bagging) of decision trees.',w:'Gradient Boosted Trees boosting use karte hain.'},
+    {id:27,g:'book',q:'Fuzzy intersection of 0.7 and 0.4',o:['0.7','0.4','0.28','1.1'],a:1,e:'Intersection = min(0.7, 0.4) = 0.4.',w:'0.7 union (max) hai.'},
+    {id:28,g:'book',q:'PAC learning framework was proposed by',o:['Valiant','Vapnik','Mitchell','Quinlan'],a:0,e:'Leslie Valiant (1984).',w:'Vapnik = VC/SVM; Mitchell = ML def; Quinlan = ID3.'},
+    {id:29,g:'book',q:'VC dimension of linear classifiers in 2-D',o:['2','3','4','Infinite'],a:1,e:'2D plane mein max 3 non-collinear points shatter ho sakte hain.',w:'4 points (XOR config) shatter nahi ho sakte.'},
+    {id:30,g:'book',q:'MEMM is better than HMM because it',o:['Is generative','Can use overlapping features','Has no parameters','Needs no training'],a:1,e:'Discriminative model arbitrary overlapping features allow karta hai.',w:'HMM generative hai, MEMM discriminative.'},
+    {id:31,g:'book',q:'Certainty factors were used in',o:['DENDRAL','MYCIN','ELIZA','XCON'],a:1,e:'MYCIN (medical blood-infection expert system).',w:'DENDRAL chemical; XCON computer config.'},
+    {id:32,g:'book',q:'Language designed for AI by John McCarthy',o:['Prolog','LISP','Python','Smalltalk'],a:1,e:'LISP (1958) symbolic list processing ke liye.',w:'Prolog logic programming (1972).'},
+    // 18 BONUS BHEL QUESTIONS
+    {id:33,g:'bonus',q:'BFS worst-case nodes for b=2, d=3 including root:',o:['8','14','15','16'],a:2,e:'1 + 2 + 4 + 8 = 15.',w:'Root count karna na bhulein.'},
+    {id:34,g:'bonus',q:'A* with h(n) = 0 reduces to:',o:['DFS','Uniform-cost search','Greedy BFS','Hill climbing'],a:1,e:'f(n) = g(n) + 0 = g(n), jo ki UCS hai.',w:'Sirf path cost g(n) consider hota hai.'},
+    {id:35,g:'bonus',q:'Uninformed search that is complete, optimal (unit costs) & O(bd) space:',o:['BFS','DFS','IDDFS','Bidirectional'],a:2,e:'Iterative Deepening DFS combines DFS space & BFS optimality.',w:'BFS O(b^d) space leta hai; DFS incomplete.'},
+    {id:36,g:'bonus',q:'Consistency h(n) ≤ c(n,n\') + h(n\') implies:',o:['Overestimation','Admissibility','Local maxima','Pruning'],a:1,e:'Consistent heuristic hamesha admissible hota hai.',w:'Converse hamesha true nahi (Ex 6.3).'},
+    {id:37,g:'bonus',q:'Alpha-beta pruning cuts off a branch when:',o:['α < β','α ≥ β','α = 0','β = ∞'],a:1,e:'Jab MAX guarantee ≥ MIN guarantee, aage dekhna bekaar.',w:'α < β par search continue rehti hai.'},
+    {id:38,g:'bonus',q:'Negation of ∀x P(x) in FOL is:',o:['∀x ¬P(x)','∃x ¬P(x)','¬∃x P(x)','∃x P(x)'],a:1,e:'"Sabke liye nahi" = "kam se kam ek ke liye false".',w:'Quantifier flip + inner negation dono zaroori hain.'},
+    {id:39,g:'bonus',q:'A Horn clause contains:',o:['Exactly 2 positive literals','At most one positive literal','No negative literals','Only variables'],a:1,e:'Max 1 positive literal (basis of Prolog & efficient chaining).',w:'Disjunction mein ≤1 positive.'},
+    {id:40,g:'bonus',q:'Retracting "Tweety can fly" after learning Tweety is a penguin is:',o:['Monotonic logic','Non-monotonic reasoning','Propositional resolution','Fuzzy defuzzification'],a:1,e:'New facts purane conclusions revise/retract kar sakte hain.',w:'Classical logic monotonic hota hai.'},
+    {id:41,g:'bonus',q:'MYCIN certainty factors 0.4 and 0.5 (both positive) combine to:',o:['0.9','0.7','0.2','0.45'],a:1,e:'0.4 + 0.5(1 − 0.4) = 0.4 + 0.3 = 0.7.',w:'Directly add (0.9) nahi karte.'},
+    {id:42,g:'bonus',q:'Recall formula from confusion matrix:',o:['TP/(TP+FP)','TP/(TP+FN)','TN/(TN+FP)','(TP+TN)/Total'],a:1,e:'Actual positives mein se kitne pakde gaye.',w:'(a) Precision; (c) Specificity.'},
+    {id:43,g:'bonus',q:'Gini index of a 50:50 binary split:',o:['0','0.25','0.5','1'],a:2,e:'1 − (0.5² + 0.5²) = 1 − 0.5 = 0.5.',w:'1 binary Entropy hai.'},
+    {id:44,g:'bonus',q:'Decision tree algorithm using Gain Ratio:',o:['ID3','C4.5','CART','Apriori'],a:1,e:'C4.5 gain ratio use karke many-valued bias fix karta hai.',w:'ID3=IG, CART=Gini.'},
+    {id:45,g:'bonus',q:'Trainable parameters in a 3–4–2 fully connected MLP (with biases):',o:['20','26','24','18'],a:1,e:'(3×4 + 4) + (4×2 + 2) = 16 + 10 = 26.',w:'Biases (4 + 2 = 6) add karna na bhulein.'},
+    {id:46,g:'bonus',q:'Activation function returning 0.5 at x=0 with range (0, 1):',o:['ReLU','tanh','Sigmoid','Step'],a:2,e:'1 / (1 + e⁰) = 1/2 = 0.5.',w:'tanh range −1 to 1 (0 at x=0).'},
+    {id:47,g:'bonus',q:'SVM with w = (6, 8) has margin:',o:['0.1','0.2','0.4','0.5'],a:1,e:'‖w‖ = √(36+64) = 10 ⇒ 2/10 = 0.2.',w:'Half-margin 0.1 hota hai.'},
+    {id:48,g:'bonus',q:'Problem suffered by MEMM that CRF solves:',o:['Vanishing gradient','Label bias problem','Belady\'s anomaly','Convoy effect'],a:1,e:'CRF global normalization se label bias solve karta hai.',w:'Baaki NN/OS problems hain.'},
+    {id:49,g:'bonus',q:'Bagging primarily reduces:',o:['Bias','Variance','Training data','Features'],a:1,e:'Parallel bootstrap averaging overfitting/variance ghatata hai.',w:'Boosting bias ghatata hai.'},
+    {id:50,g:'bonus',q:'HMM Forward algorithm time complexity (N states, T steps):',o:['O(NT)','O(N²T)','O(NT²)','O(2^T)'],a:1,e:'Har step T par N×N transitions compute hote hain.',w:'Viterbi bhi O(N²T) hota hai.'}
+  ];
+
+  let qState=lsG('bhel_ch6_quiz',{}), activeF='all';
+  const qGrid=document.getElementById('quizGrid');
+  function updScore(){
+    const keys=Object.keys(qState), ok=keys.filter(k=>qState[k]===quiz.find(x=>x.id===+k)?.a).length;
+    qAtt.textContent=keys.length; qOk.textContent=ok; qAcc.textContent=keys.length?Math.round(ok/keys.length*100)+'%':'0%';
+  }
+  function renderQ(){
+    qGrid.innerHTML='';
+    quiz.filter(q=>activeF==='all'||q.g===activeF||(activeF==='unanswered'&&!(q.id in qState))||(activeF==='wrong'&&(q.id in qState)&&qState[q.id]!==q.a)).forEach(q=>{
+      const c=document.createElement('div'); c.className='q-card';
+      c.innerHTML=`<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+(q.id-32):'Q'+q.id}</span><span class="q-topic">${q.g==='bonus'?'Bonus':'Book'}</span></div><div class="q-text">${q.q}</div>`;
+      const opts=document.createElement('div'); opts.className='q-opts';
+      const exp=document.createElement('div'); exp.className='explanation'+((q.id in qState)?' show':'');
+      exp.innerHTML=`<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}<div class="exp-wrong"><strong>Why others fail:</strong> ${q.w}</div>`;
+      q.o.forEach((txt,idx)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='q-opt'; b.textContent=`${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){b.disabled=true;if(idx===q.a)b.classList.add('correct');else if(idx===qState[q.id])b.classList.add('wrong');}
+        b.addEventListener('click',()=>{
+          if(q.id in qState)return; qState[q.id]=idx; lsS('bhel_ch6_quiz',qState);
+          Array.from(opts.children).forEach((el,i)=>{el.disabled=true;if(i===q.a)el.classList.add('correct');else if(i===idx)el.classList.add('wrong');});
+          exp.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      const tg=document.createElement('button'); tg.type='button'; tg.className='q-toggle';
+      tg.textContent=exp.classList.contains('show')?'Hide Solution':'Show Solution';
+      tg.addEventListener('click',()=>{const s=exp.classList.toggle('show');tg.textContent=s?'Hide Solution':'Show Solution';});
+      c.appendChild(opts); c.appendChild(tg); c.appendChild(exp); qGrid.appendChild(c);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(ch=>ch.addEventListener('click',()=>{
+    activeF=ch.dataset.qf; document.querySelectorAll('.quiz-chip').forEach(x=>x.classList.toggle('active',x===ch)); renderQ();
+  }));
+  qShowAll.addEventListener('click',()=>qGrid.querySelectorAll('.explanation').forEach(e=>e.classList.add('show')));
+  qReset.addEventListener('click',()=>{qState={};lsS('bhel_ch6_quiz',{});renderQ()});
+  renderQ();
+
+  // Checklist (14 items)
+  const chkItems=[
+    'Turing Test (1950), McCarthy (1956) & PEAS','Water jug state space & BFS/UCS/DFS/IDDFS/Bidir',
+    'A* f=g+h, admissibility vs consistency (Ex 6.3)','Minimax & Alpha-Beta pruning (Ex 6.4)',
+    'Propositional resolution, Horn clauses & FOL','Non-monotonic logic, Frames & Semantic Nets',
+    'Bayes\' theorem (Ex 6.6), CF (MYCIN) & Fuzzy sets','ML types, T–E–P & Bias–Variance trade-off',
+    'Confusion matrix metrics (Ex 6.8) & k-means (Ex 6.9)','PAC sample size (Ex 6.10) & VC dimension',
+    'ID3 (IG), C4.5 (Gain Ratio) & CART (Gini)','Naive Bayes (Ex 6.12) & Bayesian Belief Nets',
+    'HMM (Forward, Viterbi, Baum-Welch) & MEMM/CRF','MLP params, SVM margin, GA crossover & AdaBoost'
+  ];
+  let chkS=lsG('bhel_ch6_checks',[]);
+  const chkUl=document.getElementById('checklist');
+  function updChk(){const d=chkS.filter(Boolean).length;chkCount.textContent=`${d} / ${chkItems.length} mastered`;chkFill.style.width=(d/chkItems.length*100)+'%';}
+  chkItems.forEach((t,i)=>{
+    const li=document.createElement('li'); if(chkS[i])li.classList.add('done');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c6'+i; cb.checked=!!chkS[i];
+    const lb=document.createElement('label'); lb.htmlFor='c6'+i; lb.textContent=t;
+    cb.addEventListener('change',()=>{chkS[i]=cb.checked;li.classList.toggle('done',cb.checked);lsS('bhel_ch6_checks',chkS);updChk()});
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+  updChk();
+
+  // TOC, Search, Copy, Progress
+  const chapters=Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks=[];
+  function fillToc(el){
+    chapters.forEach(ch=>{
+      const a=document.createElement('a'); a.href='#'+ch.id;
+      const num=ch.dataset.num, title=ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML=`<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click',()=>{ch.open=true;const m=document.querySelector('.mobile-toc details');if(m&&window.innerWidth<=780)m.open=false;});
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(tocDesktop); fillToc(tocMobile);
+
+  document.querySelectorAll('pre').forEach(pre=>{
+    const code=pre.querySelector('code'); if(!code)return;
+    const b=document.createElement('button'); b.className='copy-btn'; b.type='button'; b.textContent='Copy';
+    b.addEventListener('click',()=>{
+      const ta=document.createElement('textarea'); ta.value=code.textContent; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');b.textContent='Copied!'}catch(e){b.textContent='Select'}
+      document.body.removeChild(ta); setTimeout(()=>b.textContent='Copy',1200);
+    });
+    pre.appendChild(b);
+  });
+
+  chapters.forEach(c=>c.dataset.search=c.textContent.toLowerCase());
+  function runSearch(){
+    const q=search.value.trim().toLowerCase();
+    searchClear.style.display=q?'block':'none'; let shown=0;
+    chapters.forEach(c=>{const m=!q||c.dataset.search.includes(q);c.style.display=m?'':'none';if(m){shown++;if(q)c.open=true;}});
+    searchMeta.style.display=q?'inline':'none'; searchMeta.textContent=`${shown}/${chapters.length}`;
+    noResults.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',runSearch);
+  searchClear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+  expandAll.addEventListener('click',()=>chapters.forEach(c=>c.open=true));
+  collapseAll.addEventListener('click',()=>chapters.forEach(c=>c.open=false));
+  printBtn.addEventListener('click',()=>{chapters.forEach(c=>c.open=true);window.print()});
+
+  function updP(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%'; readPct.textContent=pct+'%';
+  }
+  window.addEventListener('scroll',updP,{passive:true}); window.addEventListener('resize',updP); updP();
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=chapters.indexOf(e.target);tocLinks.forEach((a,j)=>a.classList.toggle('active',j===i||j===i+chapters.length));}
+  }),{rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

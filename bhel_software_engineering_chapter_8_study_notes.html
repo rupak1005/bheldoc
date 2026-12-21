@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Software Engineering — Chapter 8 Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL Master Notes Shell
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#f8faff; --ink:#17233c; --muted:#66728a;
+  --line:#dfe5f0; --navy:#101a33; --navy2:#182748; --blue:#4263eb; --cyan:#25a6b8;
+  --coral:#e76f51; --green:#23856d; --gold:#a86b16; --shadow:0 12px 32px rgba(21,37,71,.08);
+  --code:#111b31; --codeink:#e5efff; --quote:#eef4ff; --tablehead:#eaf0ff;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526; --panel:#151f34; --panel2:#1a2740; --ink:#edf2ff; --muted:#a7b3ca;
+  --line:#2c3a56; --navy:#080f1e; --navy2:#121e35; --blue:#91a6ff; --cyan:#62d1dc;
+  --coral:#ff9a7d; --green:#67c8a9; --gold:#f1bd68; --shadow:0 12px 32px rgba(0,0,0,.22);
+  --code:#080f1e; --codeink:#e5efff; --quote:#1b2a46; --tablehead:#202f4e;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em;
+  background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:1px 6px;color:var(--blue);
+}
+pre{
+  position:relative;background:var(--code);color:var(--codeink);
+  border:1px solid var(--line);border-radius:12px;padding:15px 18px;
+  overflow-x:auto;font:12.5px/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;
+  margin:12px 0 16px;white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+
+/* Progress Bar & Sticky Topbar */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:40px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:14px;display:grid;place-items:center;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:8px 54px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* 2-Column Layout & Sidebar */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:272px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:5.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:30px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1020px}
+
+/* Hero Banner */
+.hero{
+  background:linear-gradient(125deg,#101a33 0%,#182748 52%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"SE";position:absolute;right:24px;bottom:-44px;font-size:185px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.1;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);border-radius:999px;color:#edf6ff;
+}
+
+/* Chapter Cards */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:15px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:16px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:10px 24px 24px}
+.chapter-body h3{font-size:17.5px;margin:20px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:5px}
+.chapter-body h3:first-child{margin-top:8px}
+.chapter-body h4{font-size:14.5px;margin:14px 0 6px;color:var(--blue)}
+.chapter-body p{margin:8px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* Semantic Callout Boxes */
+.def-box,.analogy-box,.formula-box,.example-box,.trap-box{
+  margin:13px 0;padding:12px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--cyan);background:rgba(37,166,184,.08);
+}
+.analogy-box{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula-box{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.trap-box{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.example-box{
+  border-left-color:var(--blue);background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] .def-box{background:rgba(98,209,220,.10)}
+:root[data-theme="dark"] .analogy-box{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .trap-box{background:rgba(255,154,125,.11)}
+.box-lbl{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:5px;color:#fff;background:var(--cyan);
+}
+.analogy-box .box-lbl{background:var(--gold)}
+.formula-box .box-lbl{background:var(--green)}
+.trap-box .box-lbl{background:var(--coral)}
+.example-box .box-lbl{background:var(--blue)}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* Grids, Tables & SVGs */
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:10px 0}
+.mini-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.2px;
+}
+.mini-card strong{display:block;color:var(--blue);margin-bottom:4px}
+.table-wrap{overflow-x:auto;margin:11px 0 16px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.svg-wrap{
+  margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);text-align:center;
+}
+.svg-wrap svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* Calculators */
+.calc-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:15px 17px;margin:14px 0;
+}
+.calc-title{font-weight:800;font-size:14px;color:var(--blue);margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.calc-field input,.calc-field select{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;overflow-x:auto;
+}
+
+/* Practice Lab (50 MCQs) */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;margin:8px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard span.hl{color:var(--blue)}.quiz-scoreboard span.ok{color:var(--green)}.quiz-scoreboard span.bad{color:var(--coral)}
+.quiz-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-sel{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.q-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel);margin-bottom:11px}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;color:#fff;background:var(--blue)}
+.q-id.bonus{background:var(--gold)}
+.q-topic{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.q-text{font-weight:700;font-size:14px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.q-toggle{
+  margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--blue);
+  border-radius:7px;padding:4px 10px;font-size:11.8px;font-weight:700;
+}
+.explanation{
+  display:none;margin-top:9px;padding:11px 14px;border-radius:10px;
+  background:rgba(35,133,109,.08);border-left:4px solid var(--green);font-size:13px;line-height:1.58;
+}
+.explanation.show{display:block}
+.exp-wrong{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink);font-size:12.5px}
+
+/* Checklist */
+.chk-bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.chk-track{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.chk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:232px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}.hero::after{font-size:115px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}.chapter-body{padding:8px 14px 20px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:9.8pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.calc-grid,.quiz-controls,.q-toggle,.footer,.hero-tags{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 10px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:5px 0}
+  .def-box,.analogy-box,.formula-box,.example-box,.trap-box,.svg-wrap,.table-wrap,pre,.q-card{break-inside:avoid}
+  .explanation{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">SE</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 8 · Software Engineering</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search Waterfall, PERT, COCOMO, DFD, BVA…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand all</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Chapter Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete Beginner-Friendly Hinglish Notes</div>
+      <h1>Software Engineering</h1>
+      <p>SDLC &amp; process models (Waterfall, V-Model, Spiral, Agile/Scrum/XP), CMMI, CPM/PERT &amp; Risk, Function Points &amp; COCOMO, SRS/DFD/UML, Cohesion &amp; Coupling, McCabe V(G), QA/QC, Testing (BVA/White-box), Maintenance, 3 live calculators, and 50 MCQs.</p>
+      <div class="hero-tags">
+        <span>18 Sections</span>
+        <span>9 Worked Examples</span>
+        <span>6 SVG Diagrams</span>
+        <span>3 Live Calculators</span>
+        <span>50 Interactive MCQs</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Chapter Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- 0. LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ol>
+            <li>Explain why software engineering is needed and describe software process models;</li>
+            <li>Plan and schedule a project using CPM and PERT, and manage risks;</li>
+            <li>Estimate size, effort and time using function points and COCOMO;</li>
+            <li>Write a software requirements specification and draw DFDs, ER and UML models;</li>
+            <li>Apply design principles such as modularity, cohesion and coupling, and design user interfaces;</li>
+            <li>Explain construction, configuration management, quality management, reviews and testing techniques.</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- 8.1 SOFTWARE DEVELOPMENT ORIENTATION -->
+      <details class="chapter" id="sec-8-1" data-num="8.1" open>
+        <summary><span class="ch-badge">8.1</span> Software Development Orientation &amp; SDLC</summary>
+        <div class="chapter-body">
+          <h3>8.1.1 From Programs to Products</h3>
+          <p>50-line program akele likhna aasaan hai, par 200 logo ki team ke saath million-line banking system time aur budget mein banana alag cheez hai. 1960s mein bade projects late, over-budget aur buggy hote the — isse <strong>software crisis</strong> kaha gaya. <strong>1968 NATO conference</strong> mein <em>Software Engineering</em> term popular hua.</p>
+          <div class="def-box">
+            <span class="box-lbl">IEEE Definition</span>
+            <p><strong>Software Engineering</strong> is the application of a systematic, disciplined, quantifiable approach to the development, operation and maintenance of software.</p>
+          </div>
+          <div class="analogy-box">
+            <span class="box-lbl">Real-Life Analogy — Building a House</span>
+            <p>Owner se rooms/budget puchna = <strong>Requirements</strong> · Architect ka naksha = <strong>Design</strong> · Eent jodna = <strong>Coding</strong> · Inspector wiring/plumbing check kare = <strong>Testing</strong> · Chaabi dena = <strong>Deployment</strong> · Baad ki repair/extension = <strong>Maintenance</strong>. Deewar banne ke baad plan badalna mehenga hai — release ke baad requirements bug fix karna <strong>~100× zyada mehenga</strong> padta hai!</p>
+          </div>
+          <ul>
+            <li><strong>Software vs Hardware:</strong> Software <strong>develop</strong> hota hai, manufacture nahi · Software <strong>wear out nahi hota</strong> (par changes ke saath naye bugs aane se <em>deteriorate</em> hota hai) · Mostly custom-built · Product mein <strong>programs + documentation + operating procedures</strong> teeno aate hain.</li>
+          </ul>
+          <h3>8.1.2 Software Development Life Cycle (SDLC)</h3>
+          <p><strong>7 Phases:</strong> <code>Feasibility Study → Requirements Analysis → Design → Coding (Construction) → Testing → Deployment → Maintenance</code>.</p>
+          <div class="trap-box">
+            <span class="box-lbl">Exam Trap</span>
+            <p>SDLC ka <strong>sabse mehenga (costliest) phase Maintenance</strong> hota hai — total life-cycle cost ka <strong>60% to 70%</strong>!</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8.2 PROCESS MODELS, CMMI & ARCHITECTURE -->
+      <details class="chapter" id="sec-8-2" data-num="8.2" open>
+        <summary><span class="ch-badge">8.2</span> Software Process Models, CMMI &amp; Architecture</summary>
+        <div class="chapter-body">
+          <ul>
+            <li><strong>Waterfall (Royce, 1970):</strong> Strictly sequential; har phase ke docs agle ka input. Clear, fixed requirements ke liye best; working software sirf end mein milta hai.</li>
+            <li><strong>V-Model:</strong> Har dev phase ke saamne uska testing phase — <code>Requirements ↔ Acceptance</code>, <code>System Design ↔ System Testing</code>, <code>Architectural Design ↔ Integration</code>, <code>Module Design ↔ Unit</code>. Early test planning!</li>
+            <li><strong>Incremental:</strong> Chote-chote increments mein core features jaldi deliver karta hai.</li>
+            <li><strong>Prototyping:</strong> Jab requirements unclear hon — quick working model (<em>throwaway</em> ya <em>evolutionary</em>).</li>
+            <li><strong>RAD (Rapid Application Development):</strong> Reusable components se fast development.</li>
+            <li><strong>Spiral (Boehm, 1986):</strong> <strong>Risk-driven meta-model</strong>. 4 quadrants: (1) Objectives/constraints, (2) Risk analysis/prototyping, (3) Develop &amp; verify, (4) Plan next loop. Spiral ka <strong>radius = cumulative cost</strong>.</li>
+            <li><strong>Agile (Manifesto 2001):</strong> 4 values — <em>Individuals &amp; interactions</em> over processes/tools; <em>Working software</em> over comprehensive docs; <em>Customer collaboration</em> over contract negotiation; <em>Responding to change</em> over following a plan.
+              <ul>
+                <li><strong>Scrum:</strong> 2–4 week time-boxed <strong>sprints</strong>; Roles: <em>Product Owner, Scrum Master, Dev Team</em>; Artifacts: <em>Product Backlog, Sprint Backlog</em>; Events: <em>Sprint Planning, Daily Stand-up, Sprint Review, Retrospective</em>.</li>
+                <li><strong>XP (Extreme Programming):</strong> Pair programming, TDD, Continuous Integration, Small releases, Refactoring.</li>
+                <li><strong>DevOps:</strong> Automated CI/CD pipelines combining Dev + Ops.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Situation</th><th>Suitable Model</th></tr></thead>
+              <tbody>
+                <tr><td>Clear, fixed requirements; small project</td><td><strong>Waterfall</strong></td></tr>
+                <tr><td>Safety-critical; early test planning</td><td><strong>V-Model</strong></td></tr>
+                <tr><td>Unclear requirements</td><td><strong>Prototyping</strong></td></tr>
+                <tr><td>Large and high-risk project</td><td><strong>Spiral</strong></td></tr>
+                <tr><td>Core features needed early</td><td><strong>Incremental</strong></td></tr>
+                <tr><td>Rapidly changing requirements, close customer contact</td><td><strong>Agile (Scrum, XP)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG 1: V-Model + Spiral -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V-Model and Spiral 4-Quadrant Overview">
+              <g font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+                <text x="190" y="18" fill="var(--blue)" font-size="11.5">V-Model (Dev ↔ Test Pairing)</text>
+                <rect x="16" y="30" width="96" height="24" rx="5" fill="var(--quote)" stroke="var(--blue)"/><text x="64" y="46" fill="var(--blue)">Requirements</text>
+                <rect x="268" y="30" width="96" height="24" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="316" y="46" fill="var(--green)">Acceptance</text>
+                <line x1="112" y1="42" x2="268" y2="42" stroke="var(--muted)" stroke-dasharray="3 2"/>
+
+                <rect x="44" y="64" width="96" height="24" rx="5" fill="var(--quote)" stroke="var(--blue)"/><text x="92" y="80" fill="var(--blue)">System Design</text>
+                <rect x="240" y="64" width="96" height="24" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="288" y="80" fill="var(--green)">System Test</text>
+                <line x1="140" y1="76" x2="240" y2="76" stroke="var(--muted)" stroke-dasharray="3 2"/>
+
+                <rect x="72" y="98" width="96" height="24" rx="5" fill="var(--quote)" stroke="var(--blue)"/><text x="120" y="114" fill="var(--blue)">Arch. Design</text>
+                <rect x="212" y="98" width="96" height="24" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="260" y="114" fill="var(--green)">Integration</text>
+                <line x1="168" y1="110" x2="212" y2="110" stroke="var(--muted)" stroke-dasharray="3 2"/>
+
+                <rect x="100" y="132" width="84" height="24" rx="5" fill="var(--quote)" stroke="var(--blue)"/><text x="142" y="148" fill="var(--blue)">Module Des.</text>
+                <rect x="196" y="132" width="84" height="24" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="238" y="148" fill="var(--green)">Unit Test</text>
+                <rect x="155" y="160" width="70" height="20" rx="5" fill="var(--coral)"/><text x="190" y="174" fill="#fff">Coding</text>
+
+                <!-- Spiral -->
+                <text x="565" y="18" fill="var(--coral)" font-size="11.5">Spiral Model (Boehm 1986)</text>
+                <line x1="425" y1="102" x2="705" y2="102" stroke="var(--line)" stroke-width="1.5"/>
+                <line x1="565" y1="30" x2="565" y2="174" stroke="var(--line)" stroke-width="1.5"/>
+                <path d="M565 102 C565 82 595 82 595 102 C595 130 525 130 525 102 C525 60 620 60 620 102 C620 156 490 156 490 102" fill="none" stroke="var(--coral)" stroke-width="2.2"/>
+                <text x="485" y="52" fill="var(--blue)">1. Objectives</text>
+                <text x="645" y="52" fill="var(--coral)">2. Risk Analysis</text>
+                <text x="645" y="158" fill="var(--green)">3. Dev &amp; Verify</text>
+                <text x="485" y="158" fill="var(--gold)">4. Plan Next Loop</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 1 — V-Model phase-to-test pairing &amp; Spiral 4-quadrant risk-driven loop (radius = cost).</div>
+          </div>
+
+          <h3>8.2.1 CMMI Maturity Levels &amp; Software Architecture</h3>
+          <!-- SVG 2: CMMI Staircase -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMMI 5-Level Staircase">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="20" y="96" width="124" height="28" rx="6" fill="var(--coral)"/><text x="82" y="114" fill="#fff">L1: Initial</text>
+                <rect x="152" y="76" width="124" height="48" rx="6" fill="var(--gold)"/><text x="214" y="104" fill="#fff">L2: Managed</text>
+                <rect x="284" y="56" width="124" height="68" rx="6" fill="var(--cyan)"/><text x="346" y="94" fill="#061a24">L3: Defined</text>
+                <rect x="416" y="36" width="132" height="88" rx="6" fill="var(--blue)"/><text x="482" y="84" fill="#fff">L4: Quant. Mgmt</text>
+                <rect x="556" y="16" width="124" height="108" rx="6" fill="var(--green)"/><text x="618" y="74" fill="#fff">L5: Optimising</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 2 — SEI CMMI 5-Level Maturity Staircase (L1 Initial → L5 Optimising).</div>
+          </div>
+          <p><strong>Architecture styles:</strong> Layered (n-tier), Client-Server, MVC, Pipe-and-Filter, Event-Driven, Repository, SOA, Microservices.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gang of Four (23 Patterns)</th><th>Purpose</th><th>Classic Examples</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Creational</strong></td><td>Object creation mechanisms</td><td>Singleton, Factory, Builder</td></tr>
+                <tr><td><strong>Structural</strong></td><td>Composing classes/objects</td><td>Adapter, Decorator, Facade, Proxy</td></tr>
+                <tr><td><strong>Behavioural</strong></td><td>Communication &amp; responsibility</td><td>Observer, Strategy, Iterator, Command</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8.3 PROJECT MANAGEMENT: CPM, PERT & RISK -->
+      <details class="chapter" id="sec-8-3" data-num="8.3" open>
+        <summary><span class="ch-badge">8.3</span> Project Management — CPM, PERT &amp; Risk</summary>
+        <div class="chapter-body">
+          <p><strong>4 P's:</strong> People, Product, Process, Project. <strong>WBS</strong> (Work Breakdown Structure) splits work hierarchically; <strong>Gantt chart</strong> tracks horizontal bars against a calendar.</p>
+          <h3>8.3.1 CPM &amp; PERT</h3>
+          <p><strong>Critical Path</strong> = longest path = minimum project duration. Critical activities have <strong>zero slack</strong> (<code>Slack = LS − ES</code>; forward pass gives ES/EF, backward pass gives LS/LF).</p>
+
+          <!-- SVG 3: Worked Example 8.1 Activity Network -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example 8.1 CPM Activity Network">
+              <defs><marker id="ac1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--coral)"/></marker><marker id="ac2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <line x1="94" y1="74" x2="210" y2="42" stroke="var(--coral)" stroke-width="2.6" marker-end="url(#ac1)"/>
+                <line x1="274" y1="36" x2="394" y2="36" stroke="var(--coral)" stroke-width="2.6" marker-end="url(#ac1)"/>
+                <line x1="458" y1="42" x2="574" y2="74" stroke="var(--coral)" stroke-width="2.6" marker-end="url(#ac1)"/>
+                <line x1="94" y1="90" x2="210" y2="122" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ac2)"/>
+                <line x1="274" y1="128" x2="394" y2="128" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ac2)"/>
+                <line x1="458" y1="122" x2="574" y2="90" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ac2)"/>
+
+                <rect x="30" y="64" width="64" height="36" rx="8" fill="var(--coral)"/><text x="62" y="86" fill="#fff">A (3)</text>
+                <rect x="214" y="18" width="60" height="36" rx="8" fill="var(--coral)"/><text x="244" y="40" fill="#fff">B (4)</text>
+                <rect x="398" y="18" width="60" height="36" rx="8" fill="var(--coral)"/><text x="428" y="40" fill="#fff">D (5)</text>
+                <rect x="578" y="64" width="64" height="36" rx="8" fill="var(--coral)"/><text x="610" y="86" fill="#fff">F (2)</text>
+
+                <rect x="214" y="110" width="60" height="36" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="244" y="132" fill="var(--blue)">C (2)</text>
+                <rect x="398" y="110" width="60" height="36" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="428" y="132" fill="var(--blue)">E (6)</text>
+                <text x="336" y="158" font-size="10" fill="var(--coral)">Critical Path: A→B→D→F = 14 days (Slack 0) · Path A→C→E→F = 13 days (C slack = 1)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 3 — Worked Example 8.1 Activity Network.</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 8.1 — ES/EF/LS/LF &amp; Slack Table</span>
+            <div class="table-wrap" style="margin:6px 0">
+              <table>
+                <thead><tr><th>Activity</th><th class="num">Dur</th><th class="num">ES</th><th class="num">EF</th><th class="num">LS</th><th class="num">LF</th><th class="num">Slack (LS−ES)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A</strong></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num"><strong>0</strong></td></tr>
+                  <tr><td><strong>B</strong></td><td class="num">4</td><td class="num">3</td><td class="num">7</td><td class="num">3</td><td class="num">7</td><td class="num"><strong>0</strong></td></tr>
+                  <tr><td>C</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">6</td><td class="num">1</td></tr>
+                  <tr><td><strong>D</strong></td><td class="num">5</td><td class="num">7</td><td class="num">12</td><td class="num">7</td><td class="num">12</td><td class="num"><strong>0</strong></td></tr>
+                  <tr><td>E</td><td class="num">6</td><td class="num">5</td><td class="num">11</td><td class="num">6</td><td class="num">12</td><td class="num">1</td></tr>
+                  <tr><td><strong>F</strong></td><td class="num">2</td><td class="num">12</td><td class="num">14</td><td class="num">12</td><td class="num">14</td><td class="num"><strong>0</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ans-pill">✓ Critical Path: A–B–D–F (14 days) · Slack of C = 1 day</div>
+          </div>
+
+          <div class="formula-box">
+            <span class="box-lbl">PERT &amp; Risk Formulas</span>
+            <p><code>t<sub>e</sub> = (t<sub>o</sub> + 4t<sub>m</sub> + t<sub>p</sub>) / 6</code> &nbsp;|&nbsp; <code>σ = (t<sub>p</sub> − t<sub>o</sub>) / 6</code> &nbsp;|&nbsp; <code>Risk Exposure = Probability × Loss</code></p>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 8.2 &amp; Risk Exposure</span>
+            <p><strong>Ex 8.2:</strong> <code>t<sub>o</sub>=4, t<sub>m</sub>=6, t<sub>p</sub>=14</code> → <code>t<sub>e</sub> = (4+24+14)/6 = </code><strong><code>7 days</code></strong> · <code>σ = 10/6 ≈ </code><strong><code>1.67 days</code></strong>.<br>
+            <strong>8.3.2 Risk:</strong> Types (technical, schedule, cost, people); 4 responses (<em>avoid, transfer, mitigate, accept</em>). <code>30% × Rs 50,000 = </code><strong><code>Rs 15,000</code></strong>.</p>
+          </div>
+
+          <!-- LIVE CALCULATOR 1 -->
+          <div class="calc-card">
+            <div class="calc-title">⚡ Live Calculator 1 — PERT &amp; Risk Exposure</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Optimistic t_o</label><input id="pTo" type="number" value="4"></div>
+              <div class="calc-field"><label>Most Likely t_m</label><input id="pTm" type="number" value="6"></div>
+              <div class="calc-field"><label>Pessimistic t_p</label><input id="pTp" type="number" value="14"></div>
+              <div class="calc-field"><label>Risk Prob (0–1)</label><input id="rPr" type="number" step="0.05" value="0.3"></div>
+              <div class="calc-field"><label>Potential Loss (Rs)</label><input id="rLo" type="number" value="50000"></div>
+            </div>
+            <div class="calc-out" id="outPert"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8.4 ESTIMATION TECHNIQUES -->
+      <details class="chapter" id="sec-8-4" data-num="8.4" open>
+        <summary><span class="ch-badge">8.4</span> Estimation — Function Points &amp; COCOMO</summary>
+        <div class="chapter-body">
+          <h3>8.4.1 LOC vs Function Points (Albrecht, 1979)</h3>
+          <p><strong>LOC/KLOC</strong> language-dependent hai; <strong>Function Points (FP)</strong> language-independent functionality measure karta hai.</p>
+          <div class="two-col">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>FP Component</th><th class="num">Simple</th><th class="num">Avg</th><th class="num">Complex</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>EI</strong> (External Inputs)</td><td class="num">3</td><td class="num">4</td><td class="num">6</td></tr>
+                  <tr><td><strong>EO</strong> (External Outputs)</td><td class="num">4</td><td class="num">5</td><td class="num">7</td></tr>
+                  <tr><td><strong>EQ</strong> (External Inquiries)</td><td class="num">3</td><td class="num">4</td><td class="num">6</td></tr>
+                  <tr><td><strong>ILF</strong> (Internal Logical Files)</td><td class="num">7</td><td class="num">10</td><td class="num">15</td></tr>
+                  <tr><td><strong>EIF</strong> (External Interface Files)</td><td class="num">5</td><td class="num">7</td><td class="num">10</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Basic COCOMO Mode</th><th class="num">a</th><th class="num">b</th><th class="num">c</th><th class="num">d</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Organic</strong></td><td class="num">2.4</td><td class="num">1.05</td><td class="num">2.5</td><td class="num">0.38</td></tr>
+                  <tr><td><strong>Semi-detached</strong></td><td class="num">3.0</td><td class="num">1.12</td><td class="num">2.5</td><td class="num">0.35</td></tr>
+                  <tr><td><strong>Embedded</strong></td><td class="num">3.6</td><td class="num">1.20</td><td class="num">2.5</td><td class="num">0.32</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="formula-box">
+            <span class="box-lbl">FP &amp; Basic COCOMO Formulas</span>
+            <p><code>UFP = Σ(count × weight)</code> · <code>VAF = 0.65 + 0.01 × ΣF<sub>i</sub></code> (14 GSCs 0–5 ⇒ VAF <strong>0.65–1.35</strong>) · <code>FP = UFP × VAF</code>.<br>
+            <strong>COCOMO (Boehm 1981):</strong> <code>E = a(KLOC)<sup>b</sup></code> PM · <code>D = c E<sup>d</sup></code> months · <code>Avg Staff = E / D</code>.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 8.3 &amp; 8.4</span>
+            <p><strong>Ex 8.3 (FP):</strong> 20 EI, 12 EO, 8 EQ, 4 ILF, 2 EIF (all Avg), all 14 <code>F<sub>i</sub>=3</code> → <code>UFP = 80+60+32+40+14 = 226</code> · <code>VAF = 0.65 + 0.42 = 1.07</code> ⇒ <code>FP = 226 × 1.07 ≈ </code><strong><code>242</code></strong>.<br>
+            <strong>Ex 8.4 (Organic 32 KLOC):</strong> <code>E = 2.4 × 32<sup>1.05</sup> ≈ </code><strong><code>91 PM</code></strong> · <code>D = 2.5 × 91<sup>0.38</sup> ≈ </code><strong><code>13.9 mo</code></strong> · Staff ≈ <strong><code>6.6 people</code></strong>.</p>
+          </div>
+          <p>Also note: <strong>Intermediate COCOMO</strong> (15 cost drivers), <strong>COCOMO II</strong>, Expert judgement, Delphi, Analogy, Putnam model, Agile Story Points.</p>
+
+          <!-- LIVE CALCULATOR 2 -->
+          <div class="calc-card">
+            <div class="calc-title">⚡ Live Calculator 2 — Function Point &amp; Basic COCOMO Estimator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>EI (Avg=4)</label><input id="fEI" type="number" value="20"></div>
+              <div class="calc-field"><label>EO (Avg=5)</label><input id="fEO" type="number" value="12"></div>
+              <div class="calc-field"><label>EQ (Avg=4)</label><input id="fEQ" type="number" value="8"></div>
+              <div class="calc-field"><label>ILF (Avg=10)</label><input id="fILF" type="number" value="4"></div>
+              <div class="calc-field"><label>EIF (Avg=7)</label><input id="fEIF" type="number" value="2"></div>
+              <div class="calc-field"><label>ΣF_i (0–70)</label><input id="fSum" type="number" value="42" min="0" max="70"></div>
+              <div class="calc-field"><label>COCOMO Mode</label><select id="cMode"><option value="org">Organic</option><option value="semi">Semi-detached</option><option value="emb">Embedded</option></select></div>
+              <div class="calc-field"><label>KLOC</label><input id="cKloc" type="number" value="32" min="1"></div>
+            </div>
+            <div class="calc-out" id="outEst"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8.5 REQUIREMENTS & 8.6 MODELLING -->
+      <details class="chapter" id="sec-8-5" data-num="8.5–8.6" open>
+        <summary><span class="ch-badge">8.5–8.6</span> Requirements (SRS) &amp; Process/Data/UML Modelling</summary>
+        <div class="chapter-body">
+          <h3>8.5 Requirements Engineering</h3>
+          <p><strong>Elicitation:</strong> interviews, questionnaires, observation, brainstorming, JAD, use cases. <strong>Functional</strong> (<em>what</em>: "send OTP at login") vs <strong>Non-functional</strong> (qualities: "login page loads in ≤2s"). <strong>SRS (IEEE 830):</strong> 7 qualities — <em>correct, unambiguous, complete, consistent, verifiable, modifiable, traceable</em>; states <strong>WHAT, not HOW</strong>. <strong>Feasibility:</strong> technical, economic, operational, schedule.</p>
+          <h3>8.6 Modelling (DFD, Data, Time-Frame &amp; UML)</h3>
+          <p><strong>DFD:</strong> Level-0 = <strong>Context Diagram</strong> (whole system = 1 process). Child DFDs must be balanced. <strong>Exam Trap:</strong> DFD shows <strong>NO control flow</strong> (no loops/decisions). <strong>Data modelling:</strong> ER/UML Class + data dictionary. <strong>Time-frame:</strong> Statecharts, Sequence diagrams, Gantt/PERT. <strong>UML (14 types):</strong> Structural (class, object, component, deployment, package) · Behavioural (use case, activity, state machine) · Interaction (sequence, communication, timing, interaction overview). Use case: <code>&lt;&lt;include&gt;&gt;</code> (mandatory) vs <code>&lt;&lt;extend&gt;&gt;</code> (optional).</p>
+
+          <!-- SVG 4: Context Diagram (Fig 8.1) + 4 DFD Symbols -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 8.1 Library Context Diagram">
+              <defs><marker id="adfd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="28" y="34" width="110" height="44" rx="4" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/><text x="83" y="60" fill="var(--ink)">Student</text>
+                <circle cx="360" cy="56" r="42" fill="var(--quote)" stroke="var(--cyan)" stroke-width="2"/><text x="360" y="52" fill="var(--blue)">Library</text><text x="360" y="68" fill="var(--blue)">System</text>
+                <rect x="582" y="34" width="110" height="44" rx="4" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/><text x="637" y="60" fill="var(--ink)">Librarian</text>
+
+                <line x1="138" y1="45" x2="314" y2="45" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#adfd)"/><text x="226" y="37" font-size="9.5" fill="var(--muted)">book request</text>
+                <line x1="314" y1="67" x2="142" y2="67" stroke="var(--green)" stroke-width="1.8" marker-end="url(#adfd)"/><text x="226" y="82" font-size="9.5" fill="var(--green)">book, receipt</text>
+                <line x1="402" y1="45" x2="578" y2="45" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#adfd)"/><text x="490" y="37" font-size="9.5" fill="var(--muted)">reports</text>
+                <line x1="582" y1="67" x2="406" y2="67" stroke="var(--green)" stroke-width="1.8" marker-end="url(#adfd)"/><text x="490" y="82" font-size="9.5" fill="var(--green)">new books</text>
+
+                <!-- Legend -->
+                <text x="360" y="132" font-size="10" fill="var(--muted)">4 DFD Symbols: ○ Process · → Data Flow · ═ Data Store (open rect / parallel lines) · □ External Entity</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 4 (Figure 8.1) — Level-0 DFD (Context Diagram) for a Library System + 4 DFD symbol legend.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8.7 DESIGN, 8.8 UI & 8.9 CASE -->
+      <details class="chapter" id="sec-8-7" data-num="8.7–8.9" open>
+        <summary><span class="ch-badge">8.7–8.9</span> Design (Cohesion &amp; Coupling), UI Design &amp; CASE</summary>
+        <div class="chapter-body">
+          <p><strong>Design:</strong> Architectural (high-level) vs Detailed (low-level). Stepwise refinement (<strong>Wirth</strong>), Information hiding (<strong>Parnas, 1972</strong>). <strong>SOLID:</strong> Single Responsibility, Open–Closed, Liskov Substitution, Interface Segregation, Dependency Inversion. Keep <strong>fan-out low</strong>, <strong>fan-in high</strong>.</p>
+          <!-- SVG 5: Cohesion & Coupling Ladders -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cohesion and Coupling Quality Ladders">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="18" fill="var(--green)">COHESION (High = Good · Best → Worst)</text>
+                <rect x="20" y="28" width="310" height="22" rx="5" fill="var(--green)"/><text x="175" y="43" fill="#fff">1. Functional (Best) → 2. Sequential</text>
+                <rect x="20" y="54" width="310" height="22" rx="5" fill="var(--cyan)"/><text x="175" y="69" fill="#061a24">3. Communicational → 4. Procedural</text>
+                <rect x="20" y="80" width="310" height="22" rx="5" fill="var(--gold)"/><text x="175" y="95" fill="#fff">5. Temporal → 6. Logical</text>
+                <rect x="20" y="106" width="310" height="22" rx="5" fill="var(--coral)"/><text x="175" y="121" fill="#fff">7. Coincidental (Worst)</text>
+
+                <text x="545" y="18" fill="var(--blue)">COUPLING (Low = Good · Best → Worst)</text>
+                <rect x="390" y="28" width="310" height="22" rx="5" fill="var(--green)"/><text x="545" y="43" fill="#fff">1. Data (Best) → 2. Stamp</text>
+                <rect x="390" y="54" width="310" height="22" rx="5" fill="var(--cyan)"/><text x="545" y="69" fill="#061a24">3. Control → 4. External</text>
+                <rect x="390" y="80" width="310" height="22" rx="5" fill="var(--gold)"/><text x="545" y="95" fill="#fff">5. Common (Global data)</text>
+                <rect x="390" y="106" width="310" height="22" rx="5" fill="var(--coral)"/><text x="545" y="121" fill="#fff">6. Content (Worst — modifies internals)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 5 — Good Design Rule: High Cohesion (Functional) + Low Coupling (Data).</div>
+          </div>
+          <p><strong>8.8 UI Design:</strong> Mandel's 3 golden rules (<em>place user in control, reduce memory load, consistency</em>) &amp; Shneiderman's golden rules/feedback. 5 Usability metrics: learnability, efficiency, memorability, error rate, satisfaction.<br>
+          <strong>8.9 CASE Tools:</strong> <strong>Upper CASE</strong> (req/design) · <strong>Lower CASE</strong> (code/test/debug) · <strong>Integrated CASE</strong> + central repository (JIRA, Git, Selenium, Jenkins).</p>
+        </div>
+      </details>
+
+      <!-- 8.10 CONSTRUCTION & 8.11 SCM -->
+      <details class="chapter" id="sec-8-10" data-num="8.10–8.11" open>
+        <summary><span class="ch-badge">8.10–8.11</span> Construction, Cyclomatic Complexity &amp; SCM</summary>
+        <div class="chapter-body">
+          <p><strong>Structured programming (Böhm–Jacopini):</strong> sequence, selection, iteration. Debugging: brute force, backtracking, cause elimination.</p>
+          <div class="formula-box">
+            <span class="box-lbl">McCabe Cyclomatic Complexity &amp; Halstead Volume</span>
+            <p><code>V(G) = E − N + 2P = Predicate nodes + 1 = Planar regions</code> (min basis-path test cases).<br>
+            <strong>Halstead:</strong> <code>N = N₁ + N₂</code>, <code>n = n₁ + n₂</code>, <code>Volume V = N log₂ n</code>.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 8.5 &amp; 8.6</span>
+            <p><strong>Ex 8.5:</strong> 3 <code>if</code>s + 1 <code>while</code> = 4 decisions ⇒ <code>V(G) = 4 + 1 = </code><strong><code>5</code></strong>.<br>
+            <strong>Ex 8.6:</strong> 10 edges, 8 nodes, 1 component ⇒ <code>V(G) = 10 − 8 + 2 = </code><strong><code>4</code></strong>.</p>
+          </div>
+          <p><strong>8.11 SCM:</strong> SCI, <strong>Baseline</strong> (formally reviewed &amp; approved version; changed only via <strong>CCB</strong>), 5 activities (identification, version control, change control, auditing, status reporting). Centralised (<strong>SVN, CVS</strong>) vs Distributed (<strong>Git, Mercurial</strong>).</p>
+        </div>
+      </details>
+
+      <!-- 8.12 QUALITY MANAGEMENT & 8.13 REVIEWS -->
+      <details class="chapter" id="sec-8-12" data-num="8.12–8.13" open>
+        <summary><span class="ch-badge">8.12–8.13</span> Quality Management (QA/QC), Reliability &amp; Reviews</summary>
+        <div class="chapter-body">
+          <p><strong>QA</strong> (process-oriented, <em>prevents</em> defects) vs <strong>QC</strong> (product-oriented, <em>detects</em> defects). <strong>ISO 9001</strong> (QMS), ISO/IEC 25010, TQM, <strong>Six Sigma (3.4 DPMO)</strong>. McCall's 3 groups: Operation, Revision, Transition.</p>
+          <div class="formula-box">
+            <span class="box-lbl">Reliability &amp; Quality Formulas</span>
+            <p><code>MTBF = MTTF + MTTR</code> · <code>Availability = MTTF / (MTTF + MTTR)</code> · <code>R(t) = e<sup>−λt</sup></code> · <code>DRE = E / (E + D)</code></p>
+          </div>
+          <div class="example-box"><span class="box-lbl">Worked Example 8.7</span><p><code>MTTF = 950 h, MTTR = 50 h</code> ⇒ <code>MTBF = 1000 h</code> · <code>Availability = 950 / 1000 = </code><strong><code>95%</code></strong>.</p></div>
+          <p><strong>8.13 Reviews (Static — no execution):</strong> <em>Walkthrough</em> (informal, author-led) vs <em>Fagan Inspection</em> (formal: moderator, author, reader, recorder, inspectors; checklists; most effective).</p>
+        </div>
+      </details>
+
+      <!-- 8.14 TESTING & 8.15 MAINTENANCE -->
+      <details class="chapter" id="sec-8-14" data-num="8.14–8.15" open>
+        <summary><span class="ch-badge">8.14–8.15</span> Testing (Black/White-Box) &amp; Maintenance</summary>
+        <div class="chapter-body">
+          <p><strong>Dijkstra:</strong> Testing shows presence of bugs, never absence. <code>Error → Fault (bug) → Failure</code>. <strong>Verification</strong> ("building the product right?" — reviews) vs <strong>Validation</strong> ("building the right product?" — testing).</p>
+          <!-- SVG 6: Testing Pyramid + Stubs/Drivers -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Testing Pyramid and Top-Down vs Bottom-Up">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="165" y="16" fill="var(--blue)">Testing Levels</text>
+                <polygon points="165,24 215,52 115,52" fill="var(--coral)"/><text x="165" y="47" fill="#fff" font-size="9">Accept.</text>
+                <polygon points="110,56 220,56 248,84 82,84" fill="var(--gold)"/><text x="165" y="74" fill="#fff">System Testing</text>
+                <polygon points="77,88 253,88 281,116 49,116" fill="var(--cyan)"/><text x="165" y="106" fill="#061a24">Integration Testing</text>
+                <polygon points="44,120 286,120 310,144 20,144" fill="var(--green)"/><text x="165" y="136" fill="#fff">Unit Testing (Developers)</text>
+
+                <text x="530" y="16" fill="var(--blue)">Top-Down (Stubs) vs Bottom-Up (Drivers)</text>
+                <rect x="370" y="34" width="130" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="435" y="54" fill="var(--blue)">Main (Top-Down)</text>
+                <line x1="435" y1="66" x2="435" y2="90" stroke="var(--ink)" stroke-width="1.6"/>
+                <rect x="370" y="92" width="130" height="32" rx="6" fill="var(--panel)" stroke="var(--coral)" stroke-dasharray="4 2"/><text x="435" y="112" fill="var(--coral)">Stubs (called)</text>
+
+                <rect x="550" y="34" width="130" height="32" rx="6" fill="var(--panel)" stroke="var(--green)" stroke-dasharray="4 2"/><text x="615" y="54" fill="var(--green)">Drivers (caller)</text>
+                <line x1="615" y1="66" x2="615" y2="90" stroke="var(--ink)" stroke-width="1.6"/>
+                <rect x="550" y="92" width="130" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="615" y="112" fill="var(--blue)">Low Mod (Bottom-Up)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 6 — Testing levels &amp; Top-Down (Stubs) vs Bottom-Up (Drivers) integration.</div>
+          </div>
+          <p><strong>Acceptance:</strong> Alpha (developer site) vs Beta (customer site). <strong>Regression:</strong> re-run tests after change. <strong>Stress:</strong> beyond normal load limits.</p>
+          <div class="formula-box">
+            <span class="box-lbl">BVA Formulas (n independent variables)</span>
+            <p>Normal BVA = <strong><code>4n + 1</code></strong> · Robust BVA = <strong><code>6n + 1</code></strong> · Worst-case = <strong><code>5<sup>n</sup></code></strong> · Robust worst-case = <strong><code>7<sup>n</sup></code></strong>.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 8.8 &amp; 8.9</span>
+            <p><strong>Ex 8.8 (Ages 18–60):</strong> Classes: <code>&lt;18</code> (invalid), <code>18–60</code> (valid), <code>&gt;60</code> (invalid). Robust boundaries: <strong><code>17, 18, 19, 59, 60, 61</code></strong>.<br>
+            <strong>Ex 8.9 (<code>if (x&gt;0) y=1; z=y+2;</code>):</strong> Statement coverage = <strong><code>1</code></strong> (<code>x&gt;0</code>); Branch coverage = <strong><code>2</code></strong> (<code>x&gt;0</code> &amp; <code>x≤0</code>). <em>(100% branch ⇒ 100% statement!)</em></p>
+          </div>
+
+          <!-- LIVE CALCULATOR 3 -->
+          <div class="calc-card">
+            <div class="calc-title">⚡ Live Calculator 3 — Cyclomatic V(G), BVA &amp; Availability</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Edges E</label><input id="gE" type="number" value="10"></div>
+              <div class="calc-field"><label>Nodes N</label><input id="gN" type="number" value="8"></div>
+              <div class="calc-field"><label>BVA vars n</label><input id="bN" type="number" value="2" min="1" max="6"></div>
+              <div class="calc-field"><label>MTTF (h)</label><input id="mF" type="number" value="950"></div>
+              <div class="calc-field"><label>MTTR (h)</label><input id="mR" type="number" value="50"></div>
+            </div>
+            <div class="calc-out" id="outQA"></div>
+          </div>
+
+          <h3>8.15 Maintenance</h3>
+          <p><strong>4 Types:</strong> <em>Corrective</em> (fix bugs) · <em>Adaptive</em> (new OS/env) · <em>Perfective</em> (new features/perf — <strong>largest share!</strong>) · <em>Preventive</em> (restructure for future). Reverse engineering, Re-engineering, Forward engineering, Lehman's laws.</p>
+        </div>
+      </details>
+
+      <!-- 8.16 SUMMARY (43 POINTS) -->
+      <details class="chapter" id="sec-8-16" data-num="8.16" open>
+        <summary><span class="ch-badge">8.16</span> Complete 43-Point Rapid Summary</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="sum43"><thead><tr><th>#</th><th>Key Point</th><th>#</th><th>Key Point</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 8.17 INTERACTIVE PRACTICE LAB (50 MCQs) -->
+      <details class="chapter" id="sec-8-17" data-num="8.17" open>
+        <summary><span class="ch-badge">8.17</span> Interactive Practice Lab — 50 MCQs (32 Book + 18 Bonus)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div>Attempted: <span class="hl" id="qAtt">0</span>/50 &nbsp;|&nbsp; Correct: <span class="ok" id="qOk">0</span> &nbsp;|&nbsp; Wrong: <span class="bad" id="qBad">0</span> &nbsp;|&nbsp; Accuracy: <span class="hl" id="qAcc">0%</span></div>
+            <div style="display:flex;gap:6px"><button class="quiz-btn" id="qShowAll" type="button">Reveal All Answers</button><button class="quiz-btn" id="qReset" type="button">Reset Quiz</button></div>
+          </div>
+          <div class="quiz-controls">
+            <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+            <button class="quiz-chip" data-qf="book" type="button">Book MCQs (32)</button>
+            <button class="quiz-chip" data-qf="bonus" type="button">Bonus BHEL (18)</button>
+            <select class="quiz-sel" id="qTopic" aria-label="Filter by topic">
+              <option value="all">All Topics</option>
+              <option>Process/Agile</option>
+              <option>CPM/PERT/Est</option>
+              <option>Req/DFD/UML</option>
+              <option>Design/Metrics</option>
+              <option>QA/Testing/Maint</option>
+            </select>
+          </div>
+          <div id="quizGrid"></div>
+        </div>
+      </details>
+
+      <!-- 8.18 EXAM HOTSPOTS & CHECKLIST -->
+      <details class="chapter" id="sec-8-18" data-num="8.18" open>
+        <summary><span class="ch-badge">8.18</span> Exam Hotspots (14 Topics) &amp; Mastery Checklist</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Process models</td><td>Waterfall, prototyping, incremental, spiral (Boehm), V-model, agile (Scrum, XP).</td></tr>
+                <tr><td>2</td><td>Agile</td><td>Manifesto (2001); sprints, product backlog, daily stand-up; XP pair programming &amp; TDD.</td></tr>
+                <tr><td>3</td><td>Project mgmt</td><td>Planning, scheduling (Gantt, PERT, CPM critical path), risk mgmt, team org.</td></tr>
+                <tr><td>4</td><td>PERT</td><td>Expected time = (o+4m+p)/6; critical path has zero slack.</td></tr>
+                <tr><td>5</td><td>Estimation</td><td>LOC &amp; FP; COCOMO (Boehm 1981): organic, semi-detached, embedded; E = a(KLOC)^b.</td></tr>
+                <tr><td>6</td><td>Requirements</td><td>Functional vs non-functional; SRS (IEEE 830); feasibility; elicitation; validation.</td></tr>
+                <tr><td>7</td><td>Modelling</td><td>DFDs (context = level 0), data dictionary, ER, UML (use case, class, sequence, activity, state).</td></tr>
+                <tr><td>8</td><td>Design</td><td>Cohesion high (functional best, coincidental worst); coupling low (data best, content worst).</td></tr>
+                <tr><td>9</td><td>UI design</td><td>Usability; Shneiderman's golden rules; consistency and feedback.</td></tr>
+                <tr><td>10</td><td>CASE tools</td><td>Upper CASE (analysis, design) vs Lower CASE (coding, testing).</td></tr>
+                <tr><td>11</td><td>Config mgmt</td><td>Version control, baselines, change control board.</td></tr>
+                <tr><td>12</td><td>Quality</td><td>ISO 9001; CMMI 5 levels; reviews, walkthroughs, inspections.</td></tr>
+                <tr><td>13</td><td>Testing</td><td>Black box (EP, BVA) vs White box (statement, branch, path); V(G)=E−N+2; alpha &amp; beta.</td></tr>
+                <tr><td>14</td><td>Maintenance</td><td>Corrective, adaptive, perfective (largest), preventive.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Mastery Checklist (14 Auto-Saved Items)</h4>
+          <div class="chk-bar-row"><strong id="chkCount">0 / 14 mastered</strong><div class="chk-track"><div class="chk-fill" id="chkFill"></div></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+    </div>
+    <div class="no-results" id="noResults">No matching section found.</div>
+    <div class="footer">BHEL Technical Exam · Chapter 8: Software Engineering · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('bhel_se_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  themeToggle.addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_se_theme',n)}catch(e){}
+  });
+
+  // Summary 43
+  const s43=[
+    'SE popularised at: NATO 1968','Software does not: wear out','Costliest SDLC phase: maintenance','Fixed reqs model: Waterfall',
+    'Risk-driven model: Spiral (Boehm)','Phase↔Test pairing: V-model','Unclear reqs: prototyping','Scrum iteration: sprint',
+    'Pair programming: XP','Highest CMMI level: 5, Optimizing','Longest network path: critical path','PERT expected: (t_o+4t_m+t_p)/6',
+    'COCOMO by: Barry Boehm','Basic COCOMO effort: a(KLOC)^b','FP proposed by: Albrecht','SRS standard: IEEE 830',
+    'SRS describes: what, not how','Level 0 DFD: context diagram','DFD omits: control flow','Best/worst cohesion: functional / coincidental',
+    'Best/worst coupling: data / content','Good design: high cohesion, low coupling','Info hiding: Parnas','Cyclomatic complexity: McCabe',
+    'V(G) = E − N + 2','Upper CASE: req & design','Approved version: baseline','QA: process-oriented, prevents defects',
+    'Most formal review: inspection','Building product right?: verification','Building right product?: validation','Dummy called module: stub',
+    'Calling module: driver','Top-down uses: stubs','Customer site test: beta','Re-test after change: regression',
+    'BVA is: black-box','Basis path is: white-box','Normal BVA: 4n + 1','Availability: MTTF/(MTTF+MTTR)',
+    'Six Sigma: 3.4 DPMO','New OS maint: adaptive','New features maint: perfective'
+  ];
+  const tb43=document.querySelector('#sum43 tbody');
+  for(let i=0;i<22;i++){
+    const r=s43[i+22];
+    tb43.innerHTML+=`<tr><td class="num"><strong>${i+1}</strong></td><td>${s43[i]}</td>`+(r?`<td class="num"><strong>${i+23}</strong></td><td>${r}</td>`:'<td></td><td></td>')+'</tr>';
+  }
+
+  // Calc 1: PERT & Risk
+  function runPert(){
+    const o=+pTo.value||0, m=+pTm.value||0, p=+pTp.value||0;
+    const te=(o+4*m+p)/6, sd=(p-o)/6, re=(+rPr.value||0)*(+rLo.value||0);
+    outPert.innerHTML=`<strong>PERT Expected t<sub>e</sub>:</strong> ${te.toFixed(2)} days · <strong>Std Dev σ:</strong> ${sd.toFixed(2)} days · <strong>Risk Exposure:</strong> Rs ${re.toLocaleString('en-IN')}`;
+  }
+  ['pTo','pTm','pTp','rPr','rLo'].forEach(id=>document.getElementById(id).addEventListener('input',runPert)); runPert();
+
+  // Calc 2: FP & COCOMO
+  function runEst(){
+    const ufp=(+fEI.value||0)*4+(+fEO.value||0)*5+(+fEQ.value||0)*4+(+fILF.value||0)*10+(+fEIF.value||0)*7;
+    const vaf=0.65+0.01*(+fSum.value||0), fp=ufp*vaf;
+    const cfg={org:[2.4,1.05,2.5,0.38],semi:[3.0,1.12,2.5,0.35],emb:[3.6,1.20,2.5,0.32]}[cMode.value];
+    const k=Math.max(1,+cKloc.value||32), E=cfg[0]*Math.pow(k,cfg[1]), D=cfg[2]*Math.pow(E,cfg[3]);
+    outEst.innerHTML=`<strong>Function Points:</strong> UFP=${ufp}, VAF=${vaf.toFixed(2)}, <strong>FP ≈ ${fp.toFixed(1)}</strong><br>`+
+      `<strong>Basic COCOMO (${cMode.value}):</strong> Effort = <strong>${E.toFixed(1)} PM</strong> · Time = <strong>${D.toFixed(1)} mo</strong> · Staff = <strong>${(E/D).toFixed(1)}</strong>`;
+  }
+  ['fEI','fEO','fEQ','fILF','fEIF','fSum','cMode','cKloc'].forEach(id=>document.getElementById(id).addEventListener('input',runEst)); runEst();
+
+  // Calc 3: V(G), BVA & Availability
+  function runQA(){
+    const vg=(+gE.value||0)-(+gN.value||0)+2, n=Math.max(1,Math.floor(+bN.value||1));
+    const mf=+mF.value||0, mr=+mR.value||0, mtbf=mf+mr, av=mtbf?((mf/mtbf)*100):0;
+    outQA.innerHTML=`<strong>Cyclomatic V(G):</strong> ${vg} · <strong>BVA (n=${n}):</strong> Normal=${4*n+1}, Robust=${6*n+1}, Worst=${Math.pow(5,n)}, Rob-Worst=${Math.pow(7,n)}<br>`+
+      `<strong>Reliability:</strong> MTBF = <strong>${mtbf} h</strong> · Availability = <strong>${av.toFixed(2)}%</strong>`;
+  }
+  ['gE','gN','bN','mF','mR'].forEach(id=>document.getElementById(id).addEventListener('input',runQA)); runQA();
+
+  // 50 MCQs (32 Book + 18 Bonus)
+  const quiz=[
+    {id:1,g:'book',t:'Process/Agile',q:'The first formal SDLC model',o:['Spiral','Waterfall','Agile','RAD'],a:1,e:'Winston Royce ne 1970 mein Waterfall model formalise kiya.',w:'Spiral 1986, Agile 2001, RAD baad mein aaye.'},
+    {id:2,g:'book',t:'Process/Agile',q:'Model best suited for high-risk projects',o:['Waterfall','Spiral','RAD','Big bang'],a:1,e:'Spiral model ke har loop mein risk analysis quadrant hota hai.',w:'Waterfall/RAD risk-driven nahi hain.'},
+    {id:3,g:'book',t:'Process/Agile',q:'Prototyping is mainly used when',o:['Requirements are clear','Requirements are unclear','Budget is unlimited','Project is small'],a:1,e:'Working prototype unclear requirements ko clarify karta hai.',w:'Clear reqs ke liye Waterfall.'},
+    {id:4,g:'book',t:'Process/Agile',q:'Daily stand-up meeting belongs to',o:['Waterfall','Scrum','Spiral','V-model'],a:1,e:'Daily Scrum (15-min stand-up) Scrum ka core event hai.',w:'Baaki traditional models hain.'},
+    {id:5,g:'book',t:'Process/Agile',q:'CMMI level 3 is',o:['Initial','Managed','Defined','Optimizing'],a:2,e:'L1 Initial, L2 Managed, L3 Defined, L4 Quant. Managed, L5 Optimizing.',w:'Order yaad rakho: I-M-D-Q-O.'},
+    {id:6,g:'book',t:'CPM/PERT/Est',q:'PERT time with t_o=2, t_m=5, t_p=14',o:['5','6','7','8'],a:1,e:'(2 + 4×5 + 14) / 6 = 36 / 6 = 6.',w:'Simple average nahi, t_m ko 4 weight milta hai.'},
+    {id:7,g:'book',t:'CPM/PERT/Est',q:'Activities on the critical path have slack',o:['Positive','Negative','Zero','Infinite'],a:2,e:'Critical activity mein 1 din ka bhi delay poora project delay kar deta hai → slack = 0.',w:'Positive slack non-critical activities ka hota hai.'},
+    {id:8,g:'book',t:'CPM/PERT/Est',q:'Basic COCOMO effort for organic mode uses exponent',o:['1.05','1.12','1.20','0.38'],a:0,e:'Organic b = 1.05.',w:'1.12 semi-detached, 1.20 embedded, 0.38 time exponent d hai.'},
+    {id:9,g:'book',t:'CPM/PERT/Est',q:'Value adjustment factor range in FP',o:['0 to 1','0.65 to 1.35','1 to 2','0.5 to 1.5'],a:1,e:'0.65 + 0.01 × (0..70) = 0.65 to 1.35.',w:'14 GSCs × max 5 = 70.'},
+    {id:10,g:'book',t:'Req/DFD/UML',q:'SRS should describe',o:['How the system works internally','What the system should do','Source code','Test results'],a:1,e:'SRS black-box description hai — WHAT, not HOW.',w:'HOW design phase mein decide hota hai.'},
+    {id:11,g:'book',t:'Req/DFD/UML',q:'Context diagram is',o:['Level 0 DFD','Level 1 DFD','ER diagram','Class diagram'],a:0,e:'Level-0 DFD poore system ko 1 process dikhata hai.',w:'Level 1 decomposed hota hai.'},
+    {id:12,g:'book',t:'Req/DFD/UML',q:'Data store in DFD is shown as',o:['Circle','Arrow','Open rectangle / parallel lines','Diamond'],a:2,e:'Open rectangle / two parallel lines = data store.',w:'Circle=process, Arrow=flow, Diamond=ER rel.'},
+    {id:13,g:'book',t:'Design/Metrics',q:'Best type of cohesion',o:['Logical','Temporal','Functional','Coincidental'],a:2,e:'Functional cohesion = ek hi well-defined task.',w:'Coincidental sabse worst hai.'},
+    {id:14,g:'book',t:'Design/Metrics',q:'Worst type of coupling',o:['Data','Stamp','Control','Content'],a:3,e:'Content coupling mein ek module dusre ke internals modify karta hai.',w:'Data coupling sabse best hai.'},
+    {id:15,g:'book',t:'Req/DFD/UML',q:'UML diagram showing interaction over time',o:['Class','Sequence','Deployment','Component'],a:1,e:'Sequence diagram messages ko vertical time order mein dikhata hai.',w:'Class/Deployment/Component structural hain.'},
+    {id:16,g:'book',t:'Req/DFD/UML',q:'<<include>> relationship appears in',o:['Class diagram','Use case diagram','State diagram','Activity diagram'],a:1,e:'Use case diagram mein mandatory inclusion ke liye <<include>>.',w:'Optional ke liye <<extend>>.'},
+    {id:17,g:'book',t:'Design/Metrics',q:'Cyclomatic complexity for 9 edges, 7 nodes, 1 component',o:['2','3','4','16'],a:2,e:'E − N + 2P = 9 − 7 + 2(1) = 4.',w:'Direct formula.'},
+    {id:18,g:'book',t:'QA/Testing/Maint',q:'Testing done by developers on individual modules',o:['System','Unit','Acceptance','Beta'],a:1,e:'Smallest testable parts = Unit testing.',w:'Beta customer site par hota hai.'},
+    {id:19,g:'book',t:'QA/Testing/Maint',q:'Testing without knowledge of code',o:['White box','Black box','Glass box','Structural'],a:1,e:'Specification-based = Black-box testing.',w:'White/glass/structural code dekhte hain.'},
+    {id:20,g:'book',t:'QA/Testing/Maint',q:'Equivalence partitioning is a',o:['White box technique','Black box technique','Debugging technique','Review technique'],a:1,e:'Inputs ko classes mein divide karta hai bina code dekhe.',w:'White box mein path/branch coverage hoti hai.'},
+    {id:21,g:'book',t:'QA/Testing/Maint',q:'Testing to check that new changes did not break old features',o:['Smoke','Regression','Stress','Alpha'],a:1,e:'Modification ke baad purane tests re-run karna = Regression.',w:'Stress breaking point check karta hai.'},
+    {id:22,g:'book',t:'QA/Testing/Maint',q:'Testing beyond normal load limits',o:['Load','Stress','Unit','Usability'],a:1,e:'Stress testing breaking point dhoondhta hai.',w:'Load normal expected load check karta hai.'},
+    {id:23,g:'book',t:'QA/Testing/Maint',q:'Alpha testing is done',o:['At customer site','At developer site by users','By automated tools only','After release'],a:1,e:'Controlled developer environment mein users dwara.',w:'Beta customer site par hota hai.'},
+    {id:24,g:'book',t:'QA/Testing/Maint',q:'Bottom-up integration needs',o:['Stubs','Drivers','Both','Neither'],a:1,e:'Drivers lower modules ko call karte hain.',w:'Top-down mein stubs use hote hain.'},
+    {id:25,g:'book',t:'QA/Testing/Maint',q:'Inspection is a',o:['Dynamic testing','Static technique','Performance test','Debugging tool'],a:1,e:'Code execute kiye bina review = static.',w:'Dynamic mein code run hota hai.'},
+    {id:26,g:'book',t:'QA/Testing/Maint',q:'Availability with MTTF 990 h and MTTR 10 h',o:['99%','90%','98%','99.9%'],a:0,e:'990 / (990 + 10) = 990 / 1000 = 99%.',w:'MTBF = 1000 h.'},
+    {id:27,g:'book',t:'QA/Testing/Maint',q:'ISO 9001 is related to',o:['Coding standard','Quality management system','Network security','Database design'],a:1,e:'International QMS standard.',w:'Product quality ISO/IEC 25010 hai.'},
+    {id:28,g:'book',t:'QA/Testing/Maint',q:'Maintenance for a new operating system version',o:['Corrective','Adaptive','Perfective','Preventive'],a:1,e:'Environment change ke liye adapt karna = Adaptive.',w:'Corrective bugs; Perfective features.'},
+    {id:29,g:'book',t:'Design/Metrics',q:'Upper CASE tools are used in',o:['Coding','Testing','Analysis and design','Maintenance only'],a:2,e:'Early SDLC phases = Upper CASE.',w:'Coding/testing = Lower CASE.'},
+    {id:30,g:'book',t:'Design/Metrics',q:'Baseline in SCM means',o:['First draft','Formally reviewed and approved version','Deleted version','Test case'],a:1,e:'Sirf formal CCB change control se badal sakta hai.',w:'First draft baseline nahi hota.'},
+    {id:31,g:'book',t:'CPM/PERT/Est',q:'Risk exposure with probability 0.25 and loss Rs. 80,000',o:['Rs. 20,000','Rs. 80,000','Rs. 3,20,000','Rs. 25,000'],a:0,e:'0.25 × 80,000 = Rs. 20,000.',w:'Probability × Loss.'},
+    {id:32,g:'book',t:'QA/Testing/Maint',q:'Six Sigma quality means defects per million opportunities of',o:['3.4','34','0.34','340'],a:0,e:'3.4 DPMO.',w:'Standard Six Sigma benchmark.'},
+    // 18 BONUS BHEL QUESTIONS
+    {id:33,g:'bonus',t:'Process/Agile',q:'Software differs from hardware because software:',o:['Wears out over time','Does not wear out but deteriorates with changes','Is manufactured in factories','Needs no maintenance'],a:1,e:'Changes se naye bugs aane par deteriorate hota hai, physical wear-out nahi.',w:'Hardware wear out hota hai.'},
+    {id:34,g:'bonus',t:'Process/Agile',q:'Which SDLC phase typically consumes 60–70% of total cost?',o:['Requirements','Design','Coding','Maintenance'],a:3,e:'Maintenance sabse zyada time aur cost leta hai.',w:'Coding sirf chota hissa hota hai.'},
+    {id:35,g:'bonus',t:'Process/Agile',q:'Pair programming and TDD are core practices of:',o:['Waterfall','Extreme Programming (XP)','Spiral','CMMI'],a:1,e:'XP practices: pair programming, TDD, CI, refactoring.',w:'Scrum sprints/stand-up par focus karta hai.'},
+    {id:36,g:'bonus',t:'Process/Agile',q:'In V-Model, Architectural Design pairs with:',o:['Unit testing','Integration testing','System testing','Acceptance testing'],a:1,e:'Module↔Unit, Arch↔Integration, System↔System, Req↔Acceptance.',w:'Pairing level match karo.'},
+    {id:37,g:'bonus',t:'Design/Metrics',q:'Singleton, Factory and Builder belong to which GoF pattern group?',o:['Creational','Structural','Behavioural','Architectural'],a:0,e:'Object creation patterns = Creational.',w:'Adapter/Proxy Structural; Observer/Strategy Behavioural.'},
+    {id:38,g:'bonus',t:'CPM/PERT/Est',q:'Basic COCOMO embedded mode effort exponent b is:',o:['1.05','1.12','1.20','0.32'],a:2,e:'Embedded tight-constraint projects: a=3.6, b=1.20.',w:'0.32 time exponent d hai.'},
+    {id:39,g:'bonus',t:'CPM/PERT/Est',q:'In Function Points, ILF stands for:',o:['Internal Logic Flow','Internal Logical File','Interface Link File','Input Load Factor'],a:1,e:'Internal Logical File (weights 7/10/15).',w:'EIF = External Interface File.'},
+    {id:40,g:'bonus',t:'Req/DFD/UML',q:'Which of the following is NOT shown in a DFD?',o:['External entities','Data stores','Control flow / loops','Data flows'],a:2,e:'DFD sirf data movement dikhata hai, control flow/loops nahi.',w:'Control flow flowchart/activity diagram mein hota hai.'},
+    {id:41,g:'bonus',t:'Design/Metrics',q:'Information hiding principle was proposed by:',o:['Wirth','Parnas','Boehm','McCabe'],a:1,e:'David Parnas (1972).',w:'Wirth stepwise refinement; Boehm COCOMO/Spiral; McCabe V(G).'},
+    {id:42,g:'bonus',t:'Design/Metrics',q:'In SOLID principles, "O" stands for:',o:['Object-oriented','Open–Closed Principle','Optimal Coupling','Operation Hiding'],a:1,e:'Open for extension, closed for modification.',w:'S=SRP, O=OCP, L=LSP, I=ISP, D=DIP.'},
+    {id:43,g:'bonus',t:'Design/Metrics',q:'Halstead program volume formula is:',o:['N / log₂ n','N log₂ n','n log₂ N','E − N + 2'],a:1,e:'V = N log₂ n where N=N1+N2, n=n1+n2.',w:'E−N+2 McCabe V(G) hai.'},
+    {id:44,g:'bonus',t:'QA/Testing/Maint',q:'"Are we building the right product?" refers to:',o:['Verification','Validation','Inspection','Auditing'],a:1,e:'Validation = right product (testing); Verification = product right (reviews).',w:'Classic Boehm distinction.'},
+    {id:45,g:'bonus',t:'QA/Testing/Maint',q:'Robust BVA test cases for n independent variables:',o:['4n + 1','6n + 1','5^n','7^n'],a:1,e:'Normal 4n+1, Robust 6n+1, Worst 5^n, Robust worst 7^n.',w:'6 values per variable + 1 nominal.'},
+    {id:46,g:'bonus',t:'QA/Testing/Maint',q:'Which statement about white-box coverage is TRUE?',o:['100% statement implies 100% branch','100% branch implies 100% statement','Both are identical','Neither is testable'],a:1,e:'Branch coverage statement coverage se stronger hai.',w:'Ex 8.9 mein statement=1 par branch=2 tests.'},
+    {id:47,g:'bonus',t:'QA/Testing/Maint',q:'Top-down integration testing uses:',o:['Drivers','Stubs','Only automated tools','No dummy modules'],a:1,e:'Missing lower modules ko replace karne ke liye Stubs.',w:'Bottom-up Drivers use karta hai.'},
+    {id:48,g:'bonus',t:'QA/Testing/Maint',q:'Which maintenance type accounts for the largest share?',o:['Corrective','Adaptive','Perfective','Preventive'],a:2,e:'Naye features & enhancements (Perfective) sabse bada share lete hain.',w:'Corrective bugs fix karta hai.'},
+    {id:49,g:'bonus',t:'QA/Testing/Maint',q:'Defect Removal Efficiency (DRE) with E=90 before delivery, D=10 after:',o:['80%','90%','10%','95%'],a:1,e:'DRE = E / (E + D) = 90 / 100 = 90%.',w:'Formula E/(E+D).'},
+    {id:50,g:'bonus',t:'Design/Metrics',q:'Which pair correctly matches Distributed vs Centralised VCS?',o:['SVN vs Git','Git vs SVN','CVS vs Mercurial','Jenkins vs JIRA'],a:1,e:'Git & Mercurial distributed hain; SVN & CVS centralised.',w:'Jenkins CI server; JIRA issue tracker.'}
+  ];
+
+  let qState=lsG('bhel_se_quiz',{}), activeF='all', activeT='all';
+  const qGrid=document.getElementById('quizGrid');
+  function updScore(){
+    const keys=Object.keys(qState), ok=keys.filter(k=>qState[k]===quiz.find(x=>x.id===+k)?.a).length;
+    qAtt.textContent=keys.length; qOk.textContent=ok; qBad.textContent=keys.length-ok;
+    qAcc.textContent=keys.length?Math.round(ok/keys.length*100)+'%':'0%';
+  }
+  function renderQ(){
+    qGrid.innerHTML='';
+    quiz.filter(q=>{
+      const okF=activeF==='all'||q.g===activeF;
+      const okT=activeT==='all'||q.t===activeT;
+      return okF&&okT;
+    }).forEach(q=>{
+      const c=document.createElement('div'); c.className='q-card';
+      c.innerHTML=`<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+(q.id-32):'Q'+q.id}</span><span class="q-topic">${q.t}</span></div><div class="q-text">${q.q}</div>`;
+      const opts=document.createElement('div'); opts.className='q-opts';
+      const exp=document.createElement('div'); exp.className='explanation'+((q.id in qState)?' show':'');
+      exp.innerHTML=`<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}<div class="exp-wrong"><strong>Why others fail:</strong> ${q.w}</div>`;
+      q.o.forEach((txt,idx)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='q-opt'; b.textContent=`${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){b.disabled=true;if(idx===q.a)b.classList.add('correct');else if(idx===qState[q.id])b.classList.add('wrong');}
+        b.addEventListener('click',()=>{
+          if(q.id in qState)return; qState[q.id]=idx; lsS('bhel_se_quiz',qState);
+          Array.from(opts.children).forEach((el,i)=>{el.disabled=true;if(i===q.a)el.classList.add('correct');else if(i===idx)el.classList.add('wrong');});
+          exp.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      const tg=document.createElement('button'); tg.type='button'; tg.className='q-toggle';
+      tg.textContent=exp.classList.contains('show')?'Hide Solution':'Show Solution';
+      tg.addEventListener('click',()=>{const s=exp.classList.toggle('show');tg.textContent=s?'Hide Solution':'Show Solution';});
+      c.appendChild(opts); c.appendChild(tg); c.appendChild(exp); qGrid.appendChild(c);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(ch=>ch.addEventListener('click',()=>{
+    activeF=ch.dataset.qf; document.querySelectorAll('.quiz-chip').forEach(x=>x.classList.toggle('active',x===ch)); renderQ();
+  }));
+  qTopic.addEventListener('change',()=>{activeT=qTopic.value;renderQ();});
+  qShowAll.addEventListener('click',()=>qGrid.querySelectorAll('.explanation').forEach(e=>e.classList.add('show')));
+  qReset.addEventListener('click',()=>{qState={};lsS('bhel_se_quiz',{});renderQ()});
+  renderQ();
+
+  // Checklist (14 items)
+  const chkItems=[
+    'Software crisis, NATO 1968 & SDLC 7 phases','Waterfall, V-Model, Spiral, Agile/Scrum/XP',
+    'CMMI 5 levels & GoF 23 Design Patterns','CPM critical path (Ex 8.1) & PERT (Ex 8.2)',
+    'Risk exposure & 4 response strategies','Function Points (Ex 8.3) & Basic COCOMO (Ex 8.4)',
+    'Functional vs Non-functional & SRS IEEE 830','DFD 4 symbols, Level-0 Context & UML 14 types',
+    'Cohesion (7) & Coupling (6) ladders + SOLID','UI Golden Rules (Mandel/Shneiderman) & CASE',
+    'McCabe V(G) (Ex 8.5–8.6), Halstead & SCM','QA vs QC, ISO 9001, Six Sigma & Availability (Ex 8.7)',
+    'Testing levels, Stubs/Drivers, BVA (Ex 8.8–8.9)','4 Maintenance types & 43 summary points'
+  ];
+  let chkS=lsG('bhel_se_checks',[]);
+  const chkUl=document.getElementById('checklist');
+  function updChk(){const d=chkS.filter(Boolean).length;chkCount.textContent=`${d} / ${chkItems.length} mastered`;chkFill.style.width=(d/chkItems.length*100)+'%';}
+  chkItems.forEach((t,i)=>{
+    const li=document.createElement('li'); if(chkS[i])li.classList.add('done');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c8'+i; cb.checked=!!chkS[i];
+    const lb=document.createElement('label'); lb.htmlFor='c8'+i; lb.textContent=t;
+    cb.addEventListener('change',()=>{chkS[i]=cb.checked;li.classList.toggle('done',cb.checked);lsS('bhel_se_checks',chkS);updChk()});
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+  updChk();
+
+  // TOC, Search, Progress & Scroll Spy
+  const chapters=Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks=[];
+  function fillToc(el){
+    chapters.forEach(ch=>{
+      const a=document.createElement('a'); a.href='#'+ch.id;
+      const num=ch.dataset.num, title=ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML=`<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click',()=>{ch.open=true;const m=document.querySelector('.mobile-toc details');if(m&&window.innerWidth<=780)m.open=false;});
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(tocDesktop); fillToc(tocMobile);
+
+  chapters.forEach(c=>c.dataset.search=c.textContent.toLowerCase());
+  function runSearch(){
+    const q=search.value.trim().toLowerCase();
+    searchClear.style.display=q?'block':'none'; let shown=0;
+    chapters.forEach(c=>{const m=!q||c.dataset.search.includes(q);c.style.display=m?'':'none';if(m){shown++;if(q)c.open=true;}});
+    searchMeta.style.display=q?'inline':'none'; searchMeta.textContent=`${shown}/${chapters.length}`;
+    noResults.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',runSearch);
+  searchClear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+  expandAll.addEventListener('click',()=>chapters.forEach(c=>c.open=true));
+  collapseAll.addEventListener('click',()=>chapters.forEach(c=>c.open=false));
+  printBtn.addEventListener('click',()=>{chapters.forEach(c=>c.open=true);window.print()});
+
+  function updP(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%'; readPct.textContent=pct+'%';
+  }
+  window.addEventListener('scroll',updP,{passive:true}); window.addEventListener('resize',updP); updP();
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=chapters.indexOf(e.target);tocLinks.forEach((a,j)=>a.classList.toggle('active',j===i||j===i+chapters.length));}
+  }),{rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

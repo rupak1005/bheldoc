@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Data Structures and Algorithms — Chapter 2 Complete Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL_Master_Notes_All_10_Chapters.html
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#f8faff;
+  --ink:#17233c;
+  --muted:#66728a;
+  --line:#dfe5f0;
+  --navy:#101a33;
+  --navy2:#182748;
+  --blue:#4263eb;
+  --cyan:#25a6b8;
+  --coral:#e76f51;
+  --green:#23856d;
+  --gold:#a86b16;
+  --code:#111b31;
+  --codeink:#e5efff;
+  --quote:#eef4ff;
+  --tablehead:#eaf0ff;
+  --shadow:0 12px 32px rgba(21,37,71,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;
+  --panel:#151f34;
+  --panel2:#1a2740;
+  --ink:#edf2ff;
+  --muted:#a7b3ca;
+  --line:#2c3a56;
+  --navy:#080f1e;
+  --navy2:#121e35;
+  --blue:#91a6ff;
+  --cyan:#62d1dc;
+  --coral:#ff9a7d;
+  --green:#67c8a9;
+  --gold:#f1bd68;
+  --code:#080f1e;
+  --codeink:#e5efff;
+  --quote:#1b2a46;
+  --tablehead:#202f4e;
+  --shadow:0 12px 32px rgba(0,0,0,.22);
+}
+
+/* =====================================================================
+   BASE & TYPOGRAPHY
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.9em;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+  color:var(--blue);
+}
+pre{
+  position:relative;
+  background:var(--code);
+  color:var(--codeink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+  overflow-x:auto;
+  font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  margin:14px 0 18px;
+  white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:9px;right:9px;
+  background:#223354;color:#e5efff;border:1px solid #3c5482;
+  border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+.kw{color:#7da6ff;font-weight:700}
+.ty{color:#62d1dc}
+.cm{color:#7e92b3;font-style:italic}
+.nu{color:#ffd8a8}
+
+/* =====================================================================
+   PROGRESS BAR & STICKY TOPBAR
+   ===================================================================== */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;
+  background:rgba(16,26,51,.96);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+}
+:root[data-theme="dark"] .topbar{background:rgba(8,15,30,.96)}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:15px;
+  display:grid;place-items:center;letter-spacing:-.04em;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:9px 58px 9px 34px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1);color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-wrap input:focus{border-color:#62d1dc;box-shadow:0 0 0 3px rgba(98,209,220,.2)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  display:none;background:rgba(255,255,255,.16);color:#fff;border:0;
+  border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* =====================================================================
+   2-COLUMN LAYOUT & SIDEBAR
+   ===================================================================== */
+.layout{
+  max-width:1520px;margin:0 auto;
+  display:grid;grid-template-columns:272px minmax(0,1fr);
+  gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;
+  max-height:calc(100vh - 96px);overflow-y:auto;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 9px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{
+  font-size:11px;font-weight:800;color:var(--blue);
+  background:var(--quote);padding:2px 8px;border-radius:999px;
+}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;
+  color:var(--muted);text-decoration:none;
+  padding:6.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;
+  border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:28px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.sidebar-note{
+  margin:13px 6px 2px;padding:10px 12px;border-radius:10px;
+  background:var(--quote);color:var(--muted);font-size:11.2px;line-height:1.5;
+  border-left:3px solid var(--cyan);
+}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1040px}
+
+/* =====================================================================
+   HERO BANNER
+   ===================================================================== */
+.hero{
+  background:linear-gradient(128deg,#101a33 0%,#182748 56%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"DS";position:absolute;right:24px;bottom:-46px;
+  font-size:180px;font-weight:950;letter-spacing:-.06em;
+  color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.6vw,40px);line-height:1.12;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:740px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);
+  border-radius:999px;color:#edf6ff;
+}
+
+/* =====================================================================
+   COLLAPSIBLE CHAPTER CARDS
+   ===================================================================== */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;margin:16px 0;box-shadow:var(--shadow);
+  overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:17px 22px;
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));
+  font-size:17.5px;font-weight:800;line-height:1.3;
+  border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;
+  border-radius:8px;background:var(--tablehead);color:var(--blue);
+  font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);
+  background:var(--panel2);border:1px solid var(--line);
+  padding:3px 9px;border-radius:999px;letter-spacing:.04em;
+  flex-shrink:0;font-variant-numeric:tabular-nums;
+}
+.chapter-body{padding:10px 24px 26px}
+.chapter-body h3{font-size:18.5px;letter-spacing:-.015em;margin:24px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.chapter-body h3:first-child{margin-top:10px}
+.chapter-body h4{font-size:15px;margin:16px 0 6px;color:var(--blue)}
+.chapter-body p{margin:9px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* =====================================================================
+   STYLED CALLOUT BOXES
+   ===================================================================== */
+.def-box,.analogy-box,.formula-box,.proc-box,.trap-box,.example-box{
+  margin:14px 0;padding:13px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.analogy-box{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula-box{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.proc-box{border-left-color:var(--cyan);background:rgba(37,166,184,.08)}
+.trap-box{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.example-box{
+  border-left-color:var(--blue);background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] .analogy-box{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .proc-box{background:rgba(98,209,220,.10)}
+:root[data-theme="dark"] .trap-box{background:rgba(255,154,125,.11)}
+
+.box-label{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.12em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px;
+  color:#fff;background:var(--blue);
+}
+.analogy-box .box-label{background:var(--gold)}
+.formula-box .box-label{background:var(--green)}
+.proc-box .box-label{background:var(--cyan);color:#061a24}
+.trap-box .box-label{background:var(--coral)}
+.example-box .box-label{background:var(--blue)}
+.def-box p,.analogy-box p,.formula-box p,.proc-box p,.trap-box p,.example-box p{margin:4px 0}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);
+  color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* =====================================================================
+   TABLES & INLINE SVG CONTAINERS
+   ===================================================================== */
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border-radius:12px;border:1px solid var(--line)}
+table{
+  width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;
+  font-variant-numeric:tabular-nums;background:var(--panel);
+}
+th,td{padding:8.5px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.diagram-box{
+  margin:14px 0 18px;padding:14px;border-radius:14px;
+  background:var(--panel2);border:1px solid var(--line);text-align:center;
+}
+.diagram-box svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.diagram-caption{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* Hash Table Strip */
+.hash-strip{
+  display:grid;grid-template-columns:repeat(10,minmax(42px,1fr));gap:6px;
+  margin:12px 0;overflow-x:auto;
+}
+.hash-slot{
+  border:1px solid var(--line);border-radius:8px;background:var(--panel);
+  text-align:center;padding:6px 4px;font-size:12px;
+}
+.hash-slot.filled{border-color:var(--blue);background:var(--quote)}
+.hash-idx{font-size:10px;color:var(--muted);font-weight:700}
+.hash-val{font-size:13px;font-weight:800;color:var(--ink);margin-top:2px}
+
+/* =====================================================================
+   INTERACTIVE CALCULATOR LAB
+   ===================================================================== */
+.calc-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin:16px 0;
+}
+.calc-title{font-size:12.5px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.calc-field input,.calc-field select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums;
+}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.preset-btn{
+  padding:4px 10px;border-radius:7px;border:1px solid var(--line);
+  background:var(--panel);color:var(--blue);font-size:11.5px;font-weight:700;
+}
+.preset-btn:hover{border-color:var(--blue);background:var(--quote)}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;
+  overflow-x:auto;
+}
+
+/* =====================================================================
+   INTERACTIVE 50-QUESTION PRACTICE LAB
+   ===================================================================== */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;margin:10px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard .metrics{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink)}
+.quiz-scoreboard span.hl{color:var(--blue)}
+.quiz-scoreboard span.ok{color:var(--green)}
+.quiz-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:14px;
+}
+.quiz-filters{display:flex;flex-wrap:wrap;gap:6px}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-btn{
+  padding:6px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;
+}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.quiz-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.q-card{
+  border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  background:var(--panel);box-shadow:0 4px 14px rgba(21,37,71,.04);
+}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{
+  font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;
+  color:#fff;background:var(--blue);letter-spacing:.04em;
+}
+.q-id.bonus{background:var(--gold)}
+.q-topic{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+}
+.q-text{font-weight:700;font-size:14.2px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px;margin:8px 0}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt:disabled{cursor:default;opacity:.92}
+.q-opt.correct{background:rgba(35,133,109,.14);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.14);border-color:var(--coral);color:var(--coral)}
+.q-ans{
+  display:none;margin-top:10px;padding:10px 13px;border-radius:10px;
+  background:rgba(35,133,109,.09);border-left:4px solid var(--green);font-size:13px;
+}
+.q-ans.show{display:block}
+
+/* Checklist */
+.checklist{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{
+  display:none;background:var(--panel);border:1px dashed var(--line);
+  border-radius:14px;padding:28px;text-align:center;color:var(--muted);
+}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 0 10px}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media(max-width:1040px){
+  .layout{grid-template-columns:232px minmax(0,1fr);gap:16px}
+}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}
+  .toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}
+  .sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}
+  .hero::after{font-size:115px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}
+  .chapter-body{padding:8px 14px 20px}
+}
+
+/* =====================================================================
+   PRINT / PDF SAFE CSS
+   ===================================================================== */
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:10pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.quiz-controls,.footer,.hero-tags,#sec-calc-lab{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}
+  .hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 12px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13.5pt;break-after:avoid}
+  .chapter>summary::before{display:none}
+  .chapter-body{padding:6px 0}
+  .def-box,.analogy-box,.formula-box,.proc-box,.trap-box,.example-box,.diagram-box,.table-wrap,pre,.q-card{break-inside:avoid}
+  .q-ans{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">DS</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 2 · Data Structures &amp; Algorithms</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search Master Theorem, AVL, Dijkstra, NP…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand All</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse All</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐ Theme</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Section Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+    <div class="sidebar-note">
+      <strong>Study Flow:</strong> Hinglish intuition → SVG / Table → Formula / Trap → Worked Example → Live Lab → 50 MCQs.
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete beginner-friendly notes · Chapter 2</div>
+      <h1>Data Structures and Algorithms</h1>
+      <p>Zero-omission BHEL Technical Exam study companion — simple Hinglish intuition, crisp English definitions, 10 theme-aware SVG diagrams, all 22 worked examples, 3 live calculators, 40-point summary, 14 exam hotspots, and 50 interactive MCQs.</p>
+      <div class="hero-tags">
+        <span>17 sections (2.1–2.17)</span>
+        <span>22 worked examples</span>
+        <span>10 SVG diagrams</span>
+        <span>3 live calculators</span>
+        <span>50 interactive MCQs</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Section Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- 0. LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ul>
+            <li>Analyse the time and space complexity of simple programs and solve common recurrences;</li>
+            <li>Describe arrays, linked lists, stacks, queues, trees, heaps, hash tables, tries and graphs, and the cost of their operations;</li>
+            <li>Trace sorting, searching, traversal, shortest-path and spanning-tree algorithms by hand;</li>
+            <li>Recognise divide and conquer, greedy, dynamic programming and backtracking solutions;</li>
+            <li>Explain the classes P, NP, NP-complete, NP-hard and PSPACE.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 2.1 WHY DSA? -->
+      <details class="chapter" id="sec-2-1" data-num="2.1" open>
+        <summary><span class="ch-badge">2.1</span> Why Data Structures and Algorithms?</summary>
+        <div class="chapter-body">
+          <p>Maan lo aapke paas <strong>1 lakh (100,000)</strong> phone numbers कागज की parchiyon par hain. Agar woh random dher mein pade hon, toh ek number dhundhne mein lagbhag <strong>1,00,000 looks</strong> lag sakte hain. Par agar wahi parchiyan <strong>sorted</strong> rakhi hon, toh beech se khol kar left/right decide karte hue sirf <strong>~17 looks</strong> (<code>log₂(100,000) ≈ 16.6</code>) mein number mil jaayega! Data same hai — sirf arrangement aur search method badla.</p>
+          <div class="def-box">
+            <span class="box-label">Definition — Data Structure &amp; Algorithm</span>
+            <p>A <strong>data structure</strong> is a way of organising data in memory so that it can be used efficiently. An <strong>algorithm</strong> is a finite, unambiguous sequence of steps that solves a problem. A correct algorithm must <strong>terminate</strong> and produce the right output for every valid input.</p>
+          </div>
+          <ul>
+            <li><strong>Linear DS:</strong> elements ek sequence mein — arrays, linked lists, stacks, queues.</li>
+            <li><strong>Non-linear DS:</strong> hierarchies ya networks — trees, graphs.</li>
+            <li><strong>Static DS:</strong> size fix when created (array). <strong>Dynamic DS:</strong> grow/shrink at runtime (linked list).</li>
+          </ul>
+          <div class="analogy-box">
+            <span class="box-label">All 7 Real-Life Analogies</span>
+            <div class="table-wrap" style="margin:8px 0 0">
+              <table>
+                <thead><tr><th>Data Structure</th><th>Real-Life Analogy</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Array</strong></td><td>Row of numbered lockers — you can open locker 57 directly.</td></tr>
+                  <tr><td><strong>Linked List</strong></td><td>Treasure hunt where each clue tells you where the next clue is.</td></tr>
+                  <tr><td><strong>Stack</strong></td><td>Pile of plates (top plate goes on/off first).</td></tr>
+                  <tr><td><strong>Queue</strong></td><td>Line at a ticket counter (first in, first served).</td></tr>
+                  <tr><td><strong>Tree</strong></td><td>Family tree or organisation chart.</td></tr>
+                  <tr><td><strong>Graph</strong></td><td>Road map connecting cities.</td></tr>
+                  <tr><td><strong>Hash Table</strong></td><td>Library catalogue telling you exactly which shelf holds a book.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.2 ANALYSING ALGORITHMS -->
+      <details class="chapter" id="sec-2-2" data-num="2.2" open>
+        <summary><span class="ch-badge">2.2</span> Analysing Algorithms &amp; Master Theorem</summary>
+        <div class="chapter-body">
+          <h3>2.2.1 Counting Steps Instead of Seconds</h3>
+          <p>Seconds machine aur compiler par depend karte hain, isliye hum <strong>basic operations</strong> ko input size <code>n</code> ke function ke roop mein count karte hain:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Growth Rate</th><th class="num">n = 10</th><th class="num">n = 100</th><th class="num">n = 1000</th></tr></thead>
+              <tbody>
+                <tr><td><code>log₂ n</code></td><td class="num">3.3</td><td class="num">6.6</td><td class="num">10</td></tr>
+                <tr><td><code>n</code></td><td class="num">10</td><td class="num">100</td><td class="num">1000</td></tr>
+                <tr><td><code>n log₂ n</code></td><td class="num">33</td><td class="num">664</td><td class="num">9966</td></tr>
+                <tr><td><code>n²</code></td><td class="num">100</td><td class="num">10<sup>4</sup></td><td class="num">10<sup>6</sup></td></tr>
+                <tr><td><code>2<sup>n</sup></code></td><td class="num">1024</td><td class="num">1.3 × 10<sup>30</sup></td><td class="num">astronomically large</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG DIAGRAM 1: Growth Rate Curves -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Growth Rate Curves">
+              <line x1="60" y1="185" x2="640" y2="185" stroke="var(--ink)" stroke-width="1.6"/>
+              <line x1="60" y1="185" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.6"/>
+              <text x="645" y="190" font-size="11" font-weight="800" fill="var(--muted)">n (input size)</text>
+              <text x="20" y="28" font-size="11" font-weight="800" fill="var(--muted)">Ops</text>
+              <!-- O(1) -->
+              <line x1="60" y1="176" x2="620" y2="176" stroke="var(--green)" stroke-width="2"/>
+              <text x="626" y="180" font-size="11" font-weight="800" fill="var(--green)">O(1)</text>
+              <!-- O(log n) -->
+              <path d="M 60 176 Q 160 152, 620 144" fill="none" stroke="var(--cyan)" stroke-width="2.2"/>
+              <text x="626" y="148" font-size="11" font-weight="800" fill="var(--cyan)">O(log n)</text>
+              <!-- O(n) -->
+              <line x1="60" y1="185" x2="620" y2="100" stroke="var(--blue)" stroke-width="2.2"/>
+              <text x="626" y="104" font-size="11" font-weight="800" fill="var(--blue)">O(n)</text>
+              <!-- O(n log n) -->
+              <path d="M 60 185 Q 320 130, 620 55" fill="none" stroke="var(--gold)" stroke-width="2.2"/>
+              <text x="626" y="59" font-size="11" font-weight="800" fill="var(--gold)">O(n log n)</text>
+              <!-- O(n^2) -->
+              <path d="M 60 185 Q 240 165, 360 28" fill="none" stroke="var(--coral)" stroke-width="2.4"/>
+              <text x="366" y="34" font-size="11" font-weight="800" fill="var(--coral)">O(n²)</text>
+              <!-- O(2^n) -->
+              <path d="M 60 185 Q 150 182, 200 28" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <text x="206" y="34" font-size="11" font-weight="800" fill="var(--coral)">O(2ⁿ)</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.0 — Growth rate comparison: exponential O(2ⁿ) explodes while O(log n) stays nearly flat.</div>
+          </div>
+
+          <h3>2.2.2 Asymptotic Notation</h3>
+          <ul>
+            <li><strong>Big-O</strong> <code>f(n) = O(g(n))</code>: upper bound (<code>f(n) ≤ c·g(n)</code> for large <code>n</code>).</li>
+            <li><strong>Big-Omega</strong> <code>f(n) = Ω(g(n))</code>: lower bound (at least as fast).</li>
+            <li><strong>Big-Theta</strong> <code>f(n) = Θ(g(n))</code>: tight bound (both upper &amp; lower).</li>
+            <li><strong>little-o / little-ω:</strong> strictly slower / strictly faster.</li>
+            <li>Polynomial rule: highest term rakho, constants hatao → <code>3n³ + 2n² + 100 = Θ(n³)</code>.</li>
+            <li><strong>Worst case</strong> (max work), <strong>Average case</strong>, <strong>Best case</strong>; <strong>Space complexity</strong> (extra memory); <strong>Lower bound</strong> (comparison sort ≥ <code>Ω(n log n)</code> worst case).</li>
+          </ul>
+          <div class="formula-box">
+            <span class="box-label">Growth Hierarchy (Slowest → Fastest)</span>
+            <p><code>1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; n! &lt; n<sup>n</sup></code></p>
+          </div>
+
+          <h3>2.2.3 Rules for Simple Programs</h3>
+          <div class="proc-box">
+            <span class="box-label">5-Step Procedure</span>
+            <ol>
+              <li>Simple statement costs <code>O(1)</code>.</li>
+              <li>Loop running <code>n</code> times with <code>O(1)</code> body costs <code>O(n)</code>.</li>
+              <li>Nested loops: multiply the counts.</li>
+              <li>Sequential statements: add costs and keep the largest.</li>
+              <li>Loop multiplying/dividing counter by a constant runs <code>O(log n)</code> times.</li>
+            </ol>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.1 &amp; Example 2.2</span>
+            <p><strong>Ex 2.1:</strong> <code>for (i=1; i*i &lt;= n; i++) x++;</code> → stops when <code>i &gt; √n</code> → <strong><code>O(√n)</code></strong>.</p>
+            <p><strong>Ex 2.2:</strong> <code>for (i=1; i&lt;=n; i++) for (j=1; j&lt;=n; j=j*2) x++;</code> → outer <code>n</code>, inner <code>⌊log₂ n⌋ + 1</code> → <strong><code>O(n log n)</code></strong>.</p>
+          </div>
+
+          <h3>2.2.4 Recurrences and the Master Theorem</h3>
+          <div class="formula-box">
+            <span class="box-label">Master Theorem</span>
+            <p>For <code>T(n) = a·T(n/b) + Θ(n<sup>k</sup> log<sup>p</sup> n)</code> with <code>a ≥ 1, b &gt; 1</code>:</p>
+            <ul>
+              <li>If <code>a &gt; b<sup>k</sup></code>: <code>T(n) = Θ(n<sup>log<sub>b</sub> a</sup>)</code></li>
+              <li>If <code>a = b<sup>k</sup></code> and <code>p &gt; −1</code>: <code>T(n) = Θ(n<sup>k</sup> log<sup>p+1</sup> n)</code></li>
+              <li>If <code>a &lt; b<sup>k</sup></code> and <code>p ≥ 0</code>: <code>T(n) = Θ(n<sup>k</sup> log<sup>p</sup> n)</code></li>
+            </ul>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Recurrence</th><th>Classic Example</th><th>Solution</th></tr></thead>
+              <tbody>
+                <tr><td><code>T(n) = T(n/2) + 1</code></td><td>Binary search</td><td><code>O(log n)</code></td></tr>
+                <tr><td><code>T(n) = 2T(n/2) + n</code></td><td>Merge sort</td><td><code>O(n log n)</code></td></tr>
+                <tr><td><code>T(n) = T(n−1) + 1</code></td><td>Linear recursion</td><td><code>O(n)</code></td></tr>
+                <tr><td><code>T(n) = T(n−1) + n</code></td><td>Selection-style recursion</td><td><code>O(n²)</code></td></tr>
+                <tr><td><code>T(n) = 2T(n−1) + 1</code></td><td>Tower of Hanoi</td><td><code>O(2<sup>n</sup>)</code></td></tr>
+                <tr><td><code>T(n) = 7T(n/2) + n²</code></td><td>Strassen matrix mult.</td><td><code>O(n<sup>log₂ 7</sup>) ≈ O(n<sup>2.81</sup>)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.3 — Solve T(n) = 4T(n/2) + n</span>
+            <p><code>a = 4, b = 2, k = 1</code> → <code>b<sup>k</sup> = 2 &lt; a (4)</code> → Case 1: <code>Θ(n<sup>log₂ 4</sup>) = </code><strong><code>Θ(n²)</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.3 ARRAYS AND LINKED LISTS -->
+      <details class="chapter" id="sec-2-3" data-num="2.3" open>
+        <summary><span class="ch-badge">2.3</span> Arrays and Linked Lists</summary>
+        <div class="chapter-body">
+          <p>Array contiguous memory use karta hai (O(1) direct access, par fixed size aur front insert O(n)). Linked list har element ko ek <strong>node</strong> (<code>data + next</code>) mein store karta hai; head pointer list start ko point karta hai aur last node <code>NULL</code> ko. <strong>Doubly linked list</strong> mein <code>prev</code> bhi hota hai (given node delete O(1)). <strong>Circular list</strong> mein last node wapas first ko point karta hai.</p>
+
+          <!-- SVG DIAGRAM 2 (Fig 2.1): Singly + Doubly LL -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Singly and Doubly Linked List">
+              <defs>
+                <marker id="arrLL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"/>
+                </marker>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <text x="20" y="22" text-anchor="start" fill="var(--blue)">Singly Linked List (10 → 20 → 30)</text>
+                <text x="48" y="61" fill="var(--cyan)">head</text>
+                <line x1="70" y1="57" x2="108" y2="57" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrLL)"/>
+                <rect x="112" y="38" width="110" height="38" rx="7" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <line x1="176" y1="38" x2="176" y2="76" stroke="var(--blue)" stroke-width="1.2"/>
+                <text x="144" y="61" fill="var(--ink)">10</text><circle cx="199" cy="57" r="4" fill="var(--blue)"/>
+                <line x1="203" y1="57" x2="258" y2="57" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrLL)"/>
+
+                <rect x="262" y="38" width="110" height="38" rx="7" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <line x1="326" y1="38" x2="326" y2="76" stroke="var(--blue)" stroke-width="1.2"/>
+                <text x="294" y="61" fill="var(--ink)">20</text><circle cx="349" cy="57" r="4" fill="var(--blue)"/>
+                <line x1="353" y1="57" x2="408" y2="57" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrLL)"/>
+
+                <rect x="412" y="38" width="110" height="38" rx="7" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <line x1="476" y1="38" x2="476" y2="76" stroke="var(--blue)" stroke-width="1.2"/>
+                <text x="444" y="61" fill="var(--ink)">30</text><text x="499" y="61" font-size="9.5" fill="var(--coral)">NULL</text>
+
+                <!-- Doubly LL inset -->
+                <text x="20" y="106" text-anchor="start" fill="var(--green)">Doubly Linked List (prev + data + next)</text>
+                <rect x="112" y="114" width="110" height="34" rx="7" fill="var(--panel2)" stroke="var(--green)" stroke-width="1.5"/>
+                <text x="167" y="135" fill="var(--ink)">10</text>
+                <rect x="262" y="114" width="110" height="34" rx="7" fill="var(--panel2)" stroke="var(--green)" stroke-width="1.5"/>
+                <text x="317" y="135" fill="var(--ink)">20</text>
+                <line x1="222" y1="125" x2="258" y2="125" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrLL)"/>
+                <line x1="262" y1="138" x2="226" y2="138" stroke="var(--coral)" stroke-width="1.8" marker-end="url(#arrLL)"/>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 2.1 — Singly Linked List &amp; Doubly Linked List bidirectional pointers.</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Operation</th><th>Array</th><th>Singly Linked List</th></tr></thead>
+              <tbody>
+                <tr><td>Access i-th element</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+                <tr><td>Insert at beginning</td><td><code>O(n)</code></td><td><code>O(1)</code></td></tr>
+                <tr><td>Insert at end</td><td><code>O(1)</code> (if space)</td><td><code>O(n)</code>, or <code>O(1)</code> with tail pointer</td></tr>
+                <tr><td>Search</td><td><code>O(n)</code>; <code>O(log n)</code> if sorted</td><td><code>O(n)</code></td></tr>
+                <tr><td>Memory</td><td>Contiguous, no overhead</td><td>Extra pointer per node</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="trap-box">
+            <span class="box-label">Exam Trap — Delete Last Node</span>
+            <p>Singly linked list mein <strong>last node delete karna <code>O(n)</code></strong> hota hai <strong>even with a tail pointer</strong> (kyunki second-last node dhoondhna padta hai). Doubly linked list mein yeh <strong><code>O(1)</code></strong> hai!</p>
+          </div>
+          <p><strong>2 Classic Linked-List Techniques:</strong> (1) <strong>In-place reversal</strong> — 3 pointers (<code>prev, curr, next</code>), <code>O(n)</code> time, <code>O(1)</code> space. (2) <strong>Floyd's Tortoise &amp; Hare</strong> — <code>slow (+1), fast (+2)</code> for finding the <em>middle node</em> and <em>cycle detection</em>.</p>
+        </div>
+      </details>
+
+      <!-- 2.4 & 2.5 STACKS & QUEUES -->
+      <details class="chapter" id="sec-2-4" data-num="2.4–2.5" open>
+        <summary><span class="ch-badge">2.4–2.5</span> Stacks, Expression Conversion &amp; Queues</summary>
+        <div class="chapter-body">
+          <h3>2.4 Stacks (LIFO)</h3>
+          <p><strong>LIFO</strong> (Last In, First Out). <code>push</code>, <code>pop</code>, <code>peek</code> = <code>O(1)</code>. Full push = <strong>overflow</strong>; empty pop = <strong>underflow</strong>. Uses: recursion/function calls, undo, browser back, bracket matching, DFS/backtracking, expression evaluation.</p>
+<pre><code><span class="ty">int</span> s[MAX], top = <span class="nu">-1</span>;
+<span class="ty">void</span> push(<span class="ty">int</span> x) { <span class="kw">if</span> (top == MAX - <span class="nu">1</span>) <span class="cm">/* overflow */</span> ; s[++top] = x; }
+<span class="ty">int</span>  pop(<span class="ty">void</span>)  { <span class="kw">if</span> (top == <span class="nu">-1</span>) <span class="cm">/* underflow */</span> ; <span class="kw">return</span> s[top--]; }</code></pre>
+
+          <!-- SVG DIAGRAM 3: Combined Stack & Circular Queue -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LIFO Stack and Circular Queue">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <!-- Stack -->
+                <text x="150" y="20" fill="var(--blue)">LIFO Stack (push/pop at top)</text>
+                <rect x="95" y="42" width="110" height="34" rx="5" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="150" y="63" fill="var(--ink)">30</text>
+                <rect x="95" y="80" width="110" height="34" rx="5" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.4"/>
+                <text x="150" y="101" fill="var(--ink)">20</text>
+                <rect x="95" y="118" width="110" height="34" rx="5" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.4"/>
+                <text x="150" y="139" fill="var(--ink)">10</text>
+                <text x="242" y="63" fill="var(--coral)">← top</text>
+
+                <!-- Circular Queue N=6 -->
+                <text x="510" y="20" fill="var(--cyan)">Circular Queue (N=6 · 1 slot empty rule)</text>
+                <circle cx="510" cy="105" r="56" fill="none" stroke="var(--line)" stroke-width="22"/>
+                <text x="510" y="54" fill="var(--ink)">[0]</text>
+                <text x="560" y="82" fill="var(--green)">[1] front</text>
+                <text x="560" y="136" fill="var(--ink)">[2]</text>
+                <text x="510" y="164" fill="var(--ink)">[3]</text>
+                <text x="458" y="136" fill="var(--coral)">[4] rear</text>
+                <text x="458" y="82" fill="var(--muted)">[5] empty</text>
+                <text x="510" y="102" font-size="9.5" fill="var(--muted)">Full iff</text>
+                <text x="510" y="116" font-size="9.5" fill="var(--cyan)">(rear+1)%N == front</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Combined Stack (LIFO) &amp; Circular Queue ring (size N holds at most N−1 items).</div>
+          </div>
+
+          <h3>2.4.1 Expression Notation &amp; Conversion</h3>
+          <div class="proc-box">
+            <span class="box-label">Infix → Postfix (5-Step Procedure)</span>
+            <ol>
+              <li>Scan infix expression left to right.</li>
+              <li>Operands seedha output mein likho.</li>
+              <li><code>(</code> push karo; <code>)</code> aane par <code>(</code> nikalne tak operators pop karke output mein likho.</li>
+              <li>Operator aane par stack ke higher (ya equal left-associative) precedence operators pop karo, phir naya push karo.</li>
+              <li>End mein saare bache operators pop karo.</li>
+            </ol>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.4 — A+B*C-D &amp; A*(B+C)/D</span>
+            <div class="table-wrap" style="margin:8px 0">
+              <table>
+                <thead><tr><th>Token</th><th>Stack</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td><code>A</code></td><td></td><td><code>A</code></td></tr>
+                  <tr><td><code>+</code></td><td><code>+</code></td><td><code>A</code></td></tr>
+                  <tr><td><code>B</code></td><td><code>+</code></td><td><code>AB</code></td></tr>
+                  <tr><td><code>*</code></td><td><code>+ *</code></td><td><code>AB</code></td></tr>
+                  <tr><td><code>C</code></td><td><code>+ *</code></td><td><code>ABC</code></td></tr>
+                  <tr><td><code>-</code></td><td><code>-</code></td><td><code>ABC*+</code></td></tr>
+                  <tr><td><code>D</code></td><td><code>-</code></td><td><code>ABC*+D</code></td></tr>
+                  <tr><td>end</td><td></td><td><strong><code>ABC*+D-</code></strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Second: <code>A*(B+C)/D</code> → Postfix: <strong><code>ABC+*D/</code></strong> · Prefix: <strong><code>/*A+BCD</code></strong>.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.5 — Evaluate Postfix: 6 2 3 + - 3 8 2 / + *</span>
+            <p><em>(OCR Note: PDF scan dropped <code>+ -</code> tokens from prompt line; restored exact string matching the book's steps.)</em></p>
+            <p><code>2+3 = 5</code> → <code>6−5 = 1</code> → <code>8/2 = 4</code> → <code>3+4 = 7</code> → <code>1×7 = </code><strong><code>7</code></strong>.</p>
+            <p><strong>Trap:</strong> Pop order for <code>−</code> and <code>/</code> hamesha <strong><code>second_popped op first_popped</code></strong> hota hai!</p>
+          </div>
+          <div class="formula-box">
+            <span class="box-label">Catalan Number — Distinct Stack Output Permutations</span>
+            <p><code>C<sub>n</sub> = (1 / (n+1)) · C(2n, n)</code> → For <code>n = 1..5</code>: <strong><code>1, 2, 5, 14, 42</code></strong>.</p>
+          </div>
+
+          <h3>2.5 Queues (FIFO)</h3>
+          <p><strong>FIFO</strong> (rear insert, front delete). Linear array "walks right". <strong>Circular Queue:</strong> <code>rear = (rear+1)%N</code>; empty = <code>front == rear</code>; full = <code>(rear+1)%N == front</code> (1 slot empty). Variants: <strong>Deque</strong> (input-restricted / output-restricted), <strong>Priority Queue</strong> (heap-backed). Uses: CPU scheduling, BFS, printer spooling, buffering. Queue from 2 stacks &amp; Stack from 2 queues.</p>
+        </div>
+      </details>
+
+      <!-- 2.6 TREES -->
+      <details class="chapter" id="sec-2-6" data-num="2.6" open>
+        <summary><span class="ch-badge">2.6</span> Trees, BSTs &amp; Balanced Search Trees</summary>
+        <div class="chapter-body">
+          <p><strong>Terminology:</strong> <code>n</code> nodes → <strong><code>n−1</code> edges</strong>, 1 root, unique path between any two nodes, leaf (no children), depth (edges from root), height (largest depth of any leaf).</p>
+          <div class="formula-box">
+            <span class="box-label">Binary Tree Key Formulas</span>
+            <ul>
+              <li>Max nodes at level <code>i</code> (root level 0): <code>2<sup>i</sup></code> · Max nodes height <code>h</code>: <code>2<sup>h+1</sup> − 1</code></li>
+              <li>Min height with <code>n</code> nodes: <code>⌈log₂(n+1)⌉ − 1</code> (equals <code>⌊log₂ n⌋</code>)</li>
+              <li>Leaves <code>L</code> vs 2-child nodes <code>D₂</code>: <code>L = D₂ + 1</code> · Null child pointers: <code>n + 1</code> · Distinct shapes: <code>C<sub>n</sub></code></li>
+              <li><strong>Full/strict:</strong> 0 or 2 children (<code>i</code> internal → <code>i+1</code> leaves, <code>2i+1</code> total) · <strong>Complete:</strong> array-friendly · <strong>Perfect:</strong> all leaves same level.</li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.6 — Complete Binary Tree (n = 100)</span>
+            <p>Height = <code>⌊log₂ 100⌋ = </code><strong><code>6</code></strong> · Leaves = <code>⌈100/2⌉ = </code><strong><code>50</code></strong>.</p>
+          </div>
+
+          <h3>2.6.3 Traversals</h3>
+          <!-- SVG DIAGRAM 4 (Fig 2.2): Binary Tree -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 500 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary Tree Figure 2.2">
+              <g font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">
+                <line x1="250" y1="30" x2="150" y2="85" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="250" y1="30" x2="350" y2="85" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="150" y1="85" x2="100" y2="140" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="150" y1="85" x2="200" y2="140" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="350" y1="85" x2="300" y2="140" stroke="var(--ink)" stroke-width="1.8"/>
+                <circle cx="250" cy="30" r="18" fill="var(--blue)"/><text x="250" y="35" fill="#fff">A</text>
+                <circle cx="150" cy="85" r="18" fill="var(--cyan)"/><text x="150" y="90" fill="#061a24">B</text>
+                <circle cx="350" cy="85" r="18" fill="var(--cyan)"/><text x="350" y="90" fill="#061a24">C</text>
+                <circle cx="100" cy="140" r="18" fill="var(--panel)" stroke="var(--green)" stroke-width="2"/><text x="100" y="145" fill="var(--ink)">D</text>
+                <circle cx="200" cy="140" r="18" fill="var(--panel)" stroke="var(--green)" stroke-width="2"/><text x="200" y="145" fill="var(--ink)">E</text>
+                <circle cx="300" cy="140" r="18" fill="var(--panel)" stroke="var(--green)" stroke-width="2"/><text x="300" y="145" fill="var(--ink)">F</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 2.2 — Preorder: <code>A B D E C F</code> · Inorder: <code>D B E A F C</code> (corrected PDF caption typo) · Postorder: <code>D E B F C A</code>.</div>
+          </div>
+          <p><strong>Unique tree reconstruction:</strong> <code>Inorder + Preorder</code> OR <code>Inorder + Postorder</code>.</p>
+          <div class="example-box">
+            <span class="box-label">Example 2.7 — Preorder ABDECF, Inorder DBEAFC</span>
+            <p>Root <code>A</code>. Left inorder <code>DBE</code> (root <code>B</code>, children <code>D, E</code>). Right inorder <code>FC</code> (root <code>C</code>, left child <code>F</code>). Postorder: <strong><code>DEBFCA</code></strong>.</p>
+          </div>
+
+          <h3>2.6.4 Binary Search Trees (BST)</h3>
+          <p>Left &lt; Root &lt; Right. Search/insert/delete = <code>O(h)</code> (balanced <code>O(log n)</code>, skewed <code>O(n)</code>). <strong>Inorder = sorted ascending!</strong> Delete 3 cases: leaf (remove), 1 child (bypass), 2 children (replace with inorder successor/predecessor).</p>
+          <div class="example-box">
+            <span class="box-label">Example 2.8 — Insert 50, 30, 70, 20, 40, 60, 80 into BST</span>
+            <p>Root <code>50</code>, left subtree <code>30(20,40)</code>, right subtree <code>70(60,80)</code>. Postorder: <strong><code>20 40 30 60 80 70 50</code></strong>.</p>
+          </div>
+
+          <h3>2.6.5 Balanced Search Trees (AVL &amp; Red-Black)</h3>
+          <p><strong>AVL Tree:</strong> Balance Factor <code>BF = h<sub>L</sub> − h<sub>R</sub> ∈ {−1, 0, +1}</code>. Rotations: <code>LL → R</code>, <code>RR → L</code>, <code>LR → L then R</code>, <code>RL → R then L</code>. Min nodes: <code>N(h) = N(h−1) + N(h−2) + 1</code> → <code>N(0)=1, N(1)=2, N(2)=4, N(3)=7, N(4)=12, N(5)=20</code>. <strong>Red-Black Tree:</strong> height ≤ <code>2 log₂(n+1)</code> (Java <code>TreeMap</code>, C++ <code>std::map</code>).</p>
+          <!-- SVG DIAGRAM 5: AVL RR Rotation -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 640 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AVL RR Left Rotation">
+              <defs>
+                <marker id="arrAVL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+                </marker>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <line x1="90" y1="30" x2="150" y2="68" stroke="var(--coral)" stroke-width="1.8"/>
+                <line x1="150" y1="68" x2="210" y2="106" stroke="var(--coral)" stroke-width="1.8"/>
+                <circle cx="90" cy="30" r="17" fill="var(--coral)"/><text x="90" y="34" fill="#fff">10</text>
+                <text x="52" y="34" font-size="9.5" fill="var(--coral)">BF=−2</text>
+                <circle cx="150" cy="68" r="17" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/><text x="150" y="72" fill="var(--ink)">20</text>
+                <circle cx="210" cy="106" r="17" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/><text x="210" y="110" fill="var(--ink)">30</text>
+
+                <line x1="258" y1="66" x2="362" y2="66" stroke="var(--green)" stroke-width="2.4" marker-end="url(#arrAVL)"/>
+                <text x="310" y="56" font-size="10.5" fill="var(--green)">Left Rotate @ 10</text>
+
+                <line x1="490" y1="40" x2="430" y2="96" stroke="var(--green)" stroke-width="1.8"/>
+                <line x1="490" y1="40" x2="550" y2="96" stroke="var(--green)" stroke-width="1.8"/>
+                <circle cx="490" cy="40" r="17" fill="var(--green)"/><text x="490" y="44" fill="#fff">20</text>
+                <circle cx="430" cy="96" r="17" fill="var(--panel)" stroke="var(--green)" stroke-width="1.8"/><text x="430" y="100" fill="var(--ink)">10</text>
+                <circle cx="550" cy="96" r="17" fill="var(--panel)" stroke="var(--green)" stroke-width="1.8"/><text x="550" y="100" fill="var(--ink)">30</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Example 2.9 — Inserting 10, 20, 30 triggers RR case; single left rotation restores balance.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.7 HEAPS -->
+      <details class="chapter" id="sec-2-7" data-num="2.7" open>
+        <summary><span class="ch-badge">2.7</span> Heaps and Priority Queues</summary>
+        <div class="chapter-body">
+          <p><strong>Heap</strong> = complete binary tree + heap property (max-heap: parent ≥ children; min-heap: parent ≤ children). Insert/sift-up &amp; delete-max/sift-down = <strong><code>O(log n)</code></strong>. Bottom-up build-heap = <strong><code>O(n)</code></strong>. Heap sort = <strong><code>O(n log n)</code></strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Indexing Scheme</th><th>Left Child</th><th>Right Child</th><th>Parent of <code>i</code></th></tr></thead>
+              <tbody>
+                <tr><td><strong>1-based</strong> (textbook)</td><td><code>2i</code></td><td><code>2i + 1</code></td><td><code>⌊i / 2⌋</code></td></tr>
+                <tr><td><strong>0-based</strong> (C / Java arrays)</td><td><code>2i + 1</code></td><td><code>2i + 2</code></td><td><code>⌊(i − 1) / 2⌋</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.10 &amp; 2.11</span>
+            <p><strong>Ex 2.10 (Insert 45 into [50, 30, 40, 10, 20]):</strong> 45 goes to pos 6 (parent pos 3 = 40) → swap → parent pos 1 = 50 (stop) → <strong><code>[50, 30, 45, 10, 20, 40]</code></strong>.</p>
+            <p><strong>Ex 2.11 (Build max-heap from [4, 10, 3, 5, 1]):</strong> Heapify pos 2 (10 ok); heapify pos 1 (4 swaps with 10, then 4 swaps with 5) → <strong><code>[10, 5, 3, 4, 1]</code></strong>.</p>
+          </div>
+          <div class="trap-box">
+            <span class="box-label">Exam Trap</span>
+            <p>In a <strong>max-heap</strong>, the minimum element is always at a <strong>leaf</strong> (never at the root or an internal node with smaller children).</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.8 & 2.9 HASHING & TRIES -->
+      <details class="chapter" id="sec-2-8" data-num="2.8–2.9" open>
+        <summary><span class="ch-badge">2.8–2.9</span> Hashing and Tries</summary>
+        <div class="chapter-body">
+          <h3>2.8 Hashing</h3>
+          <p>Division method: <code>h(k) = k mod m</code> (<code>m</code> prime preferred). <strong>Chaining</strong> (open hashing — linked lists per slot). <strong>Open addressing</strong> (closed hashing): <em>Linear probing</em> (primary clustering), <em>Quadratic probing</em> (secondary clustering), <em>Double hashing</em> (best, <code>h₁(k) + i·h₂(k)</code>).</p>
+          <div class="formula-box">
+            <span class="box-label">Key Formulas — Hashing</span>
+            <p>Load factor <code>α = n / m</code> · Chaining avg search: <code>Θ(1 + α)</code> · Open addressing unsuccessful search (uniform): <code>≤ 1 / (1 − α)</code> probes.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.12 — Linear Probing: 23, 43, 13, 27 (m = 10)</span>
+            <div class="hash-strip">
+              <div class="hash-slot"><div class="hash-idx">0</div><div class="hash-val">—</div></div>
+              <div class="hash-slot"><div class="hash-idx">1</div><div class="hash-val">—</div></div>
+              <div class="hash-slot"><div class="hash-idx">2</div><div class="hash-val">—</div></div>
+              <div class="hash-slot filled"><div class="hash-idx">3</div><div class="hash-val">23</div></div>
+              <div class="hash-slot filled"><div class="hash-idx">4</div><div class="hash-val">43</div></div>
+              <div class="hash-slot filled"><div class="hash-idx">5</div><div class="hash-val">13</div></div>
+              <div class="hash-slot"><div class="hash-idx">6</div><div class="hash-val">—</div></div>
+              <div class="hash-slot filled"><div class="hash-idx">7</div><div class="hash-val">27</div></div>
+              <div class="hash-slot"><div class="hash-idx">8</div><div class="hash-val">—</div></div>
+              <div class="hash-slot"><div class="hash-idx">9</div><div class="hash-val">—</div></div>
+            </div>
+            <p><strong>13</strong> hashes to 3 (full), 4 (full) → lands at slot <strong>5</strong>.</p>
+          </div>
+
+          <h3>2.9 Tries (Prefix Trees)</h3>
+          <p>Word length <code>L</code> ke liye search/insert hamesha <strong><code>O(L)</code></strong> (total words kitne bhi hon!). Uses: dictionary, autocomplete, router longest-prefix match.</p>
+          <!-- SVG DIAGRAM 6: Trie -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 540 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trie storing CAT, CAR, CAP, DOG">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <circle cx="270" cy="22" r="13" fill="var(--navy)"/><text x="270" y="26" fill="#fff" font-size="9">root</text>
+                <line x1="258" y1="28" x2="170" y2="58" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="205" y="42" fill="var(--blue)">C</text>
+                <line x1="282" y1="28" x2="370" y2="58" stroke="var(--cyan)" stroke-width="1.8"/>
+                <text x="335" y="42" fill="var(--cyan)">D</text>
+
+                <circle cx="170" cy="60" r="11" fill="var(--quote)" stroke="var(--blue)"/>
+                <line x1="170" y1="71" x2="170" y2="95" stroke="var(--blue)" stroke-width="1.8"/><text x="158" y="86" fill="var(--blue)">A</text>
+                <circle cx="170" cy="98" r="11" fill="var(--quote)" stroke="var(--blue)"/>
+                <line x1="160" y1="104" x2="105" y2="132" stroke="var(--blue)" stroke-width="1.6"/><text x="125" y="117" fill="var(--blue)">T</text>
+                <line x1="170" y1="109" x2="170" y2="132" stroke="var(--blue)" stroke-width="1.6"/><text x="160" y="124" fill="var(--blue)">R</text>
+                <line x1="180" y1="104" x2="235" y2="132" stroke="var(--blue)" stroke-width="1.6"/><text x="215" y="117" fill="var(--blue)">P</text>
+                <circle cx="105" cy="136" r="11" fill="var(--green)"/><text x="105" y="140" fill="#fff">*</text>
+                <circle cx="170" cy="136" r="11" fill="var(--green)"/><text x="170" y="140" fill="#fff">*</text>
+                <circle cx="235" cy="136" r="11" fill="var(--green)"/><text x="235" y="140" fill="#fff">*</text>
+
+                <circle cx="370" cy="60" r="11" fill="var(--quote)" stroke="var(--cyan)"/>
+                <line x1="370" y1="71" x2="370" y2="95" stroke="var(--cyan)" stroke-width="1.8"/><text x="383" y="86" fill="var(--cyan)">O</text>
+                <circle cx="370" cy="98" r="11" fill="var(--quote)" stroke="var(--cyan)"/>
+                <line x1="370" y1="109" x2="370" y2="132" stroke="var(--cyan)" stroke-width="1.8"/><text x="383" y="124" fill="var(--cyan)">G</text>
+                <circle cx="370" cy="136" r="11" fill="var(--green)"/><text x="370" y="140" fill="#fff">*</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Trie storing CAT, CAR, CAP, DOG — green nodes (*) mark end-of-word.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.10 GRAPHS -->
+      <details class="chapter" id="sec-2-10" data-num="2.10" open>
+        <summary><span class="ch-badge">2.10</span> Graphs, Traversals, Shortest Paths &amp; MST</summary>
+        <div class="chapter-body">
+          <p><strong>Handshaking Lemma:</strong> <code>∑ deg(v) = 2|E|</code> (odd-degree vertices always even). Simple undirected max edges: <code>n(n−1)/2</code>. <strong>Adjacency matrix:</strong> <code>O(V²)</code> space, <code>O(1)</code> edge check. <strong>Adjacency list:</strong> <code>O(V+E)</code> space (sparse graphs).</p>
+          <p><strong>BFS</strong> (Queue, shortest path unweighted), <strong>DFS</strong> (Stack/recursion, cycles/toposort/SCC/articulation points). Both <code>O(V+E)</code> list / <code>O(V²)</code> matrix. <strong>Topological sort:</strong> DAG only (Kahn's algorithm removes in-degree 0; leftover = cycle).</p>
+
+          <!-- SVG DIAGRAM 7 (Fig 2.3): Undirected Graph -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 540 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Undirected Graph Figure 2.3">
+              <g font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">
+                <line x1="70" y1="68" x2="180" y2="30" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="70" y1="68" x2="180" y2="106" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="180" y1="30" x2="320" y2="30" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="180" y1="30" x2="320" y2="106" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="180" y1="106" x2="320" y2="106" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="320" y1="30" x2="450" y2="68" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="320" y1="106" x2="450" y2="68" stroke="var(--ink)" stroke-width="1.8"/>
+                <circle cx="70" cy="68" r="18" fill="var(--blue)"/><text x="70" y="73" fill="#fff">A</text>
+                <circle cx="180" cy="30" r="18" fill="var(--cyan)"/><text x="180" y="35" fill="#061a24">B</text>
+                <circle cx="180" cy="106" r="18" fill="var(--cyan)"/><text x="180" y="111" fill="#061a24">C</text>
+                <circle cx="320" cy="30" r="18" fill="var(--panel)" stroke="var(--blue)" stroke-width="2"/><text x="320" y="35" fill="var(--ink)">D</text>
+                <circle cx="320" cy="106" r="18" fill="var(--panel)" stroke="var(--blue)" stroke-width="2"/><text x="320" y="111" fill="var(--ink)">E</text>
+                <circle cx="450" cy="68" r="18" fill="var(--green)"/><text x="450" y="73" fill="#fff">F</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 2.3 — Example 2.13 (start A, alphabetical): BFS = <code>A B C D E F</code> · DFS = <code>A B D F E C</code>.</div>
+          </div>
+
+          <h3>2.10.3 Shortest Paths &amp; Relaxation</h3>
+          <p>Relaxation rule: if <code>d[v] &gt; d[u] + w(u,v)</code>, set <code>d[v] = d[u] + w(u,v)</code>. <strong>Dijkstra:</strong> non-negative weights, binary heap <code>O((V+E) log V)</code>. <strong>Bellman-Ford:</strong> handles negative edges, detects negative cycles, <code>O(VE)</code>. <strong>Floyd-Warshall:</strong> all-pairs DP, <code>O(V³)</code>.</p>
+
+          <!-- SVG DIAGRAM 8 (Fig 2.4): Weighted Directed Graph -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weighted Directed Graph Figure 2.4">
+              <defs>
+                <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"/>
+                </marker>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">
+                <line x1="98" y1="74" x2="252" y2="34" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrG)"/>
+                <text x="170" y="42" fill="var(--coral)">4</text>
+                <line x1="98" y1="86" x2="252" y2="126" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrG)"/>
+                <text x="170" y="122" fill="var(--coral)">1</text>
+                <line x1="270" y1="112" x2="270" y2="49" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrG)"/>
+                <text x="284" y="84" fill="var(--coral)">2</text>
+                <line x1="288" y1="34" x2="442" y2="74" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrG)"/>
+                <text x="370" y="42" fill="var(--coral)">1</text>
+                <line x1="288" y1="126" x2="442" y2="86" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrG)"/>
+                <text x="370" y="122" fill="var(--coral)">5</text>
+
+                <circle cx="80" cy="80" r="18" fill="var(--blue)"/><text x="80" y="85" fill="#fff">S</text>
+                <circle cx="270" cy="30" r="18" fill="var(--cyan)"/><text x="270" y="35" fill="#061a24">A</text>
+                <circle cx="270" cy="130" r="18" fill="var(--cyan)"/><text x="270" y="135" fill="#061a24">B</text>
+                <circle cx="460" cy="80" r="18" fill="var(--green)"/><text x="460" y="85" fill="#fff">C</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 2.4 — Weighted Directed Graph for Example 2.14 (Dijkstra from S).</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-label">Example 2.14 &amp; 2.15 — Dijkstra &amp; Kruskal MST</span>
+            <p><strong>Ex 2.14 (Dijkstra from S):</strong> Init <code>S=0, others=∞</code> → Fix <code>S</code> (A=4, B=1) → Fix <code>B</code> (A=min(4,1+2)=<strong>3</strong>, C=6) → Fix <code>A</code> (C=min(6,3+1)=<strong>4</strong>) → Fix <code>C</code>. Final: <strong><code>S=0, B=1, A=3, C=4</code></strong>.</p>
+            <p><strong>Ex 2.15 (Kruskal):</strong> Edges <code>AB=1, AC=2, BC=3, CD=4, BD=5</code> → take <code>AB(1), AC(2)</code>, skip <code>BC(3)</code> (cycle), take <code>CD(4)</code> → MST weight = <strong><code>7</code></strong>.</p>
+          </div>
+          <p><strong>Cayley's formula:</strong> Complete graph <code>K<sub>n</sub></code> has <strong><code>n<sup>n−2</sup></code></strong> spanning trees.</p>
+        </div>
+      </details>
+
+      <!-- 2.11 & 2.12 SORTING & SEARCHING -->
+      <details class="chapter" id="sec-2-11" data-num="2.11–2.12" open>
+        <summary><span class="ch-badge">2.11–2.12</span> Sorting, Searching &amp; Order Statistics</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra Space</th><th>Stable?</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bubble</strong></td><td><code>n</code></td><td><code>n²</code></td><td><code>n²</code></td><td><code>1</code></td><td>Yes</td></tr>
+                <tr><td><strong>Selection</strong></td><td><code>n²</code></td><td><code>n²</code></td><td><code>n²</code></td><td><code>1</code></td><td>No</td></tr>
+                <tr><td><strong>Insertion</strong></td><td><code>n</code></td><td><code>n²</code></td><td><code>n²</code></td><td><code>1</code></td><td>Yes</td></tr>
+                <tr><td><strong>Merge</strong></td><td><code>n log n</code></td><td><code>n log n</code></td><td><code>n log n</code></td><td><code>n</code></td><td>Yes</td></tr>
+                <tr><td><strong>Quick</strong></td><td><code>n log n</code></td><td><code>n log n</code></td><td><code>n²</code></td><td><code>log n</code></td><td>No</td></tr>
+                <tr><td><strong>Heap</strong></td><td><code>n log n</code></td><td><code>n log n</code></td><td><code>n log n</code></td><td><code>1</code></td><td>No</td></tr>
+                <tr><td><strong>Counting</strong></td><td><code>n + k</code></td><td><code>n + k</code></td><td><code>n + k</code></td><td><code>k</code></td><td>Yes</td></tr>
+                <tr><td><strong>Radix</strong></td><td><code>d(n+k)</code></td><td><code>d(n+k)</code></td><td><code>d(n+k)</code></td><td><code>n + k</code></td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 2.16 &amp; 2.17 — Bubble, Selection &amp; Lomuto Partition</span>
+            <p><strong>Ex 2.16:</strong> Bubble pass 1 on <code>[5,1,4,2,8]</code> → <strong><code>[1,4,2,5,8]</code></strong>. Selection on <code>[64,25,12,22,11]</code> → pass 1: <code>[11,25,12,22,64]</code>, pass 2: <strong><code>[11,12,25,22,64]</code></strong>.</p>
+            <p><strong>Ex 2.17:</strong> Lomuto partition of <code>[10,80,30,90,40,50,70]</code> (pivot <code>70</code>) → <strong><code>[10,30,40,50,70,90,80]</code></strong>.</p>
+          </div>
+          <h3>2.12 Searching &amp; Order Statistics</h3>
+          <p><strong>Linear search:</strong> <code>O(n)</code>, avg successful <code>(n+1)/2</code>. <strong>Binary search:</strong> sorted, max <code>⌊log₂ n⌋ + 1</code> comparisons (<strong>Ex 2.18:</strong> for <code>n=1000</code> → <code>9+1 = 10</code>). <strong>Interpolation search:</strong> <code>O(log log n)</code> avg uniform keys. <strong>Quickselect:</strong> avg <code>O(n)</code>, worst <code>O(n²)</code>. <strong>Median-of-Medians:</strong> worst <code>O(n)</code>. <strong>Min+Max:</strong> <code>≈ 3n/2</code> comparisons. <strong>Second largest:</strong> <code>n + ⌈log₂ n⌉ − 2</code>.</p>
+        </div>
+      </details>
+
+      <!-- 2.13 DESIGN TECHNIQUES -->
+      <details class="chapter" id="sec-2-13" data-num="2.13" open>
+        <summary><span class="ch-badge">2.13</span> Algorithm Design Techniques &amp; Huffman Tree</summary>
+        <div class="chapter-body">
+          <ul>
+            <li><strong>Divide &amp; Conquer:</strong> Binary search, Merge sort, Quick sort, Strassen's matrix mult.</li>
+            <li><strong>Greedy:</strong> Kruskal, Prim, Dijkstra, Huffman coding, Fractional knapsack, Activity selection.</li>
+            <li><strong>Dynamic Programming (DP):</strong> Memoisation / tabulation — 0/1 Knapsack <code>O(nW)</code>, LCS <code>O(mn)</code>, Matrix chain <code>O(n³)</code>, Floyd-Warshall, Bellman-Ford, Edit distance.</li>
+            <li><strong>Backtracking / B&amp;B / Randomised / Amortised:</strong> N-Queens, Sudoku, TSP pruning, random-pivot QuickSort, dynamic doubling array (<code>O(1)</code> amortised append).</li>
+          </ul>
+          <div class="example-box">
+            <span class="box-label">Examples 2.19, 2.20, 2.21 &amp; 2.22</span>
+            <p><strong>Ex 2.19 (Fractional Knapsack, cap=50):</strong> Ratios <code>6, 5, 4</code> → take all <code>(60,10)</code> + all <code>(100,20)</code> + <code>20/30</code> of <code>(120,30)=80</code> → <strong><code>240</code></strong>.</p>
+            <p><strong>Ex 2.20 (Huffman: a:5, b:9, c:12, d:13, e:16, f:45):</strong> Merges <code>14, 25, 30, 55, 100</code> → lengths <code>f=1; c,d,e=3; a,b=4</code> → <code>45 + 3(41) + 4(14) = </code><strong><code>224 bits</code></strong>.</p>
+            <p><strong>Ex 2.21 (Coins {1,3,4}, target 6):</strong> Greedy picks <code>4+1+1</code> (3 coins); DP finds <code>3+3</code> (<strong>2 coins</strong>).</p>
+            <p><strong>Ex 2.22 (Matrix Chain A 10×20, B 20×30, C 30×5):</strong> <code>(AB)C = 6000+1500 = 7500</code> vs <code>A(BC) = 3000+1000 = </code><strong><code>4000</code></strong> (optimal).</p>
+          </div>
+          <!-- SVG DIAGRAM 9: Huffman Tree -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 600 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Huffman Tree Example 2.20">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <line x1="300" y1="24" x2="140" y2="70" stroke="var(--blue)" stroke-width="1.8"/><text x="208" y="42" fill="var(--blue)">0</text>
+                <line x1="300" y1="24" x2="420" y2="70" stroke="var(--cyan)" stroke-width="1.8"/><text x="372" y="42" fill="var(--cyan)">1</text>
+                <circle cx="300" cy="24" r="16" fill="var(--navy)"/><text x="300" y="28" fill="#fff">100</text>
+                <rect x="108" y="64" width="64" height="28" rx="7" fill="var(--green)"/><text x="140" y="82" fill="#fff">f : 45</text>
+
+                <line x1="420" y1="70" x2="310" y2="118" stroke="var(--ink)" stroke-width="1.6"/><text x="355" y="90" fill="var(--blue)">0</text>
+                <line x1="420" y1="70" x2="500" y2="118" stroke="var(--ink)" stroke-width="1.6"/><text x="470" y="90" fill="var(--cyan)">1</text>
+                <circle cx="420" cy="70" r="15" fill="var(--panel2)" stroke="var(--cyan)" stroke-width="1.8"/><text x="420" y="74" fill="var(--ink)">55</text>
+
+                <circle cx="310" cy="118" r="14" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.6"/><text x="310" y="122" fill="var(--ink)">25</text>
+                <line x1="310" y1="132" x2="270" y2="168" stroke="var(--ink)" stroke-width="1.4"/><line x1="310" y1="132" x2="350" y2="168" stroke="var(--ink)" stroke-width="1.4"/>
+                <rect x="242" y="166" width="54" height="24" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="269" y="182" fill="var(--ink)">c:12</text>
+                <rect x="322" y="166" width="54" height="24" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="349" y="182" fill="var(--ink)">d:13</text>
+
+                <circle cx="500" cy="118" r="14" fill="var(--panel2)" stroke="var(--coral)" stroke-width="1.6"/><text x="500" y="122" fill="var(--ink)">30</text>
+                <line x1="500" y1="132" x2="450" y2="164" stroke="var(--ink)" stroke-width="1.4"/><line x1="500" y1="132" x2="548" y2="168" stroke="var(--ink)" stroke-width="1.4"/>
+                <rect x="415" y="162" width="76" height="26" rx="6" fill="var(--quote)" stroke="var(--coral)"/><text x="453" y="179" fill="var(--ink)">14(a:5,b:9)</text>
+                <rect x="520" y="166" width="56" height="24" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="548" y="182" fill="var(--ink)">e:16</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Huffman Tree (Example 2.20) — total weighted path length = 224 bits.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.14 COMPLEXITY CLASSES -->
+      <details class="chapter" id="sec-2-14" data-num="2.14" open>
+        <summary><span class="ch-badge">2.14</span> Complexity Classes: P, NP, NP-Complete, NP-Hard &amp; PSPACE</summary>
+        <div class="chapter-body">
+          <p><strong>Containment:</strong> <code>P ⊆ NP ⊆ PSPACE ⊆ EXPTIME</code>. Reduction <code>A ≤<sub>p</sub> B</code> (note OCR fix: <code>L → B</code>) proves B is at least as hard as A. <strong>Cook-Levin theorem (1971):</strong> SAT was the first problem proved NP-complete.</p>
+          <!-- SVG DIAGRAM 10: Complexity Venn -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Complexity Classes Venn Diagram">
+              <g font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">
+                <ellipse cx="260" cy="96" rx="220" ry="80" fill="var(--panel2)" stroke="var(--muted)" stroke-width="1.6"/>
+                <text x="86" y="46" font-size="11" fill="var(--muted)">EXPTIME</text>
+                <ellipse cx="245" cy="100" rx="165" ry="64" fill="var(--quote)" stroke="var(--cyan)" stroke-width="1.7"/>
+                <text x="122" y="64" font-size="11" fill="var(--cyan)">PSPACE</text>
+                <ellipse cx="230" cy="108" rx="118" ry="48" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="155" y="92" font-size="11" fill="var(--blue)">NP</text>
+                <ellipse cx="195" cy="118" rx="58" ry="26" fill="var(--green)" opacity=".88"/>
+                <text x="195" y="123" font-size="12" fill="#fff">P</text>
+                <!-- NP-Hard extending outside NP/PSPACE -->
+                <ellipse cx="425" cy="96" rx="125" ry="52" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-dasharray="6 3"/>
+                <text x="488" y="88" font-size="11" fill="var(--coral)">NP-Hard</text>
+                <text x="488" y="106" font-size="9.5" fill="var(--muted)">Halting Prob.</text>
+                <text x="315" y="108" font-size="9.5" fill="var(--coral)">NP-Comp.</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">P ⊆ NP ⊆ PSPACE ⊆ EXPTIME · NP-Complete = NP ∩ NP-Hard · Halting problem is NP-Hard but NOT in NP.</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Class</th><th>Examples</th></tr></thead>
+              <tbody>
+                <tr><td><strong>P</strong> (poly-time solvable)</td><td>2-SAT, Shortest paths, MST, Euler circuits, Primality testing</td></tr>
+                <tr><td><strong>NP-Complete</strong> (NP ∩ NP-Hard)</td><td>SAT, 3-SAT, Clique, Vertex Cover, Hamiltonian Cycle, Decision TSP, Subset Sum, 3-Colouring</td></tr>
+                <tr><td><strong>NP-Hard (not in NP)</strong></td><td>Halting problem (undecidable), Optimization TSP</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE CALCULATOR LAB (3 LIVE WIDGETS) -->
+      <details class="chapter" id="sec-calc-lab" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> Interactive Calculator Lab (3 Live Offline Widgets)</summary>
+        <div class="chapter-body">
+          <!-- Widget A -->
+          <div class="calc-card">
+            <div class="calc-title">Widget A — Master Theorem &amp; Tree/Graph Formula Calculator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>a (≥1)</label><input id="mtA" type="number" value="4" min="1"></div>
+              <div class="calc-field"><label>b (&gt;1)</label><input id="mtB" type="number" value="2" min="2" step="0.5"></div>
+              <div class="calc-field"><label>k (n^k)</label><input id="mtK" type="number" value="1" min="0" step="0.5"></div>
+              <div class="calc-field"><label>p (log^p n)</label><input id="mtP" type="number" value="0" step="1"></div>
+              <div class="calc-field"><label>Quick n (formulas)</label><input id="fnN" type="number" value="10" min="1" max="15"></div>
+            </div>
+            <div class="calc-out" id="mtOut"></div>
+          </div>
+
+          <!-- Widget B -->
+          <div class="calc-card">
+            <div class="calc-title">Widget B — Infix → Postfix &amp; Postfix Evaluator</div>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-in="A+B*C-D">A+B*C-D</button>
+              <button class="preset-btn" type="button" data-in="A*(B+C)/D">A*(B+C)/D</button>
+              <button class="preset-btn" type="button" data-pf="6 2 3 + - 3 8 2 / + *">6 2 3 + - 3 8 2 / + *</button>
+            </div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Infix Expression</label><input id="inInfix" type="text" value="A+B*C-D"></div>
+              <div class="calc-field"><label>Postfix (space-separated)</label><input id="inPostfix" type="text" value="6 2 3 + - 3 8 2 / + *"></div>
+            </div>
+            <div class="calc-out" id="exprOut"></div>
+          </div>
+
+          <!-- Widget C -->
+          <div class="calc-card">
+            <div class="calc-title">Widget C — Hash Table Probing Simulator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Keys (comma-sep)</label><input id="htKeys" type="text" value="23, 43, 13, 27"></div>
+              <div class="calc-field"><label>Table Size m</label><input id="htM" type="number" value="10" min="3" max="20"></div>
+              <div class="calc-field"><label>Probing Method</label><select id="htMethod"><option value="linear">Linear Probing</option><option value="quad">Quadratic Probing</option><option value="double">Double Hashing</option></select></div>
+            </div>
+            <div class="calc-out" id="htOut"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.15 SUMMARY (40 POINTS) -->
+      <details class="chapter" id="sec-2-15" data-num="2.15" open>
+        <summary><span class="ch-badge">2.15</span> Complete 40-Point Quick Revision Summary</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="summary40"><thead><tr><th>#</th><th>Key Fact</th><th>#</th><th>Key Fact</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 2.17 EXAM HOTSPOTS (14 ROWS) -->
+      <details class="chapter" id="sec-2-17" data-num="2.17" open>
+        <summary><span class="ch-badge">2.17</span> All 14 Exam Hotspots (PDF p. 39)</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point (Expected Question)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Asymptotic notation</td><td>Big-O upper, Ω lower, Θ tight; 1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ &lt; n!.</td></tr>
+                <tr><td>2</td><td>Master theorem</td><td>T(n)=aT(n/b)+f(n); binary search O(log n), merge sort O(n log n).</td></tr>
+                <tr><td>3</td><td>Stacks &amp; queues</td><td>Stack LIFO (recursion, infix→postfix); Queue FIFO; circular full (rear+1)%n = front.</td></tr>
+                <tr><td>4</td><td>Linked lists</td><td>Insert head O(1), search O(n); reverse, cycle detection (Floyd).</td></tr>
+                <tr><td>5</td><td>Binary trees</td><td>Max level i: 2ⁱ; height h: 2^(h+1)−1; n₀=n₂+1; BST inorder sorted.</td></tr>
+                <tr><td>6</td><td>Tree traversals</td><td>Pre, in, post, level order; unique tree from inorder + pre/post.</td></tr>
+                <tr><td>7</td><td>Balanced trees</td><td>AVL BF −1,0,1; height O(log n); B-trees for disk.</td></tr>
+                <tr><td>8</td><td>Heaps</td><td>Build O(n); insert/delete O(log n); heap sort O(n log n); 0-based children 2i+1, 2i+2.</td></tr>
+                <tr><td>9</td><td>Hashing</td><td>Division method; chaining vs open addressing (linear, quadratic, double); α = n/m.</td></tr>
+                <tr><td>10</td><td>Graphs</td><td>Matrix O(V²) vs list O(V+E); BFS queue, DFS stack; topo sort DAG only.</td></tr>
+                <tr><td>11</td><td>Shortest paths &amp; MST</td><td>Dijkstra (no neg edges), Bellman-Ford O(VE), Floyd-Warshall O(V³); Prim/Kruskal.</td></tr>
+                <tr><td>12</td><td>Sorting</td><td>Quick worst O(n²), avg O(n log n); Merge stable; Heap in-place; Ω(n log n) lower bound; Counting/Radix linear.</td></tr>
+                <tr><td>13</td><td>Design techniques</td><td>Greedy (Huffman, frac. knapsack), D&amp;C, DP (0/1 knapsack, LCS, matrix chain), backtracking.</td></tr>
+                <tr><td>14</td><td>Complexity classes</td><td>P, NP, NP-complete (SAT first, Cook 1971), NP-hard; Halting problem undecidable.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.16 INTERACTIVE 50-QUESTION PRACTICE LAB -->
+      <details class="chapter" id="practice-lab" data-num="2.16" open>
+        <summary><span class="ch-badge">2.16</span> Interactive 50-Question Practice Lab (32 Book + 18 Bonus)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div class="metrics">
+              <span>Answered: <span class="hl" id="qAnsCount">0</span> / 50</span>
+              <span>Correct: <span class="ok" id="qOkCount">0</span></span>
+              <span>Accuracy: <span class="hl" id="qAccPct">0%</span></span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="quiz-btn" id="quizShowAll" type="button">Show All Explanations</button>
+              <button class="quiz-btn" id="quizReset" type="button">Reset Quiz</button>
+            </div>
+          </div>
+          <div class="quiz-controls">
+            <div class="quiz-filters" id="quizFilters">
+              <button class="quiz-chip active" data-qf="All" type="button">All (50)</button>
+              <button class="quiz-chip" data-qf="Book" type="button">Book MCQs (32)</button>
+              <button class="quiz-chip" data-qf="Bonus" type="button">Bonus BHEL (18)</button>
+              <button class="quiz-chip" data-qf="Complexity" type="button">Complexity</button>
+              <button class="quiz-chip" data-qf="Linear DS" type="button">Linear DS</button>
+              <button class="quiz-chip" data-qf="Trees & Heaps" type="button">Trees &amp; Heaps</button>
+              <button class="quiz-chip" data-qf="Graphs & Hashing" type="button">Graphs &amp; Hashing</button>
+              <button class="quiz-chip" data-qf="Sorting & Algo" type="button">Sorting &amp; Algo</button>
+              <button class="quiz-chip" data-qf="P / NP" type="button">P / NP</button>
+            </div>
+          </div>
+          <div class="quiz-grid" id="quizGrid"></div>
+        </div>
+      </details>
+
+      <!-- FINAL SELF-CHECK CHECKLIST -->
+      <details class="chapter" id="sec-checklist" data-num="CHK" open>
+        <summary><span class="ch-badge">CHK</span> Final Self-Check Checklist (Auto-Saved)</summary>
+        <div class="chapter-body">
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+    </div><!-- /#content -->
+
+    <div class="no-results" id="noResults">No matching section found. Try keywords like <strong>Master</strong>, <strong>AVL</strong>, <strong>Dijkstra</strong>, or <strong>Huffman</strong>.</div>
+    <div class="footer">BHEL Technical Exam · CS/IT · Chapter 2: Data Structures and Algorithms · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const P = 'bhel_ch2_';
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(P+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(P+k, JSON.stringify(v)); } catch(e){} };
+
+  // 1. THEME
+  const root = document.documentElement;
+  const savedTheme = lsGet('theme', 'light');
+  root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    lsSet('theme', next);
+  });
+
+  // 2. SUMMARY 40 POINTS
+  const s40 = [
+    'Stack works on: LIFO.','Queue works on: FIFO.','BFS: queue; DFS: stack.','Infix→postfix uses: stack.',
+    'Postfix (A+B)*C: AB+C*.','Edges in n-node tree: n−1.','Inorder of BST: sorted order.','Max nodes BT height h: 2^(h+1)−1.',
+    'BSTs with 3 keys: 5.','AVL balance factor: −1, 0, +1.','Heap: complete binary tree.','Build heap time: O(n).',
+    'Priority queue impl: heap.','Worst BST search: O(n).','Avg hash search: O(1).','Linear probing: primary clustering.',
+    'Load factor α: n/m.','Trie: prefix search / autocomplete.','Sum of degrees: 2|E|.','Spanning trees of Kₙ: n^(n−2).',
+    'Topo sort possible only for: DAG.','Dijkstra fails with: neg edge weights.','Bellman-Ford time: O(VE).','Floyd-Warshall time: O(V³).',
+    'Kruskal uses: Union-Find.','Merge sort worst: O(n log n).','Quick sort worst: O(n²).','Min swaps sort: selection sort.',
+    'Best for nearly sorted: insertion sort.','Comparison sort lower bound: Ω(n log n).','Binary search time: O(log n).','Huffman coding: greedy.',
+    '0/1 knapsack: dynamic programming.','N-Queens: backtracking.','Merge sort: divide and conquer.','First NP-complete: SAT.',
+    '2-SAT belongs to: P.','Halting problem: undecidable (NP-hard, not NP).','Merge sort recurrence: T(n)=2T(n/2)+n.','Catalan C₄: 14.'
+  ];
+  const tb40 = document.querySelector('#summary40 tbody');
+  for(let i=0;i<20;i++){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="num"><strong>${i+1}</strong></td><td>${s40[i]}</td><td class="num"><strong>${i+21}</strong></td><td>${s40[i+20]}</td>`;
+    tb40.appendChild(tr);
+  }
+
+  // 3. INTERACTIVE LAB WIDGET A: MASTER THEOREM + FORMULAS
+  function catalan(n){
+    let c = 1;
+    for(let i=0;i<n;i++) c = c * (2*(2*i+1)) / (i+2);
+    return Math.round(c);
+  }
+  function avlMin(h){
+    if(h===0) return 1; if(h===1) return 2;
+    let a=1, b=2; for(let i=2;i<=h;i++){ const t=a+b+1; a=b; b=t; } return b;
+  }
+  function updateMT(){
+    const a = Math.max(1, +document.getElementById('mtA').value || 1);
+    const b = Math.max(1.01, +document.getElementById('mtB').value || 2);
+    const k = Math.max(0, +document.getElementById('mtK').value || 0);
+    const p = +document.getElementById('mtP').value || 0;
+    const n = Math.min(15, Math.max(1, Math.floor(+document.getElementById('fnN').value || 10)));
+    const logba = Math.log(a) / Math.log(b);
+    const bk = Math.pow(b, k);
+    let res = '';
+    if(a > bk + 1e-9) res = `Case 1 (a > bᵏ): Θ(n<sup>${logba.toFixed(2).replace(/\.00$/,'')}</sup>)`;
+    else if(Math.abs(a - bk) < 1e-9 && p > -1) res = `Case 2 (a = bᵏ): Θ(n<sup>${k}</sup> log<sup>${p+1}</sup> n)`;
+    else if(a < bk - 1e-9 && p >= 0) res = `Case 3 (a < bᵏ): Θ(n<sup>${k}</sup>${p>0 ? ` log<sup>${p}</sup> n` : ''})`;
+    else res = 'Outside standard 3 cases';
+    const cayley = n <= 10 ? Math.pow(n, Math.max(0, n-2)) : 'too large';
+    document.getElementById('mtOut').innerHTML =
+      `<strong>Master Theorem:</strong> log<sub>b</sub>(a) = ${logba.toFixed(2)}, b<sup>k</sup> = ${bk.toFixed(2)} → <strong>${res}</strong><br>` +
+      `<strong>For n=${n}:</strong> BinSearch max comps = ${Math.floor(Math.log2(n))+1} · Catalan C<sub>${n}</sub> = ${catalan(n)} · Cayley K<sub>${n}</sub> = ${cayley} · AVL N(${n}) = ${avlMin(n)} · Complete BT h=${Math.floor(Math.log2(n))}, leaves=${Math.ceil(n/2)}`;
+  }
+  ['mtA','mtB','mtK','mtP','fnN'].forEach(id => document.getElementById(id).addEventListener('input', updateMT));
+  updateMT();
+
+  // 4. INTERACTIVE LAB WIDGET B: INFIX→POSTFIX & EVALUATOR
+  function prec(op){ return (op==='^')?3:(op==='*'||op==='/'||op==='%')?2:(op==='+'||op==='-')?1:0; }
+  function updateExpr(){
+    const inf = document.getElementById('inInfix').value.replace(/\s+/g,'');
+    const st = [], out = [];
+    for(const ch of inf){
+      if(/[A-Za-z0-9]/.test(ch)) out.push(ch);
+      else if(ch === '(') st.push(ch);
+      else if(ch === ')'){ while(st.length && st[st.length-1] !== '(') out.push(st.pop()); st.pop(); }
+      else { while(st.length && prec(st[st.length-1]) >= prec(ch) && ch!=='^') out.push(st.pop()); st.push(ch); }
+    }
+    while(st.length) out.push(st.pop());
+    // Evaluate postfix
+    const pfToks = document.getElementById('inPostfix').value.trim().split(/\s+/).filter(Boolean);
+    const ev = [];
+    let pfRes = '—';
+    try{
+      for(const tok of pfToks){
+        if(!isNaN(tok)) ev.push(Number(tok));
+        else {
+          const b = ev.pop(), a = ev.pop();
+          if(a === undefined || b === undefined) throw new Error('Invalid');
+          if(tok==='+') ev.push(a+b); else if(tok==='-') ev.push(a-b);
+          else if(tok==='*') ev.push(a*b); else if(tok==='/') ev.push(a/b);
+        }
+      }
+      pfRes = ev.length === 1 ? String(ev[0]) : 'Incomplete expression';
+    } catch(e){ pfRes = 'Invalid postfix'; }
+    document.getElementById('exprOut').innerHTML =
+      `<strong>Infix → Postfix:</strong> <code>${out.join('')}</code><br><strong>Postfix Evaluated:</strong> <strong>${pfRes}</strong>`;
+  }
+  document.getElementById('inInfix').addEventListener('input', updateExpr);
+  document.getElementById('inPostfix').addEventListener('input', updateExpr);
+  document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => {
+    if(b.dataset.in) document.getElementById('inInfix').value = b.dataset.in;
+    if(b.dataset.pf) document.getElementById('inPostfix').value = b.dataset.pf;
+    updateExpr();
+  }));
+  updateExpr();
+
+  // 5. INTERACTIVE LAB WIDGET C: HASH TABLE PROBING
+  function updateHT(){
+    const m = Math.min(20, Math.max(3, Math.floor(+document.getElementById('htM').value || 10)));
+    const method = document.getElementById('htMethod').value;
+    const keys = document.getElementById('htKeys').value.split(/[\s,]+/).map(Number).filter(n => !isNaN(n));
+    const table = Array(m).fill(null);
+    const logs = [];
+    keys.forEach(k => {
+      const h1 = ((k % m) + m) % m;
+      const h2 = 1 + (Math.abs(k) % (m - 1));
+      let placed = -1, probes = 0;
+      for(let i=0;i<m;i++){
+        probes++;
+        let idx = h1;
+        if(method === 'linear') idx = (h1 + i) % m;
+        else if(method === 'quad') idx = (h1 + i*i) % m;
+        else idx = (h1 + i*h2) % m;
+        if(table[idx] === null){ table[idx] = k; placed = idx; break; }
+      }
+      logs.push(`${k}→${placed>=0 ? `slot ${placed} (${probes}p)` : 'FULL'}`);
+    });
+    const alpha = (keys.length / m).toFixed(2);
+    const cells = table.map((v,i) => `<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:6px;border:1px solid var(--line);background:${v!==null?'var(--quote)':'var(--panel)'}"><strong>${i}:</strong>${v!==null?v:'—'}</span>`).join('');
+    document.getElementById('htOut').innerHTML = `<strong>α = ${alpha}</strong> · ${logs.join(' · ')}<div style="margin-top:6px">${cells}</div>`;
+  }
+  ['htKeys','htM','htMethod'].forEach(id => document.getElementById(id).addEventListener('input', updateHT));
+  updateHT();
+
+  // 6. ALL 50 MCQs (32 BOOK + 18 BONUS)
+  const quizData = [
+    {id:1,g:'Book',t:'Trees & Heaps',q:'Time complexity of searching in a balanced BST with n nodes:',o:['O(n)','O(log n)','O(n log n)','O(1)'],a:1,e:'Balanced BST ki height O(log n) hoti hai.'},
+    {id:2,g:'Book',t:'Linear DS',q:'Postfix form of (A+B)*(C-D):',o:['AB+CD-*','ABCD+-*','*+AB-CD','AB+C*D-'],a:0,e:'Dono brackets convert karke * lagao: AB+CD-*.'},
+    {id:3,g:'Book',t:'Trees & Heaps',q:'Number of edges in a tree with 50 nodes:',o:['50','49','51','25'],a:1,e:'Tree mein hamesha n − 1 = 49 edges hote hain.'},
+    {id:4,g:'Book',t:'Trees & Heaps',q:'Which traversal of a BST gives keys in ascending order?',o:['Preorder','Postorder','Inorder','Level order'],a:2,e:'Inorder (Left, Root, Right) BST keys sorted deta hai.'},
+    {id:5,g:'Book',t:'Trees & Heaps',q:'Maximum number of nodes at level 5 of a binary tree (root at level 0):',o:['16','31','32','64'],a:2,e:'Formula: 2ⁱ = 2⁵ = 32.'},
+    {id:6,g:'Book',t:'Graphs & Hashing',q:'Which data structure is used in BFS?',o:['Stack','Queue','Heap','Hash table'],a:1,e:'BFS level-by-level explore karta hai (FIFO Queue).'},
+    {id:7,g:'Book',t:'Sorting & Algo',q:'Worst case time of quick sort:',o:['O(n log n)','O(n)','O(n²)','O(log n)'],a:2,e:'Jab pivot hamesha smallest/largest ho (e.g. sorted input).'},
+    {id:8,g:'Book',t:'Sorting & Algo',q:'Which sorting algorithm is stable?',o:['Quick sort','Heap sort','Selection sort','Merge sort'],a:3,e:'Merge sort equal keys ka original order preserve karta hai.'},
+    {id:9,g:'Book',t:'Complexity',q:'Solution of T(n) = 2T(n/2) + n:',o:['O(n)','O(n log n)','O(n²)','O(log n)'],a:1,e:'Master theorem case 2: a = bᵏ = 2 → Θ(n log n).'},
+    {id:10,g:'Book',t:'Trees & Heaps',q:'Number of distinct BSTs with 4 distinct keys:',o:['12','14','16','24'],a:1,e:'Catalan number C₄ = 14.'},
+    {id:11,g:'Book',t:'Trees & Heaps',q:'Minimum number of nodes in an AVL tree of height 3:',o:['5','6','7','8'],a:2,e:'N(3) = N(2) + N(1) + 1 = 4 + 2 + 1 = 7.'},
+    {id:12,g:'Book',t:'Trees & Heaps',q:'Time to build a heap from n elements (bottom-up):',o:['O(n log n)','O(n)','O(log n)','O(n²)'],a:1,e:'Bottom-up heapify sum of heights O(n) hota hai.'},
+    {id:13,g:'Book',t:'Trees & Heaps',q:'In a max-heap, the minimum element is always in:',o:['Root','A leaf','Left child of root','Any node'],a:1,e:'Minimum element ke children usse chote nahi ho sakte → leaf.'},
+    {id:14,g:'Book',t:'Graphs & Hashing',q:'Load factor of a hash table with 30 keys and 60 slots:',o:['2','0.5','30','1'],a:1,e:'α = n / m = 30 / 60 = 0.5.'},
+    {id:15,g:'Book',t:'Graphs & Hashing',q:'Which collision technique uses linked lists?',o:['Linear probing','Chaining','Double hashing','Quadratic probing'],a:1,e:'Chaining mein har slot ek linked list ko point karta hai.'},
+    {id:16,g:'Book',t:'Graphs & Hashing',q:'Sum of degrees of all vertices in a graph with 12 edges:',o:['12','6','24','144'],a:2,e:'Handshaking lemma: 2|E| = 2 × 12 = 24.'},
+    {id:17,g:'Book',t:'Graphs & Hashing',q:'Algorithm that handles negative edge weights (no negative cycle):',o:['Dijkstra','Prim','Bellman-Ford','Kruskal'],a:2,e:'Bellman-Ford V−1 passes mein saare edges relax karta hai.'},
+    {id:18,g:'Book',t:'Sorting & Algo',q:'Kruskal\'s algorithm is based on:',o:['Dynamic programming','Greedy method','Backtracking','Divide and conquer'],a:1,e:'Har step par cheapest safe (no-cycle) edge pick karta hai.'},
+    {id:19,g:'Book',t:'Sorting & Algo',q:'Maximum comparisons in binary search on 64 elements:',o:['6','7','8','64'],a:1,e:'⌊log₂ 64⌋ + 1 = 6 + 1 = 7.'},
+    {id:20,g:'Book',t:'Sorting & Algo',q:'Which problem is solved by dynamic programming?',o:['Fractional knapsack','Huffman coding','Longest common subsequence','Activity selection'],a:2,e:'LCS mein overlapping subproblems aur optimal substructure hain.'},
+    {id:21,g:'Book',t:'Sorting & Algo',q:'Number of multiplications for A(5×10) × B(10×3):',o:['150','50','30','300'],a:0,e:'p × q × r = 5 × 10 × 3 = 150.'},
+    {id:22,g:'Book',t:'Graphs & Hashing',q:'A connected graph with n vertices and n−1 edges is a:',o:['Cycle','Tree','Complete graph','Bipartite graph'],a:1,e:'Connected + acyclic graph = Tree.'},
+    {id:23,g:'Book',t:'P / NP',q:'Which is NP-complete?',o:['Shortest path','Minimum spanning tree','Hamiltonian cycle','Sorting'],a:2,e:'Hamiltonian cycle classic NP-complete problem hai.'},
+    {id:24,g:'Book',t:'P / NP',q:'Which is in class P?',o:['3-SAT','2-SAT','Clique','Vertex cover'],a:1,e:'2-SAT polynomial/linear time mein solve ho jaata hai.'},
+    {id:25,g:'Book',t:'Complexity',q:'Recurrence for binary search:',o:['T(n)=2T(n/2)+1','T(n)=T(n/2)+1','T(n)=T(n−1)+1','T(n)=T(n/2)+n'],a:1,e:'Ek half search + O(1) comparison.'},
+    {id:26,g:'Book',t:'Sorting & Algo',q:'Best case time of insertion sort:',o:['O(n²)','O(n log n)','O(n)','O(1)'],a:2,e:'Already sorted input par har pass mein 1 comparison.'},
+    {id:27,g:'Book',t:'Linear DS',q:'Stack overflow occurs when:',o:['Popping an empty stack','Pushing onto a full stack','Reading the top','Initialising the stack'],a:1,e:'Full stack par push karne ki jagah nahi hoti.'},
+    {id:28,g:'Book',t:'Linear DS',q:'Data structure for undo operation in editors:',o:['Queue','Stack','Graph','Tree'],a:1,e:'Last change sabse pehle undo hota hai (LIFO).'},
+    {id:29,g:'Book',t:'Graphs & Hashing',q:'Number of spanning trees of K₄:',o:['4','12','16','64'],a:2,e:'Cayley\'s formula: 4^(4−2) = 4² = 16.'},
+    {id:30,g:'Book',t:'Complexity',q:'Tightest bound of f(n) = 3n³ + 2n² + 100:',o:['Θ(n²)','Θ(n³)','Θ(n⁵)','Θ(1)'],a:1,e:'Highest-order term rakho aur constant hatao.'},
+    {id:31,g:'Book',t:'Trees & Heaps',q:'Which traversal uses a queue?',o:['Inorder','Preorder','Level order','Postorder'],a:2,e:'Level order tree par BFS hai (Queue).'},
+    {id:32,g:'Book',t:'Sorting & Algo',q:'Average case of linear search (successful) on n elements:',o:['n','n/2','(n+1)/2','log n'],a:2,e:'Positions 1..n ka average = (n+1)/2.'},
+    // 18 Bonus BHEL MCQs
+    {id:33,g:'Bonus',t:'Linear DS',q:'Circular queue size N=8 (one-slot empty convention) holds at most:',o:['8','7','6','9'],a:1,e:'Full condition (rear+1)%8==front ke liye 1 slot khali chahiye → 7.'},
+    {id:34,g:'Bonus',t:'Linear DS',q:'Singly LL delete last node even with a tail pointer takes:',o:['O(1)','O(log n)','O(n)','O(n²)'],a:2,e:'Second-last node dhoondhne ke liye head se walk karna padta hai.'},
+    {id:35,g:'Bonus',t:'Linear DS',q:'Evaluate postfix expression: 5 3 2 * + 4 -',o:['7','12','5','9'],a:0,e:'3×2=6 → 5+6=11 → 11−4=7.'},
+    {id:36,g:'Bonus',t:'Trees & Heaps',q:'A full (strict) binary tree with 15 leaves has total nodes:',o:['29','30','31','14'],a:0,e:'i = L−1 = 14 internal; total = 2(14)+1 = 29.'},
+    {id:37,g:'Bonus',t:'Trees & Heaps',q:'Number of null child pointers in a binary tree with 20 nodes:',o:['19','20','21','40'],a:2,e:'Formula: n + 1 = 21 null pointers.'},
+    {id:38,g:'Bonus',t:'Trees & Heaps',q:'AVL insertion sequence 30, 10, 20 requires which rotation?',o:['LL (single right)','RR (single left)','LR (double)','RL (double)'],a:2,e:'Left child ke right subtree mein insert hua → LR double rotation.'},
+    {id:39,g:'Bonus',t:'Graphs & Hashing',q:'Trie search time for word length L among N = 10⁶ words:',o:['O(L)','O(log N)','O(N)','O(L log N)'],a:0,e:'Sirf word ki length L par depend karta hai.'},
+    {id:40,g:'Bonus',t:'Graphs & Hashing',q:'Double hashing advantage over linear probing:',o:['Uses less memory','Eliminates primary & secondary clustering','Needs no hash function','Always O(1) worst'],a:1,e:'Second hash function step size vary karke clustering khatam karta hai.'},
+    {id:41,g:'Bonus',t:'Graphs & Hashing',q:'Open addressing α = 0.8: expected unsuccessful probes (uniform hashing):',o:['1.25','4','5','8'],a:2,e:'1 / (1 − 0.8) = 1 / 0.2 = 5.'},
+    {id:42,g:'Bonus',t:'Graphs & Hashing',q:'Odd-degree vertices in any undirected graph must be:',o:['Odd in number','Even in number','Always 0','Always 2'],a:1,e:'Sum of degrees = 2|E| even hota hai, so odd-degree count even.'},
+    {id:43,g:'Bonus',t:'Graphs & Hashing',q:'Max edges in a simple undirected graph with 10 vertices:',o:['45','50','90','100'],a:0,e:'n(n−1)/2 = 10×9/2 = 45.'},
+    {id:44,g:'Bonus',t:'Graphs & Hashing',q:'If Kahn\'s algorithm finishes with vertices of non-zero in-degree:',o:['Graph is a tree','Cycle exists (not a DAG)','Graph is bipartite','Graph is complete'],a:1,e:'Cycle ke vertices kabhi in-degree 0 par nahi pahunchte.'},
+    {id:45,g:'Bonus',t:'Graphs & Hashing',q:'Time complexity of Floyd-Warshall all-pairs shortest path:',o:['O(V²)','O(VE)','O(V³)','O(V log V)'],a:2,e:'3 nested loops over V → O(V³).'},
+    {id:46,g:'Bonus',t:'Sorting & Algo',q:'Maximum swaps performed by Selection Sort on n elements:',o:['n − 1','n','n²/2','n log n'],a:0,e:'Har pass mein max 1 swap → at most n − 1 swaps.'},
+    {id:47,g:'Bonus',t:'Sorting & Algo',q:'Non-comparison sort time for keys in 0..k:',o:['Merge sort O(n log n)','Counting sort O(n+k)','Heap sort O(n log n)','Quick sort O(n)'],a:1,e:'Counting sort linear O(n+k) time leta hai.'},
+    {id:48,g:'Bonus',t:'Complexity',q:'Amortised append time in a dynamic doubling array:',o:['O(n)','O(log n)','O(1)','O(n²)'],a:2,e:'Occasional O(n) copy spread hokar O(1) amortised ban jaata hai.'},
+    {id:49,g:'Bonus',t:'P / NP',q:'Correct complexity class containment:',o:['NP ⊆ P ⊆ PSPACE','P ⊆ NP ⊆ PSPACE ⊆ EXPTIME','PSPACE ⊆ NP ⊆ P','P = NP = PSPACE'],a:1,e:'Standard proven containment hierarchy.'},
+    {id:50,g:'Bonus',t:'P / NP',q:'The Halting problem is:',o:['In P','NP-complete','Undecidable & NP-hard, NOT in NP','In PSPACE'],a:2,e:'Verifiable bhi nahi hai poly-time mein, so NP mein nahi.'}
+  ];
+
+  let qState = lsGet('quiz', {});
+  let activeF = 'All';
+  const qGrid = document.getElementById('quizGrid');
+  function updateScore(){
+    const keys = Object.keys(qState);
+    const ok = keys.filter(k => qState[k] === quizData.find(x => x.id === Number(k))?.a).length;
+    document.getElementById('qAnsCount').textContent = keys.length;
+    document.getElementById('qOkCount').textContent = ok;
+    document.getElementById('qAccPct').textContent = keys.length ? Math.round((ok/keys.length)*100) + '%' : '0%';
+  }
+  function renderQuiz(){
+    qGrid.innerHTML = '';
+    quizData.filter(q => activeF === 'All' || q.g === activeF || q.t === activeF).forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-head"><span class="q-id ${q.g==='Bonus'?'bonus':''}">${q.g==='Bonus'?'B':'Q'}${q.id} · ${q.g}</span><span class="q-topic">${q.t}</span></div><div class="q-text">${q.q}</div>`;
+      const opts = document.createElement('div'); opts.className = 'q-opts';
+      const ans = document.createElement('div'); ans.className = 'q-ans' + ((q.id in qState)?' show':'');
+      ans.innerHTML = `<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}`;
+      q.o.forEach((txt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'q-opt';
+        btn.textContent = `${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){
+          btn.disabled = true;
+          if(idx === q.a) btn.classList.add('correct');
+          else if(idx === qState[q.id]) btn.classList.add('wrong');
+        }
+        btn.addEventListener('click', () => {
+          if(q.id in qState) return;
+          qState[q.id] = idx; lsSet('quiz', qState);
+          Array.from(opts.children).forEach((b, i) => {
+            b.disabled = true;
+            if(i === q.a) b.classList.add('correct');
+            else if(i === idx) b.classList.add('wrong');
+          });
+          ans.classList.add('show'); updateScore();
+        });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts); card.appendChild(ans); qGrid.appendChild(card);
+    });
+    updateScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(c => c.addEventListener('click', () => {
+    activeF = c.dataset.qf;
+    document.querySelectorAll('.quiz-chip').forEach(x => x.classList.toggle('active', x===c));
+    renderQuiz();
+  }));
+  document.getElementById('quizShowAll').addEventListener('click', () => qGrid.querySelectorAll('.q-ans').forEach(a => a.classList.add('show')));
+  document.getElementById('quizReset').addEventListener('click', () => { qState = {}; lsSet('quiz', {}); renderQuiz(); });
+  renderQuiz();
+
+  // 7. CHECKLIST (AUTO-SAVED)
+  const chkItems = [
+    'Growth hierarchy & Big-O / Ω / Θ notations','Master Theorem all 3 cases & 6 recurrences',
+    'Array vs Linked List + Singly delete-last trap','Floyd cycle detection & in-place reversal',
+    'Stack LIFO, Infix→Postfix & Postfix eval order','Circular queue (N−1) & Catalan numbers',
+    'Binary tree formulas & Pre/In/Post traversals','BST inorder sorted & AVL 4 rotations',
+    'Heap 0-based vs 1-based & O(n) build-heap','Hashing chaining vs probing & α = n/m',
+    'Trie O(L) prefix search','Graph Handshaking lemma, BFS, DFS & Kahn DAG',
+    'Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal & Prim','All 8 sorting complexities & stability',
+    'Binary search, Quickselect & Order statistics','Greedy vs DP vs Backtracking vs Amortised',
+    'P, NP, NP-Complete (SAT), NP-Hard (Halting), PSPACE'
+  ];
+  let chkState = lsGet('checks', []);
+  const chkUl = document.getElementById('checklist');
+  chkItems.forEach((txt, i) => {
+    const li = document.createElement('li');
+    if(chkState[i]) li.classList.add('done');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'chk'+i; cb.checked = !!chkState[i];
+    const lb = document.createElement('label'); lb.htmlFor = 'chk'+i; lb.textContent = txt;
+    cb.addEventListener('change', () => { chkState[i] = cb.checked; li.classList.toggle('done', cb.checked); lsSet('checks', chkState); });
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+
+  // 8. SIDEBAR TOC, SEARCH, COPY BUTTONS & SCROLL SPY
+  const chapters = Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks = [];
+  function fillToc(el){
+    chapters.forEach(ch => {
+      const a = document.createElement('a'); a.href = '#'+ch.id;
+      const num = ch.dataset.num;
+      const title = ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML = `<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click', () => { ch.open = true; const m = document.querySelector('.mobile-toc details'); if(m && window.innerWidth<=780) m.open=false; });
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(document.getElementById('tocDesktop')); fillToc(document.getElementById('tocMobile'));
+
+  document.querySelectorAll('pre').forEach(pre => {
+    const code = pre.querySelector('code'); if(!code) return;
+    const b = document.createElement('button'); b.className = 'copy-btn'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      const ta = document.createElement('textarea'); ta.value = code.textContent; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); b.textContent='Copied!'; } catch(e){ b.textContent='Select'; }
+      document.body.removeChild(ta); setTimeout(()=>b.textContent='Copy', 1200);
+    });
+    pre.appendChild(b);
+  });
+
+  const sIn = document.getElementById('searchInput'), sClr = document.getElementById('searchClear'), sMeta = document.getElementById('searchMeta'), noRes = document.getElementById('noResults');
+  chapters.forEach(c => c.dataset.search = c.textContent.toLowerCase());
+  function runSearch(){
+    const q = sIn.value.trim().toLowerCase();
+    sClr.style.display = q ? 'block' : 'none';
+    let shown = 0;
+    chapters.forEach(c => { const m = !q || c.dataset.search.includes(q); c.style.display = m?'':'none'; if(m){ shown++; if(q) c.open=true; } });
+    sMeta.style.display = q ? 'inline' : 'none'; sMeta.textContent = `${shown}/${chapters.length}`;
+    noRes.style.display = shown ? 'none' : 'block';
+  }
+  sIn.addEventListener('input', runSearch);
+  sClr.addEventListener('click', () => { sIn.value=''; runSearch(); sIn.focus(); });
+  document.getElementById('expandAll').addEventListener('click', () => chapters.forEach(c => c.open=true));
+  document.getElementById('collapseAll').addEventListener('click', () => chapters.forEach(c => c.open=false));
+  document.getElementById('printBtn').addEventListener('click', () => { chapters.forEach(c => c.open=true); window.print(); });
+
+  const pBar = document.getElementById('progressBar'), rPct = document.getElementById('readPct');
+  function updP(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max>0 ? Math.min(100, Math.round((window.scrollY/max)*100)) : 0;
+    pBar.style.width = pct+'%'; rPct.textContent = pct+'%';
+  }
+  window.addEventListener('scroll', updP, {passive:true}); window.addEventListener('resize', updP); updP();
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ const idx = chapters.indexOf(e.target); tocLinks.forEach((a,i)=>a.classList.toggle('active', i===idx || i===idx+chapters.length)); } });
+  }, {rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c => obs.observe(c));
+})();
+</script>
+</body>
+</html>

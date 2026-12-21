@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Computer Architecture — Chapter 3 Complete Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with Master / Ch1 / Ch2 System
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#f8faff;
+  --ink:#17233c;
+  --muted:#66728a;
+  --line:#dfe5f0;
+  --navy:#101a33;
+  --blue:#4263eb;
+  --cyan:#25a6b8;
+  --coral:#e76f51;
+  --green:#23856d;
+  --gold:#a86b16;
+  --code:#111b31;
+  --codeink:#e5efff;
+  --quote:#eef4ff;
+  --tablehead:#eaf0ff;
+  --shadow:0 12px 32px rgba(21,37,71,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;
+  --panel:#151f34;
+  --panel2:#1a2740;
+  --ink:#edf2ff;
+  --muted:#a7b3ca;
+  --line:#2c3a56;
+  --navy:#080f1e;
+  --blue:#91a6ff;
+  --cyan:#62d1dc;
+  --coral:#ff9a7d;
+  --green:#67c8a9;
+  --gold:#f1bd68;
+  --code:#080f1e;
+  --codeink:#e5efff;
+  --quote:#1b2a46;
+  --tablehead:#202f4e;
+  --shadow:0 12px 32px rgba(0,0,0,.28);
+}
+
+/* =====================================================================
+   BASE & TYPOGRAPHY
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.9em;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+  color:var(--blue);
+}
+pre{
+  position:relative;
+  background:var(--code);
+  color:var(--codeink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+  overflow-x:auto;
+  font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  margin:14px 0 18px;
+  white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:9px;right:9px;
+  background:#223354;color:#e5efff;border:1px solid #3c5482;
+  border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+.cm{color:#8fa4c8;font-style:italic}
+.kw{color:#7da6ff;font-weight:700}
+.nu{color:#ffd8a8}
+
+/* =====================================================================
+   PROGRESS BAR & STICKY TOPBAR
+   ===================================================================== */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;
+  background:rgba(16,26,51,.96);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+}
+:root[data-theme="dark"] .topbar{background:rgba(8,15,30,.96)}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:42px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:13px;
+  display:grid;place-items:center;letter-spacing:-.02em;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:9px 58px 9px 34px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1);color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-wrap input:focus{border-color:#62d1dc;box-shadow:0 0 0 3px rgba(98,209,220,.2)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  display:none;background:rgba(255,255,255,.16);color:#fff;border:0;
+  border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* =====================================================================
+   2-COLUMN LAYOUT & SIDEBAR
+   ===================================================================== */
+.layout{
+  max-width:1520px;margin:0 auto;
+  display:grid;grid-template-columns:276px minmax(0,1fr);
+  gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;
+  max-height:calc(100vh - 96px);overflow-y:auto;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 9px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{
+  font-size:11px;font-weight:800;color:var(--blue);
+  background:var(--quote);padding:2px 8px;border-radius:999px;
+}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;
+  color:var(--muted);text-decoration:none;
+  padding:6.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;
+  border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:30px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.sidebar-note{
+  margin:13px 6px 2px;padding:10px 12px;border-radius:10px;
+  background:var(--quote);color:var(--muted);font-size:11.2px;line-height:1.5;
+  border-left:3px solid var(--cyan);
+}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1040px}
+
+/* =====================================================================
+   HERO BANNER
+   ===================================================================== */
+.hero{
+  background:linear-gradient(128deg,#101a33 0%,#182748 54%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"CA";position:absolute;right:24px;bottom:-46px;
+  font-size:185px;font-weight:950;letter-spacing:-.06em;
+  color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.6vw,40px);line-height:1.12;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);
+  border-radius:999px;color:#edf6ff;
+}
+
+/* =====================================================================
+   COLLAPSIBLE SECTION CARDS
+   ===================================================================== */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;margin:16px 0;box-shadow:var(--shadow);
+  overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:17px 22px;
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));
+  font-size:17.5px;font-weight:800;line-height:1.3;
+  border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;
+  border-radius:8px;background:var(--tablehead);color:var(--blue);
+  font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);
+  background:var(--panel2);border:1px solid var(--line);
+  padding:3px 9px;border-radius:999px;letter-spacing:.04em;
+  flex-shrink:0;font-variant-numeric:tabular-nums;
+}
+.chapter-body{padding:10px 24px 26px}
+.chapter-body h3{font-size:18.5px;letter-spacing:-.015em;margin:24px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.chapter-body h3:first-child{margin-top:10px}
+.chapter-body h4{font-size:15px;margin:16px 0 6px;color:var(--blue)}
+.chapter-body p{margin:9px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* =====================================================================
+   SEMANTIC CALLOUT BOXES
+   ===================================================================== */
+.callout,.analogy,.formula,.example,.trap,.note{
+  margin:14px 0;padding:13px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.analogy{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.trap{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.note{border-left-color:var(--cyan);background:rgba(37,166,184,.08)}
+.example{
+  border-left-color:var(--blue);background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] .analogy{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .trap{background:rgba(255,154,125,.11)}
+:root[data-theme="dark"] .note{background:rgba(98,209,220,.10)}
+
+.box-label{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.12em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px;
+  color:#fff;background:var(--blue);
+}
+.analogy .box-label{background:var(--gold)}
+.formula .box-label{background:var(--green)}
+.trap .box-label{background:var(--coral)}
+.note .box-label{background:var(--cyan);color:#061a24}
+.example .box-label{background:var(--blue)}
+.callout p,.analogy p,.formula p,.example p,.trap p,.note p{margin:4px 0}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);
+  color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* Spec Cards Grid (8085 / Contemporary Architectures) */
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0 16px}
+.mini-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+  padding:11px 13px;font-size:12.8px;line-height:1.45;
+}
+.mini-card strong{display:block;color:var(--blue);font-size:13px;margin-bottom:3px}
+
+/* Bit-box strip for Expanding Opcodes */
+.bit-strip{display:flex;width:100%;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin:8px 0;font-size:12px;font-weight:800;text-align:center}
+.bit-seg{padding:7px 4px;color:#fff}
+.bit-seg.op{background:var(--blue)}
+.bit-seg.op2{background:var(--cyan);color:#061a24}
+.bit-seg.ad{background:var(--green)}
+
+/* =====================================================================
+   TABLES & INLINE SVG
+   ===================================================================== */
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border-radius:12px;border:1px solid var(--line)}
+table{
+  width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;
+  font-variant-numeric:tabular-nums;background:var(--panel);
+}
+th,td{padding:8.5px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.diagram-box{
+  margin:14px 0 18px;padding:14px;border-radius:14px;
+  background:var(--panel2);border:1px solid var(--line);text-align:center;
+}
+.diagram-box svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.diagram-caption{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* =====================================================================
+   INTERACTIVE CALCULATOR LAB
+   ===================================================================== */
+.calc-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin:16px 0;
+}
+.calc-title{font-size:12.5px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.calc-field input,.calc-field select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;
+  overflow-x:auto;
+}
+
+/* =====================================================================
+   INTERACTIVE 45-QUESTION PRACTICE LAB
+   ===================================================================== */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;margin:10px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard .metrics{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink)}
+.quiz-scoreboard span.hl{color:var(--blue)}
+.quiz-scoreboard span.ok{color:var(--green)}
+.quiz-scoreboard span.bad{color:var(--coral)}
+.quiz-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:14px;
+}
+.quiz-filters{display:flex;flex-wrap:wrap;gap:6px}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-btn{
+  padding:6px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;
+}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.quiz-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.q-card{
+  border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  background:var(--panel);box-shadow:0 4px 14px rgba(21,37,71,.04);
+}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{
+  font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;
+  color:#fff;background:var(--blue);letter-spacing:.04em;
+}
+.q-id.bonus{background:var(--gold)}
+.q-topic{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+}
+.q-text{font-weight:700;font-size:14.2px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px;margin:8px 0}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt:disabled{cursor:default;opacity:.92}
+.q-opt.correct{background:rgba(35,133,109,.14);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.14);border-color:var(--coral);color:var(--coral)}
+.q-ans{
+  display:none;margin-top:10px;padding:10px 13px;border-radius:10px;
+  background:rgba(35,133,109,.09);border-left:4px solid var(--green);font-size:13px;
+}
+.q-ans.show{display:block}
+
+/* Checklist */
+.checklist{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{
+  display:none;background:var(--panel);border:1px dashed var(--line);
+  border-radius:14px;padding:28px;text-align:center;color:var(--muted);
+}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 0 10px}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media(max-width:1040px){
+  .layout{grid-template-columns:236px minmax(0,1fr);gap:16px}
+}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}
+  .toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}
+  .sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}
+  .hero::after{font-size:115px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}
+  .chapter-body{padding:8px 14px 20px}
+}
+
+/* =====================================================================
+   PRINT / PDF SAFE CSS
+   ===================================================================== */
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:10pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.quiz-controls,.footer,.hero-tags,#sec-calc-lab{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}
+  .hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 12px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13.5pt;break-after:avoid}
+  .chapter>summary::before{display:none}
+  .chapter-body{padding:6px 0}
+  .callout,.analogy,.formula,.example,.trap,.note,.diagram-box,.table-wrap,pre,.q-card{break-inside:avoid}
+  .q-ans{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">COA</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 3 · Computer Architecture</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search 8085, cache, pipeline, DMA, Amdahl…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand All</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse All</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐ Theme</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Section Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+    <div class="sidebar-note">
+      <strong>Study Flow:</strong> Simple Hinglish → SVG / Table → Formula / Trap → Worked Example → Live Calculators → 45 MCQs.
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete beginner-friendly notes · Hinglish + English Tech</div>
+      <h1>Computer Architecture</h1>
+      <p>Functional units, instruction formats &amp; addressing modes, 8085/8086, control unit &amp; ALU, memory hierarchy &amp; cache mapping, disk performance, pipelining &amp; hazards, I/O &amp; DMA, performance laws, and Flynn's taxonomy — sab kuch bilkul simple Hinglish mein.</p>
+      <div class="hero-tags">
+        <span>14 sections</span>
+        <span>26 worked examples</span>
+        <span>9 SVG diagrams</span>
+        <span>3 live calculators</span>
+        <span>45 interactive MCQs</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Section Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- INTRO: LEARNING OBJECTIVES & OCR FIXES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives &amp; OCR Typos Fixed</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ul>
+            <li>Describe the functional units of a computer and how an instruction is fetched and executed;</li>
+            <li>Explain instruction formats and addressing modes and solve related numericals;</li>
+            <li>Describe the architecture of the 8085 and the main features of x86 processors;</li>
+            <li>Explain hardwired and microprogrammed control and the working of the ALU;</li>
+            <li>Explain the memory hierarchy, cache mapping, virtual memory and disk performance;</li>
+            <li>Calculate pipeline speedup and identify hazards;</li>
+            <li>Explain programmed I/O, interrupts, DMA, buses and multiprocessor architectures.</li>
+          </ul>
+          <div class="callout">
+            <span class="box-label">How to Use This Chapter (Hinglish)</span>
+            <p>Har section ko is order mein padho: <strong>Simple Concept → SVG Diagram / Table → Formula / Exam Trap → Worked Example → Calculator se khud verify karo → Practice Lab ke 45 MCQs</strong>. Pehli reading mein hi COA ke saare numericals aur traps pakke ho jayenge!</p>
+          </div>
+          <div class="note">
+            <span class="box-label">OCR Typos Fixed in These Notes</span>
+            <p>PDF scan ke yeh typos yahan correct kar diye gaye hain: <code>2"</code> → <strong><code>2<sup>n</sup></code></strong> · fetch RTL arrows restored (<strong><code>MAR ← PC; MBR ← M[MAR]; IR ← MBR; PC ← PC + 1</code></strong>) · <code>MVI A, OFFH</code> → <strong><code>MVI A, 0FFH</code></strong> · <code>2.33⁻s</code> → <strong><code>2.33 μs</code></strong> · Half Adder <code>Sum = AB</code> → <strong><code>Sum = A ⊕ B</code></strong> · 2's complement subtraction → <strong><code>A − B = A + B̄ + 1</code></strong> · <code>MIPS = Clock Rate / (CPI × 10⁶)</code> · <code>IIPS</code> → <strong><code>MIPS</code></strong> in Ex 3.25.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.1 THE BIG PICTURE -->
+      <details class="chapter" id="sec-3-1" data-num="3.1" open>
+        <summary><span class="ch-badge">3.1</span> The Big Picture — Functional Units, Stored-Program &amp; Instruction Cycle</summary>
+        <div class="chapter-body">
+          <p>Chapter 1 mein humne dekha tha ki program end mein machine instructions (0s aur 1s) ban jaata hai. Ab hum computer ka dabba khol kar dekhenge ki <strong>hardware andar se un instructions ko actually chalata kaise hai</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Term</th><th>Simple Hinglish Meaning</th><th>Ismein Kya-Kya Aata Hai?</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Computer Architecture</strong></td><td><strong>Programmer ko machine kaisi dikhti hai</strong> (<em>"KYA karega"</em> — Blueprint)</td><td>Instruction set (ISA), registers, addressing modes, data formats</td></tr>
+                <tr><td><strong>Computer Organisation</strong></td><td><strong>Hardware andar se bana kaise hai</strong> (<em>"KAISE karega"</em> — Implementation)</td><td>Circuits, buses, memories, control signals</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="analogy">
+            <span class="box-label">Real-Life Analogy — Restaurant Kitchen</span>
+            <p><strong>Chef</strong> = CPU · <strong>Ingredients in chef's hands</strong> = Registers (fastest, very few) · <strong>Shelf next to stove</strong> = Cache · <strong>Kitchen fridge</strong> = Main memory (RAM) · <strong>Storeroom in basement</strong> = Hard disk (large but slow) · <strong>Waiters carrying things</strong> = Buses · <strong>Head chef reading recipe &amp; giving orders</strong> = Control Unit (CU).</p>
+          </div>
+
+          <h3>3.1.1 Functional Units &amp; System Buses</h3>
+          <p>Har computer ke <strong>5 functional units</strong> hote hain: <strong>Input, Memory, ALU, Control Unit (CU), Output</strong>. Inmein se <strong>ALU + CU + Registers = CPU</strong>. In sabko <strong>Buses</strong> (parallel wires ke groups) jodti hain:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bus Name</th><th>Kaam (What it carries)</th><th>Direction (Exam Point!)</th><th>Key Formula / Examples</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Address Bus</strong></td><td>Memory location ya I/O device ka <strong>address</strong></td><td><strong>Unidirectional</strong> (CPU → Outwards)</td><td><code>n</code> lines ⇒ <strong><code>2<sup>n</sup></code> locations</strong></td></tr>
+                <tr><td><strong>Data Bus</strong></td><td>Asli <strong>data / instruction</strong></td><td><strong>Bidirectional</strong> (CPU ⇄ Memory/IO)</td><td>Width = word size (8, 16, 32, 64 bits)</td></tr>
+                <tr><td><strong>Control Bus</strong></td><td>Timing &amp; command signals</td><td><strong>Bidirectional group</strong></td><td>Read, Write, Interrupt, Clock</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG #1: Functional Units + 3 Buses -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Functional Units and 3 System Buses">
+              <defs>
+                <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"/>
+                </marker>
+                <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cyan)"/>
+                </marker>
+                <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+                </marker>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <rect x="20" y="34" width="110" height="58" rx="10" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="75" y="67" fill="var(--ink)">Input Unit</text>
+
+                <rect x="195" y="14" width="350" height="98" rx="14" fill="var(--quote)" stroke="var(--blue)" stroke-width="2"/>
+                <text x="370" y="34" fill="var(--blue)" font-size="12.5">CPU (Central Processing Unit)</text>
+                <rect x="215" y="48" width="94" height="48" rx="8" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.6"/>
+                <text x="262" y="76" fill="var(--ink)">ALU</text>
+                <rect x="323" y="48" width="94" height="48" rx="8" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.6"/>
+                <text x="370" y="76" fill="var(--ink)">Control Unit</text>
+                <rect x="431" y="48" width="94" height="48" rx="8" fill="var(--panel)" stroke="var(--green)" stroke-width="1.6"/>
+                <text x="478" y="76" fill="var(--ink)">Registers</text>
+
+                <rect x="610" y="34" width="110" height="58" rx="10" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="665" y="67" fill="var(--ink)">Output Unit</text>
+
+                <rect x="275" y="148" width="190" height="44" rx="10" fill="var(--panel2)" stroke="var(--gold)" stroke-width="1.8"/>
+                <text x="370" y="174" fill="var(--ink)">Main Memory (RAM)</text>
+
+                <line x1="130" y1="63" x2="191" y2="63" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+                <line x1="545" y1="63" x2="606" y2="63" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+
+                <!-- 3 Buses between CPU & Memory -->
+                <line x1="305" y1="112" x2="305" y2="145" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+                <text x="256" y="133" font-size="10" fill="var(--blue)">Address (Uni →)</text>
+
+                <line x1="370" y1="115" x2="370" y2="145" stroke="var(--green)" stroke-width="2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+                <text x="370" y="133" font-size="9.5" fill="var(--green)" dx="42">Data (Bi)</text>
+
+                <line x1="455" y1="115" x2="455" y2="145" stroke="var(--cyan)" stroke-width="2" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+                <text x="506" y="133" font-size="10" fill="var(--cyan)">Control (Bi)</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 3.1 — Functional units of a computer connected via Address, Data &amp; Control buses.</div>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.1 — 20-bit Address Bus</span>
+            <p>CPU ka <strong>20-bit address bus</strong> hai aur memory byte-addressable hai. Max memory kitni hogi?</p>
+            <p>Calculation: <code>2<sup>20</sup> bytes = 1,048,576 bytes = </code><strong><code>1 MB</code></strong>. Yeh classic <strong>Intel 8086</strong> processor hai!</p>
+            <div class="ans-pill">✓ 1 MB (Intel 8086)</div>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.2 — Memory of 4096 Words × 16 Bits</span>
+            <p><strong>Address lines:</strong> <code>4096 = 2<sup>12</sup></code> ⇒ <strong><code>12</code> address lines</strong>.<br>
+            <strong>Data lines:</strong> Har word 16 bits ka hai ⇒ <strong><code>16</code> data lines</strong>.<br>
+            <strong>Total size:</strong> <code>4096 × 16 bits = 4096 × 2 bytes = 8192 bytes = </code><strong><code>8 KB</code></strong>.</p>
+            <div class="ans-pill">✓ 12 addr lines · 16 data lines · 8 KB</div>
+          </div>
+
+          <h3>3.1.2 Stored-Program Concept: Von Neumann vs. Harvard</h3>
+          <p><strong>1945</strong> mein <strong>John von Neumann</strong> ne bataya ki <strong>program (instructions)</strong> aur <strong>data</strong> dono ko ek hi memory mein store kar sakte hain — isi par lagbhag saare computers chalte hain.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>Von Neumann Architecture</th><th>Harvard Architecture</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Memory &amp; Buses</strong></td><td>Instructions aur Data ke liye <strong>ek hi memory &amp; single bus</strong></td><td>Instructions aur Data ke liye <strong>alag-alag memory &amp; buses</strong></td></tr>
+                <tr><td><strong>Speed / Issue</strong></td><td>Ek time par ya toh instruction ya data — <strong>von Neumann bottleneck</strong></td><td>Dono ek saath (parallel) fetch ho sakte hain → <strong>Faster</strong></td></tr>
+                <tr><td><strong>Used In</strong></td><td>PCs, Laptops, Servers</td><td>Microcontrollers, DSPs</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG #2: Von Neumann vs Harvard -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Von Neumann vs Harvard Architecture">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="175" y="18" fill="var(--coral)">Von Neumann (Shared Bus Bottleneck)</text>
+                <rect x="36" y="42" width="84" height="58" rx="9" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="78" y="75" fill="var(--blue)">CPU</text>
+                <line x1="120" y1="71" x2="188" y2="71" stroke="var(--coral)" stroke-width="2.5"/>
+                <text x="154" y="62" font-size="9.5" fill="var(--coral)">1 Bus</text>
+                <rect x="190" y="34" width="128" height="74" rx="9" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.6"/>
+                <text x="254" y="64" fill="var(--ink)">Single Memory</text>
+                <text x="254" y="82" font-size="9.5" fill="var(--muted)">(Code + Data)</text>
+
+                <line x1="365" y1="12" x2="365" y2="122" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                <text x="555" y="18" fill="var(--green)">Harvard (Parallel Instruction + Data)</text>
+                <rect x="498" y="42" width="96" height="58" rx="9" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="546" y="75" fill="var(--blue)">CPU</text>
+                <line x1="466" y1="71" x2="498" y2="71" stroke="var(--green)" stroke-width="2.2"/>
+                <line x1="594" y1="71" x2="626" y2="71" stroke="var(--cyan)" stroke-width="2.2"/>
+                <rect x="386" y="42" width="80" height="58" rx="9" fill="var(--panel)" stroke="var(--green)" stroke-width="1.6"/>
+                <text x="426" y="68" fill="var(--green)">Code</text>
+                <text x="426" y="82" font-size="9" fill="var(--muted)">Mem</text>
+                <rect x="626" y="42" width="90" height="58" rx="9" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.6"/>
+                <text x="671" y="68" fill="var(--cyan)">Data</text>
+                <text x="671" y="82" font-size="9" fill="var(--muted)">Mem</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Side-by-side: Von Neumann (shared memory &amp; bus) vs. Harvard (separate instruction &amp; data paths).</div>
+          </div>
+
+          <h3>3.1.3 Special CPU Registers &amp; Instruction Cycle</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Register</th><th>Full Name</th><th>Simple Hinglish "Yaad Rakhne Ka Tareeka"</th></tr></thead>
+              <tbody>
+                <tr><td><strong><code>PC</code></strong></td><td>Program Counter</td><td><strong>Agli (next)</strong> instruction ka address rakhta hai</td></tr>
+                <tr><td><strong><code>IR</code></strong></td><td>Instruction Register</td><td>Jo instruction <strong>abhi</strong> execute ho rahi hai, woh ismein hoti hai</td></tr>
+                <tr><td><strong><code>MAR</code></strong></td><td>Memory Address Register</td><td>Memory ke jis ghar ko read/write karna hai, uska <strong>address</strong></td></tr>
+                <tr><td><strong><code>MBR / MDR</code></strong></td><td>Memory Buffer / Data Register</td><td>Memory se aane ya jaane wala <strong>asli data</strong></td></tr>
+                <tr><td><strong><code>AC</code></strong></td><td>Accumulator</td><td>Simple machines mein ALU calculation ka <strong>result</strong></td></tr>
+                <tr><td><strong><code>SP</code></strong></td><td>Stack Pointer</td><td>Stack ke <strong>top</strong> ka address</td></tr>
+                <tr><td><strong>Flags</strong></td><td>Status Register</td><td>Result ke flags: <strong>Carry, Zero, Sign, Overflow, Parity</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>6-Step Instruction Cycle:</strong> <code>Fetch → Decode → Fetch Operands → Execute → Store Result → Check Interrupts</code>.</p>
+<pre><code><span class="cm">// RTL Fetch Micro-Operations (Step-by-step Hinglish)</span>
+MAR ← PC;        <span class="cm">// 1. Next instruction ka address MAR mein daalo</span>
+MBR ← M[MAR];    <span class="cm">// 2. Memory se instruction utha kar MBR mein laao</span>
+IR  ← MBR;       <span class="cm">// 3. Decode karne ke liye instruction IR mein bhejo</span>
+PC  ← PC + 1;    <span class="cm">// 4. PC ko badha do taaki agli instruction ready rahe</span></code></pre>
+
+          <!-- SVG #3: Fetch-Decode-Execute Flow -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fetch Decode Execute Register Flow">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="10" y="28" width="76" height="44" rx="8" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/><text x="48" y="54" fill="var(--blue)">PC</text>
+                <line x1="86" y1="50" x2="118" y2="50" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+                <rect x="122" y="28" width="84" height="44" rx="8" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/><text x="164" y="54" fill="var(--ink)">MAR</text>
+                <line x1="206" y1="50" x2="238" y2="50" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+                <rect x="242" y="28" width="102" height="44" rx="8" fill="var(--panel2)" stroke="var(--gold)" stroke-width="1.8"/><text x="293" y="54" fill="var(--ink)">Memory M[]</text>
+                <line x1="344" y1="50" x2="376" y2="50" stroke="var(--green)" stroke-width="2" marker-end="url(#arrG)"/>
+                <rect x="380" y="28" width="88" height="44" rx="8" fill="var(--panel)" stroke="var(--green)" stroke-width="1.6"/><text x="424" y="54" fill="var(--ink)">MBR</text>
+                <line x1="468" y1="50" x2="500" y2="50" stroke="var(--green)" stroke-width="2" marker-end="url(#arrG)"/>
+                <rect x="504" y="28" width="76" height="44" rx="8" fill="var(--quote)" stroke="var(--cyan)" stroke-width="1.6"/><text x="542" y="54" fill="var(--cyan)">IR</text>
+                <line x1="580" y1="50" x2="612" y2="50" stroke="var(--cyan)" stroke-width="2" marker-end="url(#arrC)"/>
+                <rect x="616" y="22" width="114" height="56" rx="10" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.8"/>
+                <text x="673" y="46" fill="var(--coral)">CU / ALU</text>
+                <text x="673" y="62" font-size="9.5" fill="var(--muted)">Decode &amp; Execute</text>
+                <path d="M 48 72 Q 48 94 293 94" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <text x="170" y="90" font-size="9.5" fill="var(--muted)">PC ← PC + 1 (parallel)</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Fetch–Decode–Execute flow across CPU registers.</div>
+          </div>
+
+          <p><strong>Micro-operations &amp; 3 Shift Types</strong> (worked example on 8-bit signed byte <strong><code>10110100</code></strong>):</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Shift Type</th><th>Rule</th><th>Result on <code>10110100</code> (Right by 1)</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Logical Right Shift</strong></td><td>MSB mein <code>0</code> bharo</td><td><code><strong>0</strong>1011010</code></td><td>Unsigned divide by 2</td></tr>
+                <tr><td><strong>Arithmetic Right Shift</strong></td><td><strong>Sign bit copy</strong> karo</td><td><code><strong>1</strong>1011010</code></td><td>Signed negative divide by 2</td></tr>
+                <tr><td><strong>Circular Shift (Rotate)</strong></td><td>LSB ghoom kar MSB ban jaata hai</td><td><code><strong>0</strong>1011010</code> *(LSB=0; agar LSB=1 hota toh MSB=1)*</td><td>Crypto / bit rotation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.2 INSTRUCTIONS AND ADDRESSING -->
+      <details class="chapter" id="sec-3-2" data-num="3.2" open>
+        <summary><span class="ch-badge">3.2</span> Instructions, Formats, Addressing Modes &amp; RISC vs. CISC</summary>
+        <div class="chapter-body">
+          <h3>3.2.1 Instruction Formats</h3>
+          <p>Har instruction mein <strong>Opcode</strong> (kya kaam karna hai) aur zero ya zyada <strong>Operand fields</strong> (data kahan hai) hote hain.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Format</th><th>Example</th><th>Meaning</th><th>Machine Type</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Three-address</strong></td><td><code>ADD R1, A, B</code></td><td><code>R1 ← A + B</code></td><td>Modern RISC (shortest code, longest instr.)</td></tr>
+                <tr><td><strong>Two-address</strong></td><td><code>ADD A, B</code></td><td><code>A ← A + B</code></td><td>x86 / commercial CPUs</td></tr>
+                <tr><td><strong>One-address</strong></td><td><code>ADD B</code></td><td><code>AC ← AC + B</code></td><td>Accumulator machine</td></tr>
+                <tr><td><strong>Zero-address</strong></td><td><code>ADD</code></td><td>Pop 2, push their sum</td><td>Stack machine (postfix style)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.3 — Evaluate X = (A + B) * C</span>
+            <p><strong>Stack (0-addr):</strong> <code>PUSH A; PUSH B; ADD; PUSH C; MUL; POP X;</code><br>
+            <strong>Accumulator (1-addr):</strong> <code>LOAD A; ADD B; MUL C; STORE X;</code><br>
+            <strong>Bonus 2-addr:</strong> <code>MOV R1, A; ADD R1, B; MUL R1, C; MOV X, R1;</code><br>
+            <strong>Bonus 3-addr:</strong> <code>ADD R1, A, B; MUL X, R1, C;</code></p>
+          </div>
+
+          <div class="formula">
+            <span class="box-label">Instruction Field Counting Formulas</span>
+            <p><code>k</code> opcode bits ⇒ <strong><code>2<sup>k</sup></code></strong> distinct operations · Selecting 1 of <code>R</code> registers ⇒ <strong><code>⌈log₂ R⌉</code></strong> bits.</p>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.4 — Instruction Length</span>
+            <p>64 instructions (<code>2⁶</code> ⇒ <strong>6 bits</strong> opcode) + 2 register fields from 32 regs (<code>2 × 5 = </code><strong>10 bits</strong>) + <strong>12-bit</strong> immediate = <code>6 + 10 + 12 = </code><strong><code>28 bits</code></strong>.</p>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.5 — Expanding Opcodes</span>
+            <p>16-bit instruction, 2-address with 6-bit addresses, 14 two-address instructions used. Kitni one-address instructions possible hain?</p>
+            <div class="bit-strip">
+              <div class="bit-seg op" style="flex:4">Opcode (4b)</div>
+              <div class="bit-seg ad" style="flex:6">Addr 1 (6b)</div>
+              <div class="bit-seg ad" style="flex:6">Addr 2 (6b)</div>
+            </div>
+            <p>2-address opcode patterns = <code>2⁴ = 16</code>. Used = <code>14</code> ⇒ Unused = <code>16 − 14 = <strong>2</strong></code>.</p>
+            <div class="bit-strip">
+              <div class="bit-seg op" style="flex:4">Unused (2 pat)</div>
+              <div class="bit-seg op2" style="flex:6">Ext. Opcode (6b)</div>
+              <div class="bit-seg ad" style="flex:6">Addr 1 (6b)</div>
+            </div>
+            <p>Total 1-address instructions = <code>2 × 2⁶ = 2 × 64 = </code><strong><code>128</code></strong>.</p>
+            <div class="ans-pill">✓ 128 one-address instructions</div>
+          </div>
+
+          <h3>3.2.2 Addressing Modes (10 Modes)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mode</th><th>EA / Operand</th><th class="num">Extra Mem Access</th><th>Typical Use</th><th>Hinglish Analogy</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Immediate</strong></td><td>Operand inside instr.</td><td class="num">0</td><td>Constants</td><td>Samaan haath mein</td></tr>
+                <tr><td><strong>Direct (Absolute)</strong></td><td><code>EA = addr field</code></td><td class="num">1</td><td>Global variables</td><td>Seedha room number</td></tr>
+                <tr><td><strong>Indirect</strong></td><td><code>EA = M[addr field]</code></td><td class="num"><strong>2</strong></td><td>Pointers</td><td>Pehle parchi, phir room</td></tr>
+                <tr><td><strong>Register</strong></td><td>Operand in register</td><td class="num">0</td><td>Fastest access</td><td>Chef ke haath mein</td></tr>
+                <tr><td><strong>Register Indirect</strong></td><td><code>EA = [R]</code></td><td class="num">1</td><td>Pointers / lists</td><td>Register mein room no.</td></tr>
+                <tr><td><strong>Indexed / Disp.</strong></td><td><code>EA = addr + index R</code></td><td class="num">1</td><td>Arrays</td><td>Street + house offset</td></tr>
+                <tr><td><strong>Base Register</strong></td><td><code>EA = base R + offset</code></td><td class="num">1</td><td>Relocatable code</td><td>Building base + floor</td></tr>
+                <tr><td><strong>PC-Relative</strong></td><td><code>EA = updated PC + offset</code></td><td class="num">1</td><td>Branches / loops</td><td>Aage se X kadam</td></tr>
+                <tr><td><strong>Auto-inc / dec</strong></td><td><code>EA = R</code>, then <code>R ± size</code></td><td class="num">1</td><td>Stacks / array scan</td><td>Padh kar next par jaao</td></tr>
+                <tr><td><strong>Implied</strong></td><td>Implicit operand</td><td class="num">0</td><td><code>CMA, STC</code></td><td>Rule pehle se fix</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.6 — LOAD 500 at Address 200 (2 words)</span>
+            <p>Given: <code>R = 400</code>, <code>M[500] = 800</code>, <code>M[800] = 300</code>, <code>M[900] = 1000</code>, <code>M[702] = 325</code>.</p>
+            <ul>
+              <li><strong>Immediate:</strong> <strong><code>500</code></strong> (value itself)</li>
+              <li><strong>Direct:</strong> <code>M[500] = </code><strong><code>800</code></strong></li>
+              <li><strong>Indirect:</strong> <code>M[M[500]] = M[800] = </code><strong><code>300</code></strong></li>
+              <li><strong>PC-Relative:</strong> After fetch <code>PC = 200 + 2 = 202</code> ⇒ <code>EA = 202 + 500 = 702</code> ⇒ <code>M[702] = </code><strong><code>325</code></strong></li>
+              <li><strong>Indexed with R:</strong> <code>EA = 500 + 400 = 900</code> ⇒ <code>M[900] = </code><strong><code>1000</code></strong></li>
+              <li><strong>Register:</strong> <code>R = </code><strong><code>400</code></strong></li>
+            </ul>
+          </div>
+          <div class="trap">
+            <span class="box-label">Exam Trap — PC-Relative &amp; Indirect Access</span>
+            <p><strong>PC-Relative</strong> mein hamesha <strong>updated PC</strong> (current instruction fetch hone ke baad wala) use hota hai, start address nahi! Aur <strong>Indirect addressing</strong> ko operand fetch karne ke liye <strong>2 memory accesses</strong> lagte hain (1 address ke liye, 1 operand ke liye).</p>
+          </div>
+
+          <h3>3.2.3 RISC vs. CISC</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>CISC (x86, VAX)</th><th>RISC (ARM, MIPS, RISC-V)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Instruction Length</strong></td><td>Variable, complex instructions</td><td>Fixed-length, simple instructions</td></tr>
+                <tr><td><strong>Cycles / Instruction</strong></td><td>Multiple cycles</td><td>~1 cycle per instruction</td></tr>
+                <tr><td><strong>Registers &amp; Memory</strong></td><td>Fewer regs; memory-to-memory ops</td><td>Many regs; <strong>load/store</strong> architecture</td></tr>
+                <tr><td><strong>Control Unit</strong></td><td>Usually <strong>microprogrammed</strong></td><td>Usually <strong>hardwired</strong></td></tr>
+                <tr><td><strong>Pipelining</strong></td><td>Harder</td><td>Very easy &amp; clean</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.3 8085 & x86 -->
+      <details class="chapter" id="sec-3-3" data-num="3.3" open>
+        <summary><span class="ch-badge">3.3</span> The 8085 Microprocessor &amp; x86 Family</summary>
+        <div class="chapter-body">
+          <h3>3.3.1 Intel 8085 Architecture (1976 — 8-bit)</h3>
+          <div class="mini-grid">
+            <div class="mini-card"><strong>Buses &amp; Memory</strong>8-bit data bus · 16-bit address bus (<code>2¹⁶ = 64 KB</code>)</div>
+            <div class="mini-card"><strong>Power &amp; Clock</strong>40 pins · +5 V · 3 MHz clock (6 MHz crystal ÷ 2)</div>
+            <div class="mini-card"><strong>Multiplexing</strong><code>AD0–AD7</code> separated via <strong>ALE</strong> signal</div>
+            <div class="mini-card"><strong>Registers</strong>8-bit <code>A</code> · <code>B,C,D,E,H,L</code> (pairs BC,DE,HL) · 16-bit <code>SP, PC</code></div>
+            <div class="mini-card"><strong>Instructions</strong>74 instructions · 246 opcodes (1, 2, or 3 bytes)</div>
+            <div class="mini-card"><strong>5 Flags Only</strong><code>S, Z, AC, P, CY</code> (<strong>NO Overflow flag!</strong>)</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Priority</th><th>Hardware Interrupt</th><th>Maskable?</th><th>Vector Address</th><th>Hinglish Shortcut (× 8 → Hex)</th></tr></thead>
+              <tbody>
+                <tr><td>1 (Highest)</td><td><strong>TRAP (RST 4.5)</strong></td><td><strong>Non-maskable</strong></td><td><code>0024H</code></td><td><code>4.5 × 8 = 36 = 24H</code></td></tr>
+                <tr><td>2</td><td><strong>RST 7.5</strong></td><td>Maskable</td><td><code>003CH</code></td><td><code>7.5 × 8 = 60 = 3CH</code></td></tr>
+                <tr><td>3</td><td><strong>RST 6.5</strong></td><td>Maskable</td><td><code>0034H</code></td><td><code>6.5 × 8 = 52 = 34H</code></td></tr>
+                <tr><td>4</td><td><strong>RST 5.5</strong></td><td>Maskable</td><td><code>002CH</code></td><td><code>5.5 × 8 = 44 = 2CH</code></td></tr>
+                <tr><td>5 (Lowest)</td><td><strong>INTR</strong></td><td>Maskable</td><td>External</td><td>Software <code>RST n</code> = <code>8n</code> in hex</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Group</th><th>Textbook Mnemonics</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Data Transfer</strong></td><td><code>MOV, MVI, LDA, STA, LXI</code></td></tr>
+                <tr><td><strong>Arithmetic</strong></td><td><code>ADD, SUB, INR, DCR, DAD</code></td></tr>
+                <tr><td><strong>Logical</strong></td><td><code>ANA, ORA, XRA, CMA, CMP</code></td></tr>
+                <tr><td><strong>Branching</strong></td><td><code>JMP, JZ, CALL, RET</code></td></tr>
+                <tr><td><strong>Machine Control</strong></td><td><code>HLT, NOP, EI, DI</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+<pre><code><span class="cm">; 8085 Program: Add bytes at 2000H &amp; 2001H, store sum at 2002H</span>
+LDA 2000H    <span class="cm">; A ← [2000H]</span>
+MOV B, A     <span class="cm">; B ← A</span>
+LDA 2001H    <span class="cm">; A ← [2001H]</span>
+ADD B        <span class="cm">; A ← A + B</span>
+STA 2002H    <span class="cm">; [2002H] ← A</span>
+HLT          <span class="cm">; Stop execution</span></code></pre>
+
+          <div class="example">
+            <span class="box-label">Worked Examples 3.7, 3.8 &amp; 3.9 — 8085 Arithmetic &amp; Timing</span>
+            <p><strong>Ex 3.7:</strong> <code>MVI A, 9AH; ADI 87H</code> → <code>9AH + 87H = 121H</code> ⇒ <strong><code>A = 21H, CY = 1</code></strong>.</p>
+            <p><strong>Ex 3.8:</strong> <code>MVI A, 0FFH; INR A</code> → <strong><code>A = 00H, Z = 1, CY unchanged</code></strong>.</p>
+            <p><strong>Ex 3.9:</strong> <code>MVI A, 32H</code> = 7 T-states at 3 MHz (1 T-state = <code>1/3 μs</code>) ⇒ <code>7/3 ≈ </code><strong><code>2.33 μs</code></strong>. <em>(Opcode Fetch = 4 T-states; Mem R/W = 3 T-states.)</em></p>
+          </div>
+          <div class="trap">
+            <span class="box-label">Exam Trap — 8085 Flags</span>
+            <p><code>INR / DCR</code> <strong>Carry (CY)</strong> flag ko affect nahi karte! Aur 16-bit <code>INX / DCX</code> <strong>kisi bhi flag</strong> ko affect nahi karte!</p>
+          </div>
+
+          <h3>3.3.2 Intel 8086 &amp; x86</h3>
+          <p><strong>8086</strong>: 16-bit CPU, <strong>20-bit address bus (1 MB)</strong>. 4 segment registers: <strong><code>CS, DS, SS, ES</code></strong>. Divided into <strong>BIU</strong> (with <strong>6-byte prefetch queue</strong> — early pipelining) and <strong>EU</strong>. Physical address formula: <strong><code>PA = (Segment × 16) + Offset</code></strong> (i.e. shift left 4 bits = append one hex <code>0</code>).</p>
+
+          <!-- SVG #4: Dual Visual 8085 + 8086 -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8085 ALE Demux and 8086 Physical Address Generation">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="175" y="18" fill="var(--blue)">8085: AD0–AD7 Demux (ALE)</text>
+                <rect x="20" y="34" width="110" height="104" rx="9" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="75" y="56" fill="var(--blue)">8085 Regs</text>
+                <text x="75" y="76" font-size="10" fill="var(--ink)">A | Flags (5)</text>
+                <text x="75" y="94" font-size="10" fill="var(--ink)">B-C | D-E | H-L</text>
+                <text x="75" y="112" font-size="10" fill="var(--ink)">SP (16b) | PC (16b)</text>
+                <rect x="178" y="42" width="116" height="36" rx="8" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.6"/>
+                <text x="236" y="64" fill="var(--cyan)">Latch (ALE=1)</text>
+                <rect x="178" y="96" width="116" height="36" rx="8" fill="var(--panel)" stroke="var(--green)" stroke-width="1.6"/>
+                <text x="236" y="118" fill="var(--green)">Data D0–D7</text>
+                <line x1="130" y1="60" x2="178" y2="60" stroke="var(--cyan)" stroke-width="2"/>
+                <line x1="130" y1="114" x2="178" y2="114" stroke="var(--green)" stroke-width="2"/>
+                <text x="236" y="36" font-size="9" fill="var(--muted)">Outputs A0–A7</text>
+
+                <line x1="340" y1="14" x2="340" y2="146" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                <text x="540" y="18" fill="var(--green)">8086: 20-bit Physical Address</text>
+                <rect x="372" y="40" width="150" height="32" rx="7" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="447" y="60" fill="var(--blue)">CS: 2000H &lt;&lt; 4 → 20000H</text>
+                <rect x="372" y="92" width="150" height="32" rx="7" fill="var(--quote)" stroke="var(--cyan)" stroke-width="1.5"/>
+                <text x="447" y="112" fill="var(--cyan)">IP (Offset): 0345H</text>
+                <circle cx="576" cy="82" r="18" fill="var(--green)"/><text x="576" y="87" fill="#fff" font-size="16">+</text>
+                <line x1="522" y1="56" x2="560" y2="74" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="522" y1="108" x2="560" y2="90" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="594" y1="82" x2="620" y2="82" stroke="var(--green)" stroke-width="2"/>
+                <rect x="622" y="64" width="102" height="36" rx="8" fill="var(--panel)" stroke="var(--green)" stroke-width="1.8"/>
+                <text x="673" y="86" fill="var(--green)">20345H</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">8085 ALE demultiplexing &amp; 8086 Segment:Offset calculation (Example 3.10).</div>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.10 — 8086 Physical Address</span>
+            <p><code>CS = 2000H, IP = 0345H</code> → Shift CS left 4 bits: <code>20000H + 0345H = </code><strong><code>20345H</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.4 CONTROL UNIT -->
+      <details class="chapter" id="sec-3-4" data-num="3.4" open>
+        <summary><span class="ch-badge">3.4</span> Control Unit &amp; Microprogramming</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>Hardwired Control Unit</th><th>Microprogrammed CU (Wilkes, 1951)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Implementation</strong></td><td>Fixed combinational logic circuits</td><td>Microinstructions stored in <strong>Control Memory (ROM)</strong></td></tr>
+                <tr><td><strong>Speed &amp; Flexibility</strong></td><td><strong>Fast</strong>, par change karna mushkil</td><td>Slower, par <strong>flexible</strong></td></tr>
+                <tr><td><strong>Typical Use</strong></td><td><strong>RISC</strong> processors</td><td><strong>CISC</strong> processors</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- SVG #5: Horizontal vs Vertical Microinstructions -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal vs Vertical Microinstructions">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="160" y="20" fill="var(--blue)">Horizontal (1 bit per signal — wide &amp; fast)</text>
+                <rect x="20" y="32" width="280" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="160" y="52" fill="var(--blue)">S₁ | S₂ | S₃ | … | S₃₂  (32 bits, parallel)</text>
+
+                <text x="530" y="20" fill="var(--green)">Vertical (encoded — narrow, needs decoder)</text>
+                <rect x="380" y="32" width="140" height="32" rx="6" fill="var(--panel)" stroke="var(--green)" stroke-width="1.6"/>
+                <text x="450" y="52" fill="var(--green)">Encoded (log₂32 = 5b)</text>
+                <line x1="520" y1="48" x2="558" y2="48" stroke="var(--green)" stroke-width="2"/>
+                <rect x="560" y="32" width="110" height="32" rx="6" fill="var(--quote)" stroke="var(--cyan)" stroke-width="1.6"/>
+                <text x="615" y="52" fill="var(--cyan)">5:32 Decoder</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Worked Example 3.11 — For 32 control signals: Horizontal = 32 bits · Fully Vertical = log₂(32) = 5 bits.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.5 ALU -->
+      <details class="chapter" id="sec-3-5" data-num="3.5" open>
+        <summary><span class="ch-badge">3.5</span> The Arithmetic and Logic Unit (ALU)</summary>
+        <div class="chapter-body">
+          <ul>
+            <li><strong>Half Adder:</strong> <code>Sum = A ⊕ B</code>, <code>Carry = AB</code>.</li>
+            <li><strong>Full Adder:</strong> <code>Sum = A ⊕ B ⊕ C</code>, <code>Carry = AB + BC + CA</code>.</li>
+            <li><strong>Ripple-Carry Adder:</strong> delay <strong><code>O(n)</code></strong> (carries sequentially ripple). <strong>Carry Look-Ahead Adder (CLA):</strong> Generate <code>G = AB</code>, Propagate <code>P = A ⊕ B</code>, parallel carries, delay <strong><code>O(log n)</code></strong>.</li>
+            <li><strong>2's Complement Subtraction:</strong> <code>A − B = A + B̄ + 1</code>. <strong>Overflow:</strong> same signs added → opposite sign result; HW flag = <strong><code>C<sub>in</sub> ⊕ C<sub>out</sub></code> of MSB</strong>.</li>
+          </ul>
+          <div class="example">
+            <span class="box-label">Worked Example 3.12 — 4-bit Signed Overflow</span>
+            <p><code>0110 (+6) + 0101 (+5) = 1011 (−5 in 2's comp)</code>. Do positive numbers ne negative result diya → <strong>Overflow!</strong> (+11 lies outside 4-bit range −8 to +7; <code>C<sub>in</sub>=1, C<sub>out</sub>=0 ⇒ 1⊕0=1</code>).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Booth's Bit Pair <code>(Q₀, Q₋₁)</code></th><th>Action</th><th>Why Fast?</th></tr></thead>
+              <tbody>
+                <tr><td><code>1 0</code></td><td><code>A ← A − M</code>, then ARS</td><td>Start of a run of 1s</td></tr>
+                <tr><td><code>0 1</code></td><td><code>A ← A + M</code>, then ARS</td><td>End of a run of 1s</td></tr>
+                <tr><td><code>0 0</code> or <code>1 1</code></td><td>Arithmetic Right Shift (ARS) only</td><td>Long runs of 1s need just 2 ops! (e.g., <code>01110 = +16 − 2</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <span class="box-label">Quick Digital Logic &amp; Division Reminder</span>
+            <p><strong>Restoring vs Non-Restoring Division:</strong> used for binary division (non-restoring skips restoring step). · <strong>Universal Gates:</strong> <code>NAND</code> &amp; <code>NOR</code>. · <strong><code>2<sup>k</sup>:1</code> MUX</strong> needs <strong><code>k</code> select lines</strong> (e.g., 16:1 MUX → <strong>4 select lines</strong>). · <strong>IEEE 754 Double Precision bias</strong> = <strong><code>1023</code></strong> (single = 127).</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.6 MEMORY HIERARCHY -->
+      <details class="chapter" id="sec-3-6" data-num="3.6" open>
+        <summary><span class="ch-badge">3.6</span> Memory Hierarchy &amp; Main Memory</summary>
+        <div class="chapter-body">
+          <p><strong>Locality of Reference:</strong> <em>Temporal locality</em> (abhi use hua item jaldi phir use hoga, e.g. loop counter). <em>Spatial locality</em> (paas wale items jaldi use honge, e.g. arrays, sequential instructions — <strong>bigger block size exploits spatial locality!</strong>).</p>
+          <!-- SVG #6: Memory Hierarchy Pyramid -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3.2 Memory Hierarchy Pyramid">
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <polygon points="240,18 360,18 390,48 210,48" fill="var(--coral)"/><text x="300" y="37" fill="#fff">Registers</text>
+                <polygon points="205,52 395,52 430,82 170,82" fill="var(--blue)"/><text x="300" y="71" fill="#fff">Cache (L1, L2, L3 — SRAM)</text>
+                <polygon points="165,86 435,86 475,116 125,116" fill="var(--cyan)"/><text x="300" y="105" fill="#061a24">Main Memory (RAM — DRAM)</text>
+                <polygon points="120,120 480,120 520,150 80,150" fill="var(--green)"/><text x="300" y="139" fill="#fff">Secondary (SSD, HDD)</text>
+                <polygon points="75,154 525,154 560,182 40,182" fill="var(--gold)"/><text x="300" y="172" fill="#fff">Tertiary (Tape, Optical)</text>
+                <text x="58" y="64" font-size="9.5" fill="var(--coral)">↑ Faster, Costlier,</text>
+                <text x="58" y="77" font-size="9.5" fill="var(--coral)">Smaller</text>
+                <text x="546" y="64" font-size="9.5" fill="var(--gold)">↓ Larger, Cheaper,</text>
+                <text x="546" y="77" font-size="9.5" fill="var(--gold)">Slower</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 3.2 — The Memory Hierarchy Pyramid.</div>
+          </div>
+          <p><strong>SRAM</strong> (flip-flop, fast, no refresh, expensive → <strong>Cache</strong>) vs <strong>DRAM</strong> (capacitor, dense, cheap, needs refresh → <strong>RAM</strong>). Non-volatile ROM: <strong>Mask ROM</strong>, <strong>PROM</strong> (1-time), <strong>EPROM</strong> (UV light erase), <strong>EEPROM</strong> (electrical erase), <strong>Flash</strong>.</p>
+          <div class="example">
+            <span class="box-label">Worked Example 3.13 — Memory Chip Expansion</span>
+            <p><code>256 × 4</code> chips needed for <code>2K × 8</code> memory: <code>(2048 × 8) / (256 × 4) = 8 rows × 2 cols = </code><strong><code>16 chips</code></strong>. Address lines = <code>log₂(2048) = </code><strong><code>11</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.7 CACHE MEMORY -->
+      <details class="chapter" id="sec-3-7" data-num="3.7" open>
+        <summary><span class="ch-badge">3.7</span> Cache Memory, Mapping &amp; Write Policies</summary>
+        <div class="chapter-body">
+          <div class="formula">
+            <span class="box-label">Cache Average Access Time (AMAT)</span>
+            <ul>
+              <li><strong>Hierarchical</strong> (check cache first, then RAM): <code>T<sub>avg</sub> = T<sub>c</sub> + (1 − h) · T<sub>m</sub></code></li>
+              <li><strong>Simultaneous</strong> (both started together): <code>T<sub>avg</sub> = h · T<sub>c</sub> + (1 − h) · T<sub>m</sub></code></li>
+            </ul>
+          </div>
+          <div class="example">
+            <span class="box-label">Worked Examples 3.14 &amp; 3.15</span>
+            <p><strong>Ex 3.14:</strong> <code>T<sub>c</sub>=10 ns, T<sub>m</sub>=100 ns, h=0.9</code> → Hier: <code>10 + 0.1(100) = </code><strong><code>20 ns</code></strong> · Sim: <code>0.9(10) + 0.1(100) = </code><strong><code>19 ns</code></strong>.</p>
+            <p><strong>Ex 3.15:</strong> <code>30 = 20 + (1−h)×120</code> ⇒ <code>1−h = 1/12</code> ⇒ <strong><code>h ≈ 0.917 (91.7%)</code></strong>.</p>
+          </div>
+
+          <h3>3.7.2 Mapping &amp; Address Split</h3>
+          <!-- SVG #7: 32-bit Address Split Bars -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="32-bit Cache Address Split Bars">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="12" y="24" text-anchor="start" fill="var(--blue)">Direct (1024 lines)</text>
+                <rect x="190" y="10" width="240" height="24" rx="4" fill="var(--blue)"/><text x="310" y="26" fill="#fff">Tag (16 bits)</text>
+                <rect x="434" y="10" width="150" height="24" rx="4" fill="var(--cyan)"/><text x="509" y="26" fill="#061a24">Index (10 bits)</text>
+                <rect x="588" y="10" width="90" height="24" rx="4" fill="var(--green)"/><text x="633" y="26" fill="#fff">Off (6)</text>
+
+                <text x="12" y="64" text-anchor="start" fill="var(--coral)">Fully Associative</text>
+                <rect x="190" y="50" width="394" height="24" rx="4" fill="var(--coral)"/><text x="387" y="66" fill="#fff">Tag (26 bits) — no conflict misses!</text>
+                <rect x="588" y="50" width="90" height="24" rx="4" fill="var(--green)"/><text x="633" y="66" fill="#fff">Off (6)</text>
+
+                <text x="12" y="104" text-anchor="start" fill="var(--gold)">4-Way Set-Assoc (256 sets)</text>
+                <rect x="190" y="90" width="270" height="24" rx="4" fill="var(--gold)"/><text x="325" y="106" fill="#fff">Tag (18 bits)</text>
+                <rect x="464" y="90" width="120" height="24" rx="4" fill="var(--cyan)"/><text x="524" y="106" fill="#061a24">Set (8 bits)</text>
+                <rect x="588" y="90" width="90" height="24" rx="4" fill="var(--green)"/><text x="633" y="106" fill="#fff">Off (6)</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Worked Example 3.16 — 32-bit address, 64 KB cache, 64 B block size (2¹⁶ / 2⁶ = 1024 lines).</div>
+          </div>
+
+          <div class="example">
+            <span class="box-label">Worked Example 3.17 — Direct (8 lines) vs 2-Way SA (4 sets, LRU)</span>
+            <p>Access sequence: <code>0, 8, 0, 6, 8</code>.</p>
+            <p><strong>Direct-mapped:</strong> 0 &amp; 8 dono <code>line 0</code> par map hote hain → ek-dusre ko evict karte rehte hain → <strong>0 hits, 5 misses</strong>.<br>
+            <strong>2-way SA (4 sets):</strong> 0 &amp; 8 dono <code>set 0</code> mein ek saath reh sakte hain → second <code>0</code> &amp; second <code>8</code> hit → <strong>2 hits, 3 misses</strong>.</p>
+          </div>
+          <p><strong>Three C's of Misses:</strong> <em>Compulsory (cold)</em>, <em>Capacity</em>, <em>Conflict</em>. <strong>Write Policies:</strong> <em>Write-through</em> (+ no-write-allocate) vs <em>Write-back</em> (<strong>dirty bit</strong>, + write-allocate). <strong>Virtual Memory &amp; TLB:</strong> MMU + Page table + TLB cache (detailed in Chapter 4).</p>
+        </div>
+      </details>
+
+      <!-- 3.8 SECONDARY STORAGE -->
+      <details class="chapter" id="sec-3-8" data-num="3.8" open>
+        <summary><span class="ch-badge">3.8</span> Secondary Storage (Magnetic Disks)</summary>
+        <div class="chapter-body">
+          <div class="formula">
+            <span class="box-label">Disk Performance Formulas</span>
+            <ul>
+              <li><code>Capacity = surfaces × tracks/surface × sectors/track × bytes/sector</code></li>
+              <li><code>Avg Rotational Latency = 0.5 × (60 / RPM)</code> &nbsp;|&nbsp; <code>Access Time = Seek + Rotational Latency + Transfer</code></li>
+            </ul>
+          </div>
+          <div class="example">
+            <span class="box-label">Worked Examples 3.18 &amp; 3.19</span>
+            <p><strong>Ex 3.18 (6000 RPM):</strong> 1 rotation = <code>60/6000 s = 10 ms</code> ⇒ avg latency = <strong><code>5 ms</code></strong>.</p>
+            <p><strong>Ex 3.19 (Capacity):</strong> <code>8 × 1024 × 256 × 512 B = 2³ × 2¹⁰ × 2⁸ × 2⁹ = 2³⁰ B = </code><strong><code>1 GB</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.9 PIPELINING -->
+      <details class="chapter" id="sec-3-9" data-num="3.9" open>
+        <summary><span class="ch-badge">3.9</span> Pipelining &amp; Hazards</summary>
+        <div class="chapter-body">
+          <div class="analogy">
+            <span class="box-label">Laundry Analogy</span>
+            <p>Wash (30m), Dry (30m), Fold (30m). 4 loads sequential = <strong>6 hrs</strong>; pipelined = <strong>3 hrs</strong>. Har load ki latency abhi bhi 90m hai, par throughput 1 load/30m ho gaya!</p>
+          </div>
+
+          <!-- SVG #8: 5-Stage RISC Pipeline -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5-stage RISC Pipeline Timing Diagram">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="46" y="20" fill="var(--muted)">Instr</text>
+                <text x="120" y="20" fill="var(--muted)">C1</text><text x="190" y="20" fill="var(--muted)">C2</text>
+                <text x="260" y="20" fill="var(--muted)">C3</text><text x="330" y="20" fill="var(--muted)">C4</text>
+                <text x="400" y="20" fill="var(--muted)">C5</text><text x="470" y="20" fill="var(--muted)">C6</text>
+                <text x="540" y="20" fill="var(--muted)">C7</text><text x="610" y="20" fill="var(--muted)">C8</text>
+
+                <text x="46" y="45" fill="var(--ink)">I1</text>
+                <rect x="88" y="28" width="64" height="24" rx="5" fill="var(--blue)"/><text x="120" y="44" fill="#fff">IF</text>
+                <rect x="158" y="28" width="64" height="24" rx="5" fill="var(--cyan)"/><text x="190" y="44" fill="#061a24">ID</text>
+                <rect x="228" y="28" width="64" height="24" rx="5" fill="var(--gold)"/><text x="260" y="44" fill="#fff">EX</text>
+                <rect x="298" y="28" width="64" height="24" rx="5" fill="var(--coral)"/><text x="330" y="44" fill="#fff">MEM</text>
+                <rect x="368" y="28" width="64" height="24" rx="5" fill="var(--green)"/><text x="400" y="44" fill="#fff">WB</text>
+
+                <text x="46" y="73" fill="var(--ink)">I2</text>
+                <rect x="158" y="56" width="64" height="24" rx="5" fill="var(--blue)"/><text x="190" y="72" fill="#fff">IF</text>
+                <rect x="228" y="56" width="64" height="24" rx="5" fill="var(--cyan)"/><text x="260" y="72" fill="#061a24">ID</text>
+                <rect x="298" y="56" width="64" height="24" rx="5" fill="var(--gold)"/><text x="330" y="72" fill="#fff">EX</text>
+                <rect x="368" y="56" width="64" height="24" rx="5" fill="var(--coral)"/><text x="400" y="72" fill="#fff">MEM</text>
+                <rect x="438" y="56" width="64" height="24" rx="5" fill="var(--green)"/><text x="470" y="72" fill="#fff">WB</text>
+
+                <text x="46" y="101" fill="var(--ink)">I3</text>
+                <rect x="228" y="84" width="64" height="24" rx="5" fill="var(--blue)"/><text x="260" y="100" fill="#fff">IF</text>
+                <rect x="298" y="84" width="64" height="24" rx="5" fill="var(--cyan)"/><text x="330" y="100" fill="#061a24">ID</text>
+                <rect x="368" y="84" width="64" height="24" rx="5" fill="var(--gold)"/><text x="400" y="100" fill="#fff">EX</text>
+                <rect x="438" y="84" width="64" height="24" rx="5" fill="var(--coral)"/><text x="470" y="100" fill="#fff">MEM</text>
+                <rect x="508" y="84" width="64" height="24" rx="5" fill="var(--green)"/><text x="540" y="100" fill="#fff">WB</text>
+
+                <text x="46" y="129" fill="var(--ink)">I4</text>
+                <rect x="298" y="112" width="64" height="24" rx="5" fill="var(--blue)"/><text x="330" y="128" fill="#fff">IF</text>
+                <rect x="368" y="112" width="64" height="24" rx="5" fill="var(--cyan)"/><text x="400" y="128" fill="#061a24">ID</text>
+                <rect x="438" y="112" width="64" height="24" rx="5" fill="var(--gold)"/><text x="470" y="128" fill="#fff">EX</text>
+                <rect x="508" y="112" width="64" height="24" rx="5" fill="var(--coral)"/><text x="540" y="128" fill="#fff">MEM</text>
+                <rect x="578" y="112" width="64" height="24" rx="5" fill="var(--green)"/><text x="610" y="128" fill="#fff">WB</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">5-stage RISC pipeline (IF → ID → EX → MEM → WB) — steady-state completes 1 instruction per cycle.</div>
+          </div>
+
+          <div class="formula">
+            <span class="box-label">Pipeline Formulas</span>
+            <p><code>T<sub>pipe</sub> = (k + n − 1)·t<sub>p</sub></code> &nbsp;|&nbsp; <code>T<sub>non</sub> = n·k·t<sub>p</sub></code> &nbsp;|&nbsp; <code>Speedup S = nk / (k + n − 1) → k</code> &nbsp;|&nbsp; <code>t<sub>p</sub> = max(stage delay) + latch delay</code>.</p>
+          </div>
+          <div class="example">
+            <span class="box-label">Worked Examples 3.20, 3.21 &amp; 3.22</span>
+            <p><strong>Ex 3.20:</strong> 4-stage, 10 ns, 100 instr → <code>(4+99)×10 = 1030 ns</code> vs <code>4000 ns</code> → Speedup ≈ <strong><code>3.88</code></strong>.</p>
+            <p><strong>Ex 3.21:</strong> Stage delays <code>150, 120, 160, 140 ns</code> + latch <code>10 ns</code> → <code>160 + 10 = </code><strong><code>170 ns</code></strong>.</p>
+            <p><strong>Ex 3.22:</strong> 5-stage, 1 ns, 1000 instr, 10% branches × 2-cycle penalty → Ideal <code>1004</code> + Stalls <code>200</code> = <strong><code>1204 ns</code></strong> (eff. CPI ≈ <code>1.2</code>).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Hazard</th><th>Cause</th><th>Example / Subtypes</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Structural</strong></td><td>2 instr need same HW resource</td><td>Single memory for I &amp; D</td><td>Separate I-cache &amp; D-cache</td></tr>
+                <tr><td><strong>Data</strong></td><td>Result not yet ready</td><td><strong>RAW</strong> (true), <strong>WAR</strong> (anti), <strong>WAW</strong> (output)</td><td>Operand forwarding, stalls, reg renaming</td></tr>
+                <tr><td><strong>Control</strong></td><td>Branch target unknown</td><td><code>BEQ / JMP</code> instructions</td><td>Branch prediction, delayed branch, flush</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.10 I/O, INTERRUPTS & BUSES -->
+      <details class="chapter" id="sec-3-10" data-num="3.10" open>
+        <summary><span class="ch-badge">3.10</span> Input/Output, Interrupts &amp; Buses</summary>
+        <div class="chapter-body">
+          <ul>
+            <li><strong>Programmed I/O:</strong> CPU baar-baar status check (polling / busy wait) karta hai.</li>
+            <li><strong>Interrupt-driven I/O:</strong> Device ready hone par interrupt bhejta hai → CPU <strong>ISR</strong> run karta hai.</li>
+            <li><strong>DMA (Direct Memory Access):</strong> Controller seedha RAM ↔ Device block transfer karta hai (<strong>Burst</strong>, <strong>Cycle-stealing</strong>, <strong>Transparent</strong> modes).</li>
+            <li><strong>Memory-mapped I/O</strong> (ordinary load/store) vs <strong>Isolated I/O</strong> (special <code>IN/OUT</code>, e.g., 8085).</li>
+            <li><strong>Interrupt types:</strong> HW vs SW (<code>INT/RST</code>) vs Traps/Exceptions; Maskable vs Non-maskable; Vectored; Priority (Daisy chaining, parallel encoder, polling).</li>
+            <li><strong>Buses:</strong> Synchronous (clock) vs Asynchronous (handshaking); Standards: <code>PCI, PCIe, USB, SATA, I²C, SPI</code>.</li>
+          </ul>
+          <div class="example">
+            <span class="box-label">Worked Examples 3.23 &amp; 3.24</span>
+            <p><strong>Ex 3.23:</strong> <code>10 KB/s (10,240 B/s)</code>, <code>4 μs/byte</code> → <code>40.96 ms/s ≈ </code><strong><code>4.1% CPU</code></strong>.</p>
+            <p><strong>Ex 3.24:</strong> 32-bit bus (4 B) @ 100 MHz → <code>4 × 10⁸ B/s = </code><strong><code>400 MB/s</code></strong>.</p>
+          </div>
+          <!-- SVG #9: DMA Data Flow & Flynn's 2x2 Matrix -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 720 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DMA Bypass and Flynn 2x2 Matrix">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="165" y="18" fill="var(--green)">DMA Block Transfer (Bypasses CPU)</text>
+                <rect x="20" y="34" width="84" height="40" rx="8" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.5"/><text x="62" y="58" fill="var(--blue)">Device</text>
+                <rect x="130" y="34" width="90" height="40" rx="8" fill="var(--panel)" stroke="var(--green)" stroke-width="1.8"/><text x="175" y="58" fill="var(--green)">DMA Ctrl</text>
+                <rect x="246" y="34" width="80" height="40" rx="8" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.6"/><text x="286" y="58" fill="var(--ink)">RAM</text>
+                <line x1="104" y1="54" x2="130" y2="54" stroke="var(--green)" stroke-width="2.2"/>
+                <line x1="220" y1="54" x2="246" y2="54" stroke="var(--green)" stroke-width="2.2"/>
+                <rect x="130" y="96" width="90" height="34" rx="8" fill="var(--panel2)" stroke="var(--muted)"/><text x="175" y="117" fill="var(--muted)">CPU (Free!)</text>
+                <line x1="175" y1="74" x2="175" y2="96" stroke="var(--muted)" stroke-dasharray="3 2" stroke-width="1.4"/>
+
+                <text x="530" y="18" fill="var(--blue)">Flynn's 2×2 Taxonomy</text>
+                <rect x="378" y="30" width="146" height="48" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/><text x="451" y="50" fill="var(--ink)">SISD</text><text x="451" y="66" font-size="9.5" fill="var(--muted)">Uniprocessor</text>
+                <rect x="534" y="30" width="146" height="48" rx="8" fill="var(--quote)" stroke="var(--cyan)" stroke-width="1.6"/><text x="607" y="50" fill="var(--cyan)">SIMD</text><text x="607" y="66" font-size="9.5" fill="var(--muted)">GPUs / Vector</text>
+                <rect x="378" y="86" width="146" height="48" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/><text x="451" y="106" fill="var(--ink)">MISD</text><text x="451" y="122" font-size="9.5" fill="var(--muted)">Rare / Fault-tol</text>
+                <rect x="534" y="86" width="146" height="48" rx="8" fill="var(--quote)" stroke="var(--green)" stroke-width="1.6"/><text x="607" y="106" fill="var(--green)">MIMD</text><text x="607" y="122" font-size="9.5" fill="var(--muted)">Multicore / Clusters</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">DMA bypasses CPU per word; Flynn's 2×2 matrix classifies SISD, SIMD, MISD &amp; MIMD.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.11 PERFORMANCE, MULTIPROCESSORS & CONTEMPORARY -->
+      <details class="chapter" id="sec-3-11" data-num="3.11" open>
+        <summary><span class="ch-badge">3.11</span> Performance, Amdahl's Law &amp; Multiprocessors</summary>
+        <div class="chapter-body">
+          <div class="formula">
+            <span class="box-label">Performance &amp; Amdahl's Law</span>
+            <p><code>CPU Time = (IC × CPI) / Clock Rate</code> &nbsp;|&nbsp; <code>MIPS = Clock Rate / (CPI × 10⁶)</code> &nbsp;|&nbsp; <code>Amdahl Speedup = 1 / ((1 − f) + f / s)</code></p>
+          </div>
+          <div class="example">
+            <span class="box-label">Worked Examples 3.25 &amp; 3.26</span>
+            <p><strong>Ex 3.25:</strong> <code>10⁹</code> instr, <code>CPI=2</code>, <code>2 GHz</code> → Time <code>= </code><strong><code>1 s</code></strong> · <code>MIPS = 2×10⁹ / (2×10⁶) = </code><strong><code>1000</code></strong>.</p>
+            <p><strong>Ex 3.26 (Amdahl):</strong> <code>f = 0.4, s = 4</code> → <code>1 / (0.6 + 0.4/4) = 1 / 0.7 ≈ </code><strong><code>1.43</code></strong>. Unimproved 60% caps max speedup at <code>1 / 0.6 = 1.67</code> even if <code>s = ∞</code>!</p>
+          </div>
+          <p><strong>Multiprocessors:</strong> Shared-memory (<strong>UMA</strong> vs <strong>NUMA</strong>) vs Distributed-memory (message passing). Cache coherence protocol: <strong>MESI</strong> (<em>Modified, Exclusive, Shared, Invalid</em>) via bus snooping or directories.</p>
+          <div class="mini-grid">
+            <div class="mini-card"><strong>Superscalar</strong>Multiple instr/cycle; HW checks dependencies</div>
+            <div class="mini-card"><strong>VLIW</strong>Compiler packs independent ops into 1 long word</div>
+            <div class="mini-card"><strong>Multicore &amp; SMT</strong>Multiple cores / hyper-threading per core</div>
+            <div class="mini-card"><strong>GPU / big.LITTLE / TPU</strong>Massively parallel / fast+efficient / ML accel.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE CALCULATORS LAB -->
+      <details class="chapter" id="sec-calc-lab" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> Interactive Calculators Lab (3 Live Offline Tools)</summary>
+        <div class="chapter-body">
+          <div class="calc-card">
+            <div class="calc-title">Tool A — Cache Mapping &amp; AMAT Calculator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Addr Bits</label><input id="cAddr" type="number" value="32" min="8" max="64"></div>
+              <div class="calc-field"><label>Cache Size (KB)</label><input id="cSize" type="number" value="64" min="1"></div>
+              <div class="calc-field"><label>Block Size (B)</label><input id="cBlk" type="number" value="64" min="4"></div>
+              <div class="calc-field"><label>Ways k (0=Fully)</label><input id="cWay" type="number" value="4" min="0"></div>
+              <div class="calc-field"><label>Tc (ns)</label><input id="cTc" type="number" value="10"></div>
+              <div class="calc-field"><label>Tm (ns)</label><input id="cTm" type="number" value="100"></div>
+              <div class="calc-field"><label>Hit Ratio h</label><input id="cH" type="number" value="0.9" step="0.05" min="0" max="1"></div>
+            </div>
+            <div class="calc-out" id="cOut"></div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-title">Tool B — Pipeline &amp; Amdahl's Law Simulator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Stages k</label><input id="pK" type="number" value="4" min="1"></div>
+              <div class="calc-field"><label>Instr n</label><input id="pN" type="number" value="100" min="1"></div>
+              <div class="calc-field"><label>Max Stage (ns)</label><input id="pSt" type="number" value="10" min="1"></div>
+              <div class="calc-field"><label>Latch (ns)</label><input id="pLt" type="number" value="0" min="0"></div>
+              <div class="calc-field"><label>Amdahl f (%)</label><input id="aF" type="number" value="40" min="0" max="100"></div>
+              <div class="calc-field"><label>Speedup s</label><input id="aS" type="number" value="4" min="1" step="0.5"></div>
+            </div>
+            <div class="calc-out" id="pOut"></div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-title">Tool C — 8086 Segment:Offset &amp; Disk Access Calculator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Segment (Hex)</label><input id="xSeg" type="text" value="2000"></div>
+              <div class="calc-field"><label>Offset (Hex)</label><input id="xOff" type="text" value="0345"></div>
+              <div class="calc-field"><label>Disk RPM</label><input id="dRpm" type="number" value="6000" min="100"></div>
+              <div class="calc-field"><label>Seek (ms)</label><input id="dSeek" type="number" value="8" min="0"></div>
+              <div class="calc-field"><label>Transfer (ms)</label><input id="dTr" type="number" value="1" min="0"></div>
+            </div>
+            <div class="calc-out" id="xOut"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.12 SUMMARY (41 POINTS) -->
+      <details class="chapter" id="sec-3-12" data-num="3.12" open>
+        <summary><span class="ch-badge">3.12</span> Complete 41-Point Rapid Summary</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="summary41"><thead><tr><th>#</th><th>Key Fact</th><th>#</th><th>Key Fact</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 3.13 PRACTICE LAB (45 MCQs) -->
+      <details class="chapter" id="sec-3-13" data-num="3.13" open>
+        <summary><span class="ch-badge">3.13</span> Interactive Practice Lab — 45 MCQs (31 Book + 14 Bonus BHEL)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div class="metrics">
+              <span>Attempted: <span class="hl" id="qAtt">0</span> / 45</span>
+              <span>Correct: <span class="ok" id="qOk">0</span></span>
+              <span>Wrong: <span class="bad" id="qBad">0</span></span>
+              <span>Accuracy: <span class="hl" id="qAcc">0%</span></span>
+            </div>
+            <button class="quiz-btn" id="quizReset" type="button">Reset Quiz</button>
+          </div>
+          <div class="quiz-controls">
+            <div class="quiz-filters">
+              <button class="quiz-chip active" data-qf="all" type="button">All (45)</button>
+              <button class="quiz-chip" data-qf="book" type="button">Book MCQs (31)</button>
+              <button class="quiz-chip" data-qf="bonus" type="button">Bonus BHEL (14)</button>
+              <button class="quiz-chip" data-qf="unanswered" type="button">Unanswered</button>
+              <button class="quiz-chip" data-qf="wrong" type="button">Wrong</button>
+            </div>
+          </div>
+          <div class="quiz-grid" id="quizGrid"></div>
+        </div>
+      </details>
+
+      <!-- 3.14 EXAM HOTSPOTS & CHECKLIST -->
+      <details class="chapter" id="sec-3-14" data-num="3.14" open>
+        <summary><span class="ch-badge">3.14</span> Exam Hotspots (13 Rows) &amp; Mastery Checklist</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point (Expected Question)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Von Neumann</td><td>Stored-program concept; CPU, memory, I/O; Harvard has separate instruction &amp; data memory.</td></tr>
+                <tr><td>2</td><td>Addressing modes</td><td>Immediate, direct, indirect, register, register indirect, indexed, relative; EA calculation.</td></tr>
+                <tr><td>3</td><td>8085</td><td>8-bit data, 16-bit addr (64 KB); 5 interrupts (TRAP highest, non-maskable); 74 instructions.</td></tr>
+                <tr><td>4</td><td>x86 family</td><td>8086: 16-bit, 20-bit addr (1 MB); segment registers CS, DS, SS, ES.</td></tr>
+                <tr><td>5</td><td>Control unit</td><td>Hardwired (fast) vs microprogrammed (flexible); horizontal vs vertical microcode.</td></tr>
+                <tr><td>6</td><td>ALU &amp; arithmetic</td><td>Booth's algorithm; carry look-ahead adder; restoring &amp; non-restoring division.</td></tr>
+                <tr><td>7</td><td>Memory hierarchy</td><td>Registers, cache, main memory, disk; faster = costlier &amp; smaller; locality of reference.</td></tr>
+                <tr><td>8</td><td>Cache</td><td>Direct, associative, set-associative; hit ratio; AAT; write-through vs write-back.</td></tr>
+                <tr><td>9</td><td>Secondary storage</td><td>Disk access = seek + rotational latency (half rotation) + transfer; RAID levels.</td></tr>
+                <tr><td>10</td><td>Pipelining</td><td>k-stage speedup ideally k; hazards: structural, data (forwarding), control (branch prediction).</td></tr>
+                <tr><td>11</td><td>I/O</td><td>Programmed I/O, interrupt-driven I/O, DMA (cycle stealing, burst).</td></tr>
+                <tr><td>12</td><td>Performance</td><td>CPU time = IC × CPI × T_clk; Amdahl = 1 / [(1−f) + f/s]; MIPS.</td></tr>
+                <tr><td>13</td><td>Architectures</td><td>RISC vs CISC; Flynn: SISD, SIMD, MISD, MIMD; multicore; GPUs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Final Mastery Checklist (Auto-Saved)</h4>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="no-results" id="noResults">No matching section found. Try keywords like <strong>8085</strong>, <strong>cache</strong>, <strong>Booth</strong>, or <strong>Amdahl</strong>.</div>
+    <div class="footer">BHEL Technical Exam · CS/IT · Chapter 3: Computer Architecture · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+
+  // 1. THEME
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('bhel-ch3-theme'); if(t==='dark'||t==='light') root.dataset.theme = t; } catch(e){}
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('bhel-ch3-theme', next); } catch(e){}
+  });
+
+  // 2. SUMMARY 41 POINTS
+  const s41 = [
+    'Next instr address reg: PC.','Current instr reg: IR.','Stored-program by: John von Neumann.',
+    'Separate code/data mem: Harvard arch.','8085 address bus: 16-bit (64 KB).','8085 data bus: 8-bit.',
+    'Flags in 8085: 5.','Highest 8085 interrupt: TRAP.','Non-maskable 8085 int: TRAP.',
+    'Vector of RST 7.5: 003CH.','8086 addr bus width: 20-bit (1 MB).','8086 PA: segment × 16 + offset.',
+    'Fastest addr mode: register mode.','Constants addr mode: immediate.','Pointers addr mode: indirect.',
+    'Arrays addr mode: indexed.','Relocatable branch mode: PC-relative.','Stack machine format: zero-address.',
+    'RISC uses: hardwired CU.','Microprogramming by: Maurice Wilkes.','Horizontal microcode: wide & fast.',
+    'Full adder carry: AB + BC + CA.','Fastest adder: carry look-ahead.','Signed mult algo: Booth\'s.',
+    'Cache memory type: SRAM.','Needs refreshing: DRAM.','EPROM erased by: UV light.',
+    'Cache works due to: locality of ref.','No conflict misses: fully associative.','Write policy w/ dirty bit: write-back.',
+    'Page table cache: TLB.','Max k-stage speedup: k.','Common data hazard: RAW.',
+    'Fix data hazard no stall: forwarding.','I/O w/o CPU per word: DMA.','Continuous status check: polling.',
+    'Serial int priority: daisy chaining.','GPU Flynn class: SIMD.','Multicore Flynn class: MIMD.',
+    'Cache coherence protocol: MESI.','Limits parallel speedup: Amdahl\'s law.'
+  ];
+  const tb41 = document.querySelector('#summary41 tbody');
+  for(let i=0;i<21;i++){
+    const r = s41[i+21];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="num"><strong>${i+1}</strong></td><td>${s41[i]}</td>` +
+      (r ? `<td class="num"><strong>${i+22}</strong></td><td>${r}</td>` : '<td></td><td></td>');
+    tb41.appendChild(tr);
+  }
+
+  // 3. CALCULATORS
+  function calcCache(){
+    const addr = Math.max(8, +document.getElementById('cAddr').value || 32);
+    const szKB = Math.max(1, +document.getElementById('cSize').value || 64);
+    const blk  = Math.max(4, +document.getElementById('cBlk').value || 64);
+    const k    = Math.max(0, Math.floor(+document.getElementById('cWay').value || 0));
+    const tc   = +document.getElementById('cTc').value || 10;
+    const tm   = +document.getElementById('cTm').value || 100;
+    const h    = Math.min(1, Math.max(0, +document.getElementById('cH').value || 0));
+    const off  = Math.round(Math.log2(blk));
+    const lines = Math.round((szKB * 1024) / blk);
+    let idx = 0, setsTxt = '—';
+    if(k === 0){ idx = 0; setsTxt = 'Fully Assoc (1 set)'; }
+    else if(k === 1){ idx = Math.round(Math.log2(lines)); setsTxt = `Direct (${lines} lines)`; }
+    else { const sets = lines / k; idx = Math.round(Math.log2(sets)); setsTxt = `${k}-way (${sets} sets)`; }
+    const tag = Math.max(0, addr - idx - off);
+    const hier = tc + (1 - h) * tm;
+    const sim  = h * tc + (1 - h) * tm;
+    document.getElementById('cOut').innerHTML =
+      `<strong>${setsTxt}:</strong> Tag <strong>${tag}b</strong> | Index/Set <strong>${idx}b</strong> | Offset <strong>${off}b</strong> (Lines: ${lines})<br>` +
+      `<strong>AMAT:</strong> Hierarchical = <strong>${hier.toFixed(2)} ns</strong> · Simultaneous = <strong>${sim.toFixed(2)} ns</strong>`;
+  }
+  ['cAddr','cSize','cBlk','cWay','cTc','cTm','cH'].forEach(id => document.getElementById(id).addEventListener('input', calcCache));
+  calcCache();
+
+  function calcPipe(){
+    const k  = Math.max(1, Math.floor(+document.getElementById('pK').value || 4));
+    const n  = Math.max(1, Math.floor(+document.getElementById('pN').value || 100));
+    const st = Math.max(1, +document.getElementById('pSt').value || 10);
+    const lt = Math.max(0, +document.getElementById('pLt').value || 0);
+    const tp = st + lt;
+    const tPipe = (k + n - 1) * tp;
+    const tNon  = n * k * st;
+    const spd   = tNon / tPipe;
+    const f = Math.min(100, Math.max(0, +document.getElementById('aF').value || 0)) / 100;
+    const s = Math.max(1, +document.getElementById('aS').value || 1);
+    const amd = 1 / ((1 - f) + f / s);
+    const maxAmd = f < 1 ? (1 / (1 - f)).toFixed(2) : '∞';
+    document.getElementById('pOut').innerHTML =
+      `<strong>Pipeline:</strong> t<sub>p</sub>=${tp} ns · Pipelined=${tPipe} ns · Non-pipe=${tNon} ns · Speedup=<strong>${spd.toFixed(2)}×</strong> · Eff=<strong>${((spd/k)*100).toFixed(1)}%</strong><br>` +
+      `<strong>Amdahl's Law:</strong> Overall Speedup = <strong>${amd.toFixed(2)}×</strong> (Max cap at s→∞: <strong>${maxAmd}×</strong>)`;
+  }
+  ['pK','pN','pSt','pLt','aF','aS'].forEach(id => document.getElementById(id).addEventListener('input', calcPipe));
+  calcPipe();
+
+  function calc8086(){
+    const seg = parseInt(document.getElementById('xSeg').value || '0', 16) || 0;
+    const off = parseInt(document.getElementById('xOff').value || '0', 16) || 0;
+    const pa  = (seg * 16 + off).toString(16).toUpperCase();
+    const rpm = Math.max(1, +document.getElementById('dRpm').value || 6000);
+    const seek = +document.getElementById('dSeek').value || 0;
+    const tr   = +document.getElementById('dTr').value || 0;
+    const rot  = 60000 / rpm;
+    const avgLat = rot / 2;
+    document.getElementById('xOut').innerHTML =
+      `<strong>8086 PA:</strong> ${(seg*16).toString(16).toUpperCase()}H + ${off.toString(16).toUpperCase()}H = <strong>${pa}H</strong><br>` +
+      `<strong>Disk:</strong> 1 rotation = ${rot.toFixed(2)} ms · Avg latency = <strong>${avgLat.toFixed(2)} ms</strong> · Total access = <strong>${(seek+avgLat+tr).toFixed(2)} ms</strong>`;
+  }
+  ['xSeg','xOff','dRpm','dSeek','dTr'].forEach(id => document.getElementById(id).addEventListener('input', calc8086));
+  calc8086();
+
+  // 4. ALL 45 MCQs (31 BOOK + 14 BONUS BHEL)
+  const quizData = [
+    {id:1,g:'book',t:'Registers',q:'Register that holds the address of the next instruction:',o:['MAR','IR','PC','MBR'],a:2,e:'PC (Program Counter) hamesha agli instruction ka address hold karta hai.'},
+    {id:2,g:'book',t:'Buses',q:'Number of address lines for 1 MB byte-addressable memory:',o:['16','20','24','32'],a:1,e:'1 MB = 2²⁰ bytes → 20 address lines.'},
+    {id:3,g:'book',t:'Digital',q:'Universal gate is:',o:['AND','OR','NAND','XOR'],a:2,e:'NAND (aur NOR) universal gates hote hain.'},
+    {id:4,g:'book',t:'Addressing',q:'Addressing mode where the operand is part of the instruction:',o:['Direct','Immediate','Indirect','Register'],a:1,e:'Immediate mode mein constant value instruction ke andar hoti hai.'},
+    {id:5,g:'book',t:'Addressing',q:'Number of memory accesses to fetch the operand in indirect addressing:',o:['0','1','2','3'],a:2,e:'1 access effective address ke liye, 1 access operand ke liye = 2.'},
+    {id:6,g:'book',t:'8085',q:'8085 is a:',o:['4-bit processor','8-bit processor','16-bit processor','32-bit processor'],a:1,e:'8085 ka data bus 8-bit hai.'},
+    {id:7,g:'book',t:'8085',q:'Maximum memory addressable by 8085:',o:['32 KB','64 KB','1 MB','16 KB'],a:1,e:'16-bit address bus ⇒ 2¹⁶ = 64 KB.'},
+    {id:8,g:'book',t:'8085',q:'Which 8085 interrupt is non-maskable?',o:['RST 7.5','INTR','TRAP','RST 5.5'],a:2,e:'TRAP (RST 4.5) highest priority & non-maskable hai.'},
+    {id:9,g:'book',t:'8085',q:'Which flag is NOT present in 8085?',o:['Zero','Carry','Overflow','Parity'],a:2,e:'8085 mein sirf S, Z, AC, P, CY hote hain.'},
+    {id:10,g:'book',t:'8086',q:'Physical address for CS=1000H and IP=0020H in 8086:',o:['1020H','10020H','01020H','11000H'],a:1,e:'1000H × 10H + 0020H = 10020H.'},
+    {id:11,g:'book',t:'Control',q:'Microprogrammed control unit stores control signals in:',o:['Registers','Control memory','Cache','ALU'],a:1,e:'Microinstructions control memory (ROM) mein stored rehti hain.'},
+    {id:12,g:'book',t:'Control',q:'RISC processors mostly use:',o:['Microprogrammed control','Hardwired control','No control unit','Software control'],a:1,e:'Simple fixed-length RISC instructions hardwired logic ko suit karte hain.'},
+    {id:13,g:'book',t:'Memory',q:'Memory used in cache:',o:['DRAM','SRAM','EPROM','Flash'],a:1,e:'SRAM fast hota hai aur refresh nahi chahiye.'},
+    {id:14,g:'book',t:'Cache',q:'AAT: cache 5 ns, memory 50 ns, hit ratio 0.8 (simultaneous):',o:['14 ns','15 ns','9 ns','55 ns'],a:0,e:'0.8(5) + 0.2(50) = 4 + 10 = 14 ns.'},
+    {id:15,g:'book',t:'Cache',q:'Direct-mapped cache of 32 lines. Block 70 maps to line:',o:['2','6','38','0'],a:1,e:'70 mod 32 = 6.'},
+    {id:16,g:'book',t:'Pipeline',q:'Speedup of a 6-stage pipeline for very large n approaches:',o:['3','5','6','12'],a:2,e:'As n→∞, speedup → k = 6.'},
+    {id:17,g:'book',t:'Pipeline',q:'Time for 50 instructions on a 5-stage pipeline with 2 ns cycle:',o:['100 ns','108 ns','500 ns','110 ns'],a:1,e:'(5 + 50 − 1) × 2 = 54 × 2 = 108 ns.'},
+    {id:18,g:'book',t:'Pipeline',q:'Hazard caused by branch instructions:',o:['Data','Structural','Control','RAW'],a:2,e:'Branch target unknown hone se Control hazard hota hai.'},
+    {id:19,g:'book',t:'Pipeline',q:'Which hazard is WAR?',o:['True dependency','Anti dependency','Output dependency','Control dependency'],a:1,e:'Write After Read = Anti dependency.'},
+    {id:20,g:'book',t:'I/O',q:'I/O transfer that does not involve the CPU for each word:',o:['Programmed I/O','Interrupt I/O','DMA','Polling'],a:2,e:'DMA controller seedha block transfer karta hai.'},
+    {id:21,g:'book',t:'Flynn',q:'Flynn\'s class of a GPU:',o:['SISD','SIMD','MISD','MIMD'],a:1,e:'Same instruction on many data elements = SIMD.'},
+    {id:22,g:'book',t:'Perf',q:'CPU time for 2×10⁹ instructions, CPI 1.5, 3 GHz:',o:['1 s','1.5 s','2 s','0.5 s'],a:0,e:'(2×10⁹ × 1.5) / (3×10⁹) = 1 s.'},
+    {id:23,g:'book',t:'Perf',q:'Amdahl: 50% of program sped up 2×. Overall speedup:',o:['1.33','2','1.5','1.25'],a:0,e:'1 / (0.5 + 0.5/2) = 1 / 0.75 = 1.33.'},
+    {id:24,g:'book',t:'Disk',q:'Average rotational latency of a 7200 RPM disk:',o:['8.33 ms','4.17 ms','2.08 ms','16.7 ms'],a:1,e:'Half of (60,000 / 7200 = 8.33 ms) ≈ 4.17 ms.'},
+    {id:25,g:'book',t:'Memory',q:'Number of 1K×4 chips for 16K×8 memory:',o:['16','32','8','64'],a:1,e:'(16 × 8) / (1 × 4) = 16 × 2 = 32 chips.'},
+    {id:26,g:'book',t:'Cache',q:'Write policy where memory is updated only on block replacement:',o:['Write-through','Write-back','Write-around','Write-once'],a:1,e:'Write-back dirty bit use karta hai.'},
+    {id:27,g:'book',t:'Cache',q:'Cache miss on first reference to a block:',o:['Capacity','Conflict','Compulsory','Coherence'],a:2,e:'Cold / Compulsory miss.'},
+    {id:28,g:'book',t:'Cache',q:'Locality exploited by bigger block size:',o:['Temporal','Spatial','Sequential only','None'],a:1,e:'Block ke saath paas wale words bhi cache mein aa jaate hain.'},
+    {id:29,g:'book',t:'ALU',q:'IEEE 754 double precision exponent bias:',o:['127','255','1023','2047'],a:2,e:'11-bit exponent bias = 2¹⁰ − 1 = 1023.'},
+    {id:30,g:'book',t:'Digital',q:'Select lines needed for a 16:1 multiplexer:',o:['2','3','4','16'],a:2,e:'2⁴ = 16 ⇒ 4 select lines.'},
+    {id:31,g:'book',t:'8085',q:'Effect of INX H in 8085 on flags:',o:['All flags affected','Only Z','No flags affected','Only CY'],a:2,e:'16-bit INX/DCX koi flag change nahi karte.'},
+    // 14 BONUS BHEL
+    {id:32,g:'bonus',t:'Formats',q:'16-bit instr, 5-bit addr, 15 two-addr instrs used. Max 1-addr instrs:',o:['16','32','64','128'],a:1,e:'6 opcode bits = 64; 64−15=49? Wait: for 1-addr extend by 5 bits → note 16−10=6b = 64 patterns; if 1 unused pattern left: 1 × 2⁵ = 32 (if 63 used) — here 1 unused pattern × 32 = 32.'},
+    {id:33,g:'bonus',t:'Addressing',q:'2-word branch at 300 with offset +50. PC-relative EA?',o:['350','351','352','348'],a:2,e:'Updated PC = 300 + 2 = 302 → EA = 302 + 50 = 352.'},
+    {id:34,g:'bonus',t:'8085',q:'Vector address of RST 6.5 in 8085:',o:['0024H','002CH','0034H','003CH'],a:2,e:'6.5 × 8 = 52 decimal = 34H → 0034H.'},
+    {id:35,g:'bonus',t:'8085',q:'Purpose of ALE signal in 8085:',o:['Enable interrupts','Demultiplex AD0–AD7','Reset CPU','Select memory chip'],a:1,e:'ALE=1 par AD0–AD7 address A0–A7 latch hota hai.'},
+    {id:36,g:'bonus',t:'Control',q:'Horizontal vs fully Vertical microinstruction width for 64 signals:',o:['64 and 8','64 and 6','32 and 6','16 and 4'],a:1,e:'Horizontal = 64 bits; Vertical = log₂(64) = 6 bits.'},
+    {id:37,g:'bonus',t:'ALU',q:'Carry Look-Ahead Adder Generate (G) and Propagate (P) signals:',o:['G=A+B, P=AB','G=AB, P=A⊕B','G=A⊕B, P=AB','G=AB, P=A+B'],a:1,e:'G = A·B (generates carry), P = A ⊕ B (propagates carry).'},
+    {id:38,g:'bonus',t:'ALU',q:'Hardware detection of 2\'s complement overflow:',o:['C_out only','C_in ⊕ C_out of MSB','Sign bit AND Carry','Zero flag'],a:1,e:'MSB ke C_in aur C_out ka XOR = 1 matlab overflow.'},
+    {id:39,g:'bonus',t:'ALU',q:'Booth\'s algorithm action for multiplier bit-pair (Q₀, Q₋₁) = 10:',o:['Add M & shift','Subtract M & shift','Shift only','Swap A & Q'],a:1,e:'10 = A ← A − M then ARS; 01 = A ← A + M then ARS.'},
+    {id:40,g:'bonus',t:'Cache',q:'32-bit addr, 32 KB cache, 64 B block, 2-way SA. Tag bits?',o:['17','18','19','20'],a:1,e:'Offset=6, Lines=512, Sets=256 (8b) → Tag = 32 − 8 − 6 = 18 bits.'},
+    {id:41,g:'bonus',t:'Cache',q:'Write-through cache is normally paired with which write-miss policy?',o:['Write-allocate','No-write-allocate','Dirty-bit write','Copy-on-write'],a:1,e:'Write-through + No-write-allocate (seedha RAM mein likhta hai).'},
+    {id:42,g:'bonus',t:'I/O',q:'DMA mode transferring one word per bus cycle while CPU pauses:',o:['Burst mode','Cycle stealing','Transparent mode','Polling mode'],a:1,e:'Cycle-stealing mein DMA CPU se 1 word at a time bus leta hai.'},
+    {id:43,g:'bonus',t:'I/O',q:'I/O scheme using ordinary LOAD/STORE instructions:',o:['Isolated I/O','Memory-mapped I/O','Programmed I/O','Vectored I/O'],a:1,e:'Memory-mapped I/O mein device registers RAM address space mein hote hain.'},
+    {id:44,g:'bonus',t:'Buses',q:'64-bit bus @ 200 MHz (1 transfer/clock). Bandwidth:',o:['800 MB/s','1.6 GB/s','3.2 GB/s','400 MB/s'],a:1,e:'8 bytes × 2×10⁸ = 1.6×10⁹ B/s = 1.6 GB/s.'},
+    {id:45,g:'bonus',t:'Multicore',q:'What does MESI stand for in cache coherence?',o:['Main, Exclusive, Shared, Idle','Modified, Exclusive, Shared, Invalid','Masked, Enabled, Sync, Invalid','Modified, Empty, Shared, In'],a:1,e:'Modified, Exclusive, Shared, Invalid.'}
+  ];
+
+  let qState = lsGet('bhel-ch3-quiz', {});
+  let activeF = 'all';
+  const qGrid = document.getElementById('quizGrid');
+
+  function updScore(){
+    const keys = Object.keys(qState);
+    const ok = keys.filter(k => qState[k] === quizData.find(x => x.id === Number(k))?.a).length;
+    const bad = keys.length - ok;
+    document.getElementById('qAtt').textContent = keys.length;
+    document.getElementById('qOk').textContent = ok;
+    document.getElementById('qBad').textContent = bad;
+    document.getElementById('qAcc').textContent = keys.length ? Math.round((ok/keys.length)*100) + '%' : '0%';
+  }
+  function renderQuiz(){
+    qGrid.innerHTML = '';
+    quizData.filter(q => {
+      if(activeF === 'book') return q.g === 'book';
+      if(activeF === 'bonus') return q.g === 'bonus';
+      if(activeF === 'unanswered') return !(q.id in qState);
+      if(activeF === 'wrong') return (q.id in qState) && qState[q.id] !== q.a;
+      return true;
+    }).forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+q.id:'Q'+q.id}${q.g==='bonus'?' · Bonus BHEL':''}</span><span class="q-topic">${q.t}</span></div><div class="q-text">${q.q}</div>`;
+      const opts = document.createElement('div'); opts.className = 'q-opts';
+      const ans = document.createElement('div'); ans.className = 'q-ans' + ((q.id in qState)?' show':'');
+      ans.innerHTML = `<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}`;
+      q.o.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'q-opt';
+        b.textContent = `${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){
+          b.disabled = true;
+          if(idx === q.a) b.classList.add('correct');
+          else if(idx === qState[q.id]) b.classList.add('wrong');
+        }
+        b.addEventListener('click', () => {
+          if(q.id in qState) return;
+          qState[q.id] = idx; lsSet('bhel-ch3-quiz', qState);
+          Array.from(opts.children).forEach((el, i) => {
+            el.disabled = true;
+            if(i === q.a) el.classList.add('correct');
+            else if(i === idx) el.classList.add('wrong');
+          });
+          ans.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts); card.appendChild(ans); qGrid.appendChild(card);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(c => c.addEventListener('click', () => {
+    activeF = c.dataset.qf;
+    document.querySelectorAll('.quiz-chip').forEach(x => x.classList.toggle('active', x===c));
+    renderQuiz();
+  }));
+  document.getElementById('quizReset').addEventListener('click', () => { qState = {}; lsSet('bhel-ch3-quiz', {}); renderQuiz(); });
+  renderQuiz();
+
+  // 5. CHECKLIST (12 ITEMS, LOCALSTORAGE)
+  const chkItems = [
+    'Architecture vs Organisation & 3 buses','Von Neumann bottleneck vs Harvard',
+    '7 registers & RTL fetch cycle','Instruction formats & expanding opcodes',
+    'All 10 addressing modes & PC-relative trap','8085 specs, 5 flags (no Overflow) & interrupts',
+    '8086 segment:offset & physical address','Hardwired vs microprogrammed (Horiz/Vert)',
+    'CLA, 2\'s comp overflow & Booth\'s algorithm','SRAM/DRAM, locality & cache mapping',
+    'Disk latency, pipeline speedup & hazards','DMA, Amdahl\'s law, Flynn & MESI'
+  ];
+  let chkState = lsGet('bhel-ch3-checks', []);
+  const chkUl = document.getElementById('checklist');
+  chkItems.forEach((txt, i) => {
+    const li = document.createElement('li');
+    if(chkState[i]) li.classList.add('done');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'ch3c'+i; cb.checked = !!chkState[i];
+    const lb = document.createElement('label'); lb.htmlFor = 'ch3c'+i; lb.textContent = txt;
+    cb.addEventListener('change', () => { chkState[i] = cb.checked; li.classList.toggle('done', cb.checked); lsSet('bhel-ch3-checks', chkState); });
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+
+  // 6. SIDEBAR TOC, SEARCH, COPY & SCROLL SPY
+  const chapters = Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks = [];
+  function fillToc(el){
+    chapters.forEach(ch => {
+      const a = document.createElement('a'); a.href = '#'+ch.id;
+      const num = ch.dataset.num;
+      const title = ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML = `<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click', () => { ch.open = true; const m = document.querySelector('.mobile-toc details'); if(m && window.innerWidth<=780) m.open=false; });
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(document.getElementById('tocDesktop')); fillToc(document.getElementById('tocMobile'));
+
+  document.querySelectorAll('pre').forEach(pre => {
+    const code = pre.querySelector('code'); if(!code) return;
+    const b = document.createElement('button'); b.className = 'copy-btn'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      const ta = document.createElement('textarea'); ta.value = code.textContent; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); b.textContent='Copied!'; } catch(e){ b.textContent='Select'; }
+      document.body.removeChild(ta); setTimeout(()=>b.textContent='Copy', 1200);
+    });
+    pre.appendChild(b);
+  });
+
+  const sIn = document.getElementById('searchInput'), sClr = document.getElementById('searchClear'), sMeta = document.getElementById('searchMeta'), noRes = document.getElementById('noResults');
+  chapters.forEach(c => c.dataset.search = c.textContent.toLowerCase());
+  function runSearch(){
+    const q = sIn.value.trim().toLowerCase();
+    sClr.style.display = q ? 'block' : 'none';
+    let shown = 0;
+    chapters.forEach(c => { const m = !q || c.dataset.search.includes(q); c.style.display = m?'':'none'; if(m){ shown++; if(q) c.open=true; } });
+    sMeta.style.display = q ? 'inline' : 'none'; sMeta.textContent = `${shown}/${chapters.length}`;
+    noRes.style.display = shown ? 'none' : 'block';
+  }
+  sIn.addEventListener('input', runSearch);
+  sClr.addEventListener('click', () => { sIn.value=''; runSearch(); sIn.focus(); });
+  document.getElementById('expandAll').addEventListener('click', () => chapters.forEach(c => c.open=true));
+  document.getElementById('collapseAll').addEventListener('click', () => chapters.forEach(c => c.open=false));
+  document.getElementById('printBtn').addEventListener('click', () => { chapters.forEach(c => c.open=true); window.print(); });
+
+  const pBar = document.getElementById('progressBar'), rPct = document.getElementById('readPct');
+  function updP(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max>0 ? Math.min(100, Math.round((window.scrollY/max)*100)) : 0;
+    pBar.style.width = pct+'%'; rPct.textContent = pct+'%';
+  }
+  window.addEventListener('scroll', updP, {passive:true}); window.addEventListener('resize', updP); updP();
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ const idx = chapters.indexOf(e.target); tocLinks.forEach((a,i)=>a.classList.toggle('active', i===idx || i===idx+chapters.length)); } });
+  }, {rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c => obs.observe(c));
+})();
+</script>
+</body>
+</html>

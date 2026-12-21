@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Operating Systems — Chapter 4 Complete Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match to BHEL_Master_Notes_All_10_Chapters.html
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#f8faff; --ink:#17233c; --muted:#66728a;
+  --line:#dfe5f0; --navy:#101a33; --navy2:#182748; --blue:#4263eb; --cyan:#25a6b8;
+  --coral:#e76f51; --green:#23856d; --gold:#a86b16; --shadow:0 12px 32px rgba(21,37,71,.08);
+  --code:#111b31; --codeink:#e5efff; --quote:#eef4ff; --tablehead:#eaf0ff;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526; --panel:#151f34; --panel2:#1a2740; --ink:#edf2ff; --muted:#a7b3ca;
+  --line:#2c3a56; --navy:#080f1e; --navy2:#121e35; --blue:#91a6ff; --cyan:#62d1dc;
+  --coral:#ff9a7d; --green:#67c8a9; --gold:#f1bd68; --shadow:0 12px 32px rgba(0,0,0,.22);
+  --code:#080f1e; --codeink:#e5efff; --quote:#1b2a46; --tablehead:#202f4e;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;
+  background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:1px 6px;color:var(--blue);
+}
+pre{
+  position:relative;background:var(--code);color:var(--codeink);
+  border:1px solid var(--line);border-radius:12px;padding:15px 18px;
+  overflow-x:auto;font:12.5px/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;
+  margin:12px 0 16px;white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:8px;right:8px;background:#223354;color:#e5efff;
+  border:1px solid #3c5482;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+.cm{color:#8fa4c8;font-style:italic}
+.kw{color:#7da6ff;font-weight:700}
+
+/* Progress Bar & Sticky Topbar */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:40px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:14px;display:grid;place-items:center;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:8px 54px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* Layout & Sidebar */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:270px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:30px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1020px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(125deg,#111b35 0%,#1d3864 58%,#167f8a 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"OS";position:absolute;right:24px;bottom:-46px;font-size:185px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);border-radius:999px;color:#edf6ff;
+}
+
+/* Chapter Cards */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:16px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:17px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17.5px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:10px 24px 26px}
+.chapter-body h3{font-size:18.5px;margin:22px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.chapter-body h3:first-child{margin-top:8px}
+.chapter-body h4{font-size:15px;margin:16px 0 6px;color:var(--blue)}
+.chapter-body p{margin:8px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* Semantic Callout Boxes */
+.box-def,.box-analogy,.box-trap,.box-formula,.box-example,.box-proc{
+  margin:14px 0;padding:13px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.box-analogy{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.box-trap{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.box-formula{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.box-proc{border-left-color:var(--cyan);background:rgba(37,166,184,.08)}
+.box-example{
+  border-left-color:var(--blue);background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] .box-analogy{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .box-trap{background:rgba(255,154,125,.11)}
+:root[data-theme="dark"] .box-formula{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .box-proc{background:rgba(98,209,220,.10)}
+
+.box-lbl{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.12em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px;color:#fff;background:var(--blue);
+}
+.box-analogy .box-lbl{background:var(--gold)}
+.box-trap .box-lbl{background:var(--coral)}
+.box-formula .box-lbl{background:var(--green)}
+.box-proc .box-lbl{background:var(--cyan);color:#061a24}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* Tables & SVGs */
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.svg-wrap{
+  margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);text-align:center;
+}
+.svg-wrap svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* Scaled CSS Gantt Charts */
+.gantt-wrap{margin:10px 0 12px}
+.gantt-title{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.gantt{display:flex;width:100%;border-radius:9px;overflow:hidden;border:1px solid var(--line);min-height:36px}
+.g-seg{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:11.5px;padding:4px 2px;
+  border-right:1px solid rgba(255,255,255,.35);min-width:26px;
+}
+.g-seg:last-child{border-right:0}
+.g-seg small{font-size:9.5px;font-weight:600;opacity:.95;font-variant-numeric:tabular-nums}
+.g-p1{background:#4263eb}.g-p2{background:#25a6b8}.g-p3{background:#e76f51}.g-p4{background:#23856d}.g-p5{background:#7048e8}
+.g-idle{background:var(--muted)}
+
+/* F/H Badges */
+.b-f,.b-h{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:800}
+.b-f{background:rgba(231,111,81,.16);color:var(--coral);border:1px solid var(--coral)}
+.b-h{background:rgba(35,133,109,.15);color:var(--green);border:1px solid var(--green)}
+
+/* Calculators */
+.calc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.calc-tab{
+  padding:7px 13px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+.calc-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.calc-panel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.calc-panel.active{display:block}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.calc-field input,.calc-field select{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;
+}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.preset-btn{
+  padding:4px 9px;border-radius:7px;border:1px solid var(--line);
+  background:var(--panel);color:var(--blue);font-size:11.5px;font-weight:700;
+}
+.preset-btn:hover{border-color:var(--blue);background:var(--quote)}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;overflow-x:auto;
+}
+
+/* Practice Lab */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;margin:8px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard span.hl{color:var(--blue)}.quiz-scoreboard span.ok{color:var(--green)}
+.quiz-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-btn{
+  padding:5px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;
+}
+.q-card{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--panel);margin-bottom:10px}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.q-id{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;color:#fff;background:var(--blue)}
+.q-id.bonus{background:var(--gold)}
+.q-topic{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.q-text{font-weight:700;font-size:14px;margin:4px 0 8px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:6px}
+.q-opt{
+  text-align:left;padding:7px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.q-ans{
+  display:none;margin-top:9px;padding:9px 12px;border-radius:9px;
+  background:rgba(35,133,109,.09);border-left:4px solid var(--green);font-size:13px;
+}
+.q-ans.show{display:block}
+
+/* Checklist */
+.chk-bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.chk-track{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.chk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:232px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}.hero::after{font-size:115px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}.chapter-body{padding:8px 14px 20px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:10pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.calc-tabs,.preset-row,.calc-grid,.quiz-controls,.footer,.hero-tags{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 12px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13.5pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:6px 0}
+  .box-def,.box-analogy,.box-trap,.box-formula,.box-example,.box-proc,.svg-wrap,.table-wrap,.gantt-wrap,pre,.q-card{break-inside:avoid}
+  .q-ans{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">OS</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 4 · Operating Systems</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search paging, Banker, FIFO, inode, SJF…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand all</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Section Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete Chapter 4 · Offline Interactive Companion</div>
+      <h1>Operating Systems</h1>
+      <p>Simple Hinglish concepts, crisp English definitions &amp; formulas, scaled Gantt charts, 9 theme-aware inline SVG diagrams, 20 worked examples, 4 live calculators, and 50 interactive MCQs for the BHEL Technical Exam.</p>
+      <div class="hero-tags">
+        <span>14 sections</span>
+        <span>20 worked examples</span>
+        <span>9 SVG diagrams</span>
+        <span>4 live calculators</span>
+        <span>50 MCQs</span>
+        <span>Offline-ready</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Section Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- 1. LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ul>
+            <li>Explain what an operating system does and describe batch, multiprogramming, time-sharing, real-time and distributed systems;</li>
+            <li>Distinguish concurrency from parallelism and processes from threads;</li>
+            <li>Solve CPU scheduling problems using FCFS, SJF, SRTF, priority and round robin;</li>
+            <li>Explain race conditions, critical sections, semaphores and classical synchronisation problems;</li>
+            <li>Explain deadlocks and apply the Banker's algorithm;</li>
+            <li>Solve problems on contiguous allocation, fragmentation, paging, segmentation and page replacement;</li>
+            <li>Describe file systems, allocation methods and disk scheduling.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 2. 4.1 OVERVIEW -->
+      <details class="chapter" id="sec-4-1" data-num="4.1" open>
+        <summary><span class="ch-badge">4.1</span> Overview of Operating Systems</summary>
+        <div class="chapter-body">
+          <h3>4.1.1 What Is an Operating System?</h3>
+          <div class="box-def">
+            <span class="box-lbl">Simple Definition</span>
+            <p>When you switch on a computer, raw hardware alone can do nothing useful. The <strong>Operating System (OS)</strong> starts at boot and runs until shutdown, acting as a <strong>resource manager</strong> and an <strong>interface between users and hardware</strong>. Examples: Windows, Linux, macOS, Android, iOS.</p>
+          </div>
+          <div class="box-analogy">
+            <span class="box-lbl">Real-Life Analogy — Hotel Manager</span>
+            <p>Socho ek hotel: <strong>OS</strong> = hotel manager · <strong>Processes</strong> (running programs) = guests · <strong>Memory</strong> = rooms · <strong>CPU</strong> = single lift (turns = <em>scheduling</em>) · <strong>Protection</strong> = room keys · <strong>File system</strong> = storeroom &amp; registers · <strong>Deadlock</strong> = do guests ek-dusre ki zaroori key pakad kar forever wait karein.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>OS Function</th><th>Everyday Meaning (Simple Hinglish)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Process management</strong></td><td>Running programs banana, CPU turns dena, pause/terminate karna.</td></tr>
+                <tr><td><strong>Memory management</strong></td><td>RAM kis program ko kitni mili hai, track aur protect karna.</td></tr>
+                <tr><td><strong>File management</strong></td><td>Files/folders create, delete, read, write aur organise karna.</td></tr>
+                <tr><td><strong>Device (I/O) management</strong></td><td>Keyboard, display, disk, printer, network coordinate karna.</td></tr>
+                <tr><td><strong>Protection &amp; security</strong></td><td>Ek process ya user ko dusre ke data se safe rakhna.</td></tr>
+                <tr><td><strong>User interface</strong></td><td>CLI (command-line shell) ya GUI (graphical interface) dena.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Kernel:</strong> OS ka core hissa jo hamesha RAM mein rehta hai aur hardware par poora control rakhta hai.</p>
+
+          <h3>4.1.2 How the OS Gets Control</h3>
+          <p>Power-on par CPU ROM mein stored firmware (<strong>BIOS</strong> ya <strong>UEFI</strong>) chalata hai → <strong>POST</strong> hardware check → boot device → <strong>boot loader</strong> → <strong>kernel</strong> RAM mein load hota hai → devices initialise → pehla user process (Linux mein <strong><code>init</code> / <code>systemd</code>, PID 1</strong>) start hota hai.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kernel Mode</th><th>User Mode</th></tr></thead>
+              <tbody>
+                <tr><td>All instructions allowed (privileged).</td><td>Privileged instructions (I/O, memory maps) forbidden.</td></tr>
+                <tr><td>OS kernel runs here.</td><td>Ordinary apps run here; use <strong>system calls</strong> (<code>open, read, write, fork</code>) to trap into kernel mode.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Hardware Timer:</strong> Periodically CPU ko interrupt karta hai taaki koi program infinite loop mein atak jaye tab bhi OS control wapas le sake.</p>
+
+          <!-- SVG Diagram 1 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Boot sequence and User to Kernel Mode transition">
+              <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="380" y="16" fill="var(--muted)" font-size="10">BOOT SEQUENCE</text>
+                <rect x="10" y="26" width="84" height="36" rx="7" fill="var(--panel)" stroke="var(--blue)"/><text x="52" y="48" fill="var(--ink)">Power ON</text>
+                <line x1="94" y1="44" x2="112" y2="44" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#a1)"/>
+                <rect x="116" y="26" width="94" height="36" rx="7" fill="var(--panel)" stroke="var(--cyan)"/><text x="163" y="48" fill="var(--ink)">BIOS / UEFI</text>
+                <line x1="210" y1="44" x2="228" y2="44" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#a1)"/>
+                <rect x="232" y="26" width="76" height="36" rx="7" fill="var(--panel)" stroke="var(--line)"/><text x="270" y="48" fill="var(--ink)">POST</text>
+                <line x1="308" y1="44" x2="326" y2="44" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#a1)"/>
+                <rect x="330" y="26" width="102" height="36" rx="7" fill="var(--quote)" stroke="var(--cyan)"/><text x="381" y="48" fill="var(--cyan)">Boot Loader</text>
+                <line x1="432" y1="44" x2="450" y2="44" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#a1)"/>
+                <rect x="454" y="26" width="96" height="36" rx="7" fill="var(--quote)" stroke="var(--green)"/><text x="502" y="48" fill="var(--green)">Kernel (RAM)</text>
+                <line x1="550" y1="44" x2="568" y2="44" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#a1)"/>
+                <rect x="572" y="26" width="176" height="36" rx="7" fill="var(--panel)" stroke="var(--blue)"/><text x="660" y="48" fill="var(--blue)">init / systemd (PID 1)</text>
+
+                <!-- Mode transition -->
+                <rect x="40" y="82" width="680" height="44" rx="10" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.4"/>
+                <text x="155" y="108" fill="var(--blue)">USER MODE (Restricted)</text>
+                <rect x="40" y="136" width="680" height="44" rx="10" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.4"/>
+                <text x="165" y="162" fill="var(--cyan)">KERNEL MODE (Privileged)</text>
+
+                <line x1="330" y1="126" x2="330" y2="148" stroke="var(--coral)" stroke-width="2" marker-end="url(#a1)"/>
+                <text x="392" y="134" fill="var(--coral)" font-size="10">System Call Trap</text>
+                <line x1="510" y1="148" x2="510" y2="118" stroke="var(--green)" stroke-width="2" marker-end="url(#a1)"/>
+                <text x="585" y="134" fill="var(--green)" font-size="10">Return / Timer Interrupt</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 1 — Boot sequence flow &amp; User Mode ⇄ Kernel Mode transition via system call trap and timer interrupt.</div>
+          </div>
+
+          <h3>4.1.3 Types of Operating Systems &amp; Kernel Structures</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Type</th><th>Simple Hinglish Explanation</th><th>Main Goal / Examples</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Batch OS</strong></td><td>Similar jobs ko group karke ek-ek chalata hai; user interaction nahi.</td><td>CPU idle during slow I/O</td></tr>
+                <tr><td><strong>Multiprogramming</strong></td><td>RAM mein kai jobs; ek I/O pe jaye toh CPU dusri chalata hai.</td><td><strong>Maximise CPU utilisation</strong></td></tr>
+                <tr><td><strong>Time-Sharing</strong></td><td>Small <em>time quantum</em> se rapidly switch karke interactive feel deta hai.</td><td><strong>Minimise response time</strong></td></tr>
+                <tr><td><strong>Real-Time (RTOS)</strong></td><td><strong>Hard</strong> (pacemaker, aircraft — miss = fail) vs <strong>Soft</strong> (video streaming).</td><td>Strict deadlines · VxWorks, QNX, FreeRTOS</td></tr>
+                <tr><td><strong>Distributed OS</strong></td><td>Networked computers ko <strong>single system</strong> ki tarah dikhata hai.</td><td>Resource sharing, reliability, speed</td></tr>
+                <tr><td><strong>Network OS</strong></td><td>Alag computers files/printers share karte hain, par separate dikhte hain.</td><td>Independent networked machines</td></tr>
+                <tr><td><strong>Multiprocessor</strong></td><td><strong>SMP</strong> (every CPU runs OS) vs <strong>AMP</strong> (1 master controls others).</td><td>Shared memory multiprocessors</td></tr>
+                <tr><td><strong>Kernel Structures</strong></td><td><strong>Monolithic</strong> (all in kernel, fast: Linux/UNIX) · <strong>Microkernel</strong> (essential only, reliable: Mach/QNX/MINIX) · <strong>Hybrid</strong> (Win NT, macOS).</td><td>Speed vs fault isolation</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-trap">
+            <span class="box-lbl">Exam Trap</span>
+            <p><strong>Boot loader ≠ Kernel</strong> (boot loader sirf kernel ko load karta hai). <strong>System call</strong> user program khud maangta hai; <strong>hardware timer interrupt</strong> hardware bhejta hai taaki infinite loop mein bhi OS wapas control le sake.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. 4.2 CONCURRENCY & PARALLELISM -->
+      <details class="chapter" id="sec-4-2" data-num="4.2" open>
+        <summary><span class="ch-badge">4.2</span> Concurrency and Parallelism</summary>
+        <div class="chapter-body">
+          <p><strong>Concurrency</strong> = tasks ka execution time mein <em>overlap</em> karna (1 core par fast switching / interleaving). <strong>Parallelism</strong> = multiple cores par <em>exact same instant</em> par chalna. Yaad rakho: <em>Concurrency = dealing with many things; Parallelism = doing many things.</em> <strong>Every parallel program is concurrent, but a concurrent program on 1 core is NOT parallel.</strong></p>
+          <!-- SVG Diagram 2 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concurrency vs Parallelism">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="16" y="20" text-anchor="start" fill="var(--blue)">CONCURRENCY (1 Core — Interleaving)</text>
+                <rect x="20" y="30" width="150" height="24" rx="5" fill="var(--blue)"/><text x="95" y="46" fill="#fff">T1</text>
+                <rect x="176" y="30" width="150" height="24" rx="5" fill="var(--cyan)"/><text x="251" y="46" fill="#061a24">T2</text>
+                <rect x="332" y="30" width="150" height="24" rx="5" fill="var(--blue)"/><text x="407" y="46" fill="#fff">T1</text>
+                <rect x="488" y="30" width="150" height="24" rx="5" fill="var(--cyan)"/><text x="563" y="46" fill="#061a24">T2</text>
+
+                <text x="16" y="78" text-anchor="start" fill="var(--green)">PARALLELISM (2 Cores — Simultaneous)</text>
+                <rect x="20" y="88" width="618" height="16" rx="4" fill="var(--blue)"/><text x="329" y="100" fill="#fff" font-size="10">Core 1: T1</text>
+                <rect x="20" y="108" width="618" height="16" rx="4" fill="var(--cyan)"/><text x="329" y="120" fill="#061a24" font-size="10">Core 2: T2</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 2 — 1-core concurrent interleaving vs. 2-core parallel execution.</div>
+          </div>
+          <p>Benefits: responsiveness aur better resource use. New problem: <strong>synchronisation</strong> issues (Section 4.5).</p>
+        </div>
+      </details>
+
+      <!-- 4. 4.3 PROCESSES AND THREADS -->
+      <details class="chapter" id="sec-4-3" data-num="4.3" open>
+        <summary><span class="ch-badge">4.3</span> Processes and Threads</summary>
+        <div class="chapter-body">
+          <h3>4.3.1 The Process, PCB, States, Schedulers &amp; <code>fork()</code></h3>
+          <div class="box-def">
+            <span class="box-lbl">Simple Definition</span>
+            <p>A <strong>program</strong> is a passive file on disk. A <strong>process</strong> is a program in execution (active; has its own memory, registers and state). OS stores everything about it in a <strong>PCB (Process Control Block)</strong>: PID, state, PC, registers, scheduling info, memory-mgmt info, and open files.</p>
+          </div>
+          <!-- SVG Diagram 3 (Figure 4.1) -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4.1 Process State Diagram">
+              <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <rect x="18" y="42" width="90" height="38" rx="19" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/><text x="63" y="65" fill="var(--ink)">New</text>
+                <rect x="174" y="42" width="106" height="38" rx="19" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.8"/><text x="227" y="65" fill="var(--blue)">Ready</text>
+                <rect x="372" y="42" width="116" height="38" rx="19" fill="var(--quote)" stroke="var(--green)" stroke-width="1.8"/><text x="430" y="65" fill="var(--green)">Running</text>
+                <rect x="596" y="42" width="122" height="38" rx="19" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.6"/><text x="657" y="65" fill="var(--coral)">Terminated</text>
+                <rect x="272" y="124" width="116" height="38" rx="19" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.8"/><text x="330" y="147" fill="var(--gold)">Waiting</text>
+
+                <line x1="108" y1="61" x2="170" y2="61" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#a3)"/><text x="139" y="53" font-size="9.5" fill="var(--muted)">admitted</text>
+                <line x1="280" y1="51" x2="368" y2="51" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#a3)"/><text x="324" y="42" font-size="9.5" fill="var(--muted)">scheduler dispatch</text>
+                <line x1="372" y1="71" x2="284" y2="71" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#a3)"/><text x="328" y="88" font-size="9.5" fill="var(--muted)">interrupt</text>
+                <line x1="488" y1="61" x2="592" y2="61" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#a3)"/><text x="540" y="53" font-size="9.5" fill="var(--muted)">exit</text>
+                <path d="M430 80 L430 143 L392 143" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#a3)"/><text x="486" y="120" font-size="9.5" fill="var(--muted)">I/O or event wait</text>
+                <path d="M272 143 L227 143 L227 84" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#a3)"/><text x="186" y="120" font-size="9.5" fill="var(--muted)">I/O done</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 3 (Figure 4.1) — 5-State Process Lifecycle Diagram. Exam Trap: I/O done moves Waiting → Ready (NOT directly Running).</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Scheduler</th><th>Job (Simple Hinglish)</th><th>Frequency</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Long-term (Job)</strong></td><td>New → Ready admit karta hai; controls <strong>degree of multiprogramming</strong>.</td><td>Infrequent</td></tr>
+                <tr><td><strong>Short-term (CPU)</strong></td><td>Ready → Running agla process choose karta hai.</td><td><strong>Most frequent</strong></td></tr>
+                <tr><td><strong>Medium-term</strong></td><td>RAM ↔ Disk swapping karta hai.</td><td>Medium</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Dispatcher</strong> CPU handover karta hai; old PCB save + new PCB load = <strong>Context Switch</strong> (pure overhead). <strong><code>fork()</code></strong>: returns <strong><code>0</code></strong> in child, child PID (&gt;0) in parent, <code>-1</code> on failure. <strong>Zombie</strong> = child ended, parent hasn't called <code>wait()</code>. <strong>Orphan</strong> = parent ended, child adopted by <code>init</code>.</p>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.1 — fork(); fork(); fork(); printf("Hi");</span>
+            <p>Har <code>fork()</code> processes double karta hai: <code>1 → 2 → 4 → 8</code> (<code>2³ = 8</code>).</p>
+            <div class="ans-pill">✓ "Hi" printed 8 times · 7 child processes</div>
+          </div>
+
+          <h3>4.3.2 Threads &amp; Multithreading Models</h3>
+          <p>Process creation expensive hai; word processor (typing + spellcheck + auto-save) ke liye lightweight <strong>threads</strong> use hote hain.</p>
+          <!-- SVG Diagram 4 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shared vs Private Thread Memory and 3 Mapping Models">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="14" y="14" width="236" height="106" rx="9" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="132" y="34" fill="var(--blue)">SHARED (Same Process)</text>
+                <text x="132" y="54" fill="var(--ink)" font-size="10">Code · Data · Heap · Open Files</text>
+                <rect x="26" y="66" width="66" height="44" rx="6" fill="var(--quote)" stroke="var(--cyan)"/><text x="59" y="84" font-size="9.5" fill="var(--cyan)">T1 Priv</text><text x="59" y="99" font-size="8.5" fill="var(--muted)">Stk/Reg/PC</text>
+                <rect x="99" y="66" width="66" height="44" rx="6" fill="var(--quote)" stroke="var(--cyan)"/><text x="132" y="84" font-size="9.5" fill="var(--cyan)">T2 Priv</text><text x="132" y="99" font-size="8.5" fill="var(--muted)">Stk/Reg/PC</text>
+                <rect x="172" y="66" width="66" height="44" rx="6" fill="var(--quote)" stroke="var(--cyan)"/><text x="205" y="84" font-size="9.5" fill="var(--cyan)">T3 Priv</text><text x="205" y="99" font-size="8.5" fill="var(--muted)">Stk/Reg/PC</text>
+
+                <!-- 3 models -->
+                <text x="345" y="24" fill="var(--blue)">Many-to-1</text>
+                <circle cx="315" cy="48" r="9" fill="var(--blue)"/><circle cx="345" cy="48" r="9" fill="var(--blue)"/><circle cx="375" cy="48" r="9" fill="var(--blue)"/>
+                <line x1="315" y1="57" x2="345" y2="90" stroke="var(--muted)"/><line x1="345" y1="57" x2="345" y2="90" stroke="var(--muted)"/><line x1="375" y1="57" x2="345" y2="90" stroke="var(--muted)"/>
+                <rect x="328" y="90" width="34" height="20" rx="5" fill="var(--cyan)"/>
+
+                <text x="505" y="24" fill="var(--green)">One-to-1 (Linux/Win)</text>
+                <circle cx="470" cy="48" r="9" fill="var(--blue)"/><circle cx="505" cy="48" r="9" fill="var(--blue)"/><circle cx="540" cy="48" r="9" fill="var(--blue)"/>
+                <line x1="470" y1="57" x2="470" y2="90" stroke="var(--muted)"/><line x1="505" y1="57" x2="505" y2="90" stroke="var(--muted)"/><line x1="540" y1="57" x2="540" y2="90" stroke="var(--muted)"/>
+                <rect x="453" y="90" width="34" height="20" rx="5" fill="var(--green)"/><rect x="488" y="90" width="34" height="20" rx="5" fill="var(--green)"/><rect x="523" y="90" width="34" height="20" rx="5" fill="var(--green)"/>
+
+                <text x="660" y="24" fill="var(--gold)">Many-to-Many</text>
+                <circle cx="622" cy="48" r="9" fill="var(--blue)"/><circle cx="648" cy="48" r="9" fill="var(--blue)"/><circle cx="674" cy="48" r="9" fill="var(--blue)"/><circle cx="700" cy="48" r="9" fill="var(--blue)"/>
+                <line x1="622" y1="57" x2="642" y2="90" stroke="var(--muted)"/><line x1="648" y1="57" x2="642" y2="90" stroke="var(--muted)"/><line x1="648" y1="57" x2="682" y2="90" stroke="var(--muted)"/><line x1="674" y1="57" x2="682" y2="90" stroke="var(--muted)"/><line x1="700" y1="57" x2="682" y2="90" stroke="var(--muted)"/>
+                <rect x="625" y="90" width="34" height="20" rx="5" fill="var(--gold)"/><rect x="665" y="90" width="34" height="20" rx="5" fill="var(--gold)"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 4 — Shared vs. private thread memory &amp; the 3 multithreading mapping models.</div>
+          </div>
+          <p><strong>User-level threads:</strong> library-managed, fast, par 1 blocking call poore process ko block kar sakta hai. <strong>Kernel-level threads:</strong> OS-managed, 1 block hone par baaki chalte rehte hain.</p>
+        </div>
+      </details>
+
+      <!-- 5. 4.4 CPU SCHEDULING -->
+      <details class="chapter" id="sec-4-4" data-num="4.4" open>
+        <summary><span class="ch-badge">4.4</span> CPU Scheduling</summary>
+        <div class="chapter-body">
+          <p><strong>Maximise:</strong> CPU utilisation, throughput. <strong>Minimise:</strong> turnaround time, waiting time, response time.</p>
+          <div class="box-formula">
+            <span class="box-lbl">Key Formulas — Scheduling Times</span>
+            <p><code>TAT = CT − AT</code> &nbsp;|&nbsp; <code>WT = TAT − BT</code> &nbsp;|&nbsp; <code>Response = First CPU start − AT</code></p>
+            <p><strong>RR Extra:</strong> Max wait before next turn = <code>(n − 1)q</code> &nbsp;|&nbsp; CPU efficiency (switch time <code>s</code>) = <code>q / (q + s)</code> (e.g., <code>q=20, s=5 ⇒ 80%</code>).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Algorithm</th><th>Preemptive?</th><th>Key Fact / Exam Trap</th></tr></thead>
+              <tbody>
+                <tr><td><strong>FCFS</strong></td><td>No</td><td>Arrival order; suffers from <strong>convoy effect</strong>.</td></tr>
+                <tr><td><strong>SJF</strong></td><td>No</td><td><strong>Minimum avg WT</strong> (if BT known); may starve long jobs.</td></tr>
+                <tr><td><strong>SRTF</strong></td><td>Yes</td><td>Preemptive SJF; checks remaining BT at each arrival.</td></tr>
+                <tr><td><strong>Priority</strong></td><td>Either</td><td>Low priority may starve → remedy: <strong>aging</strong>.</td></tr>
+                <tr><td><strong>Round Robin</strong></td><td>Yes</td><td>Time-sharing; large <code>q</code> → FCFS; tiny <code>q</code> → too many context switches.</td></tr>
+                <tr><td><strong>MLQ / MLFQ</strong></td><td>Depends</td><td>MLQ fixed queues; MLFQ processes move dynamically between queues.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-proc">
+            <span class="box-lbl">4-Step Procedure</span>
+            <ol><li>Tabulate AT &amp; BT.</li><li>Draw Gantt chart at every decision point.</li><li>Read CT from chart.</li><li>Compute <code>TAT = CT − AT</code>, <code>WT = TAT − BT</code>, and averages.</li></ol>
+          </div>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.2 — FCFS vs SJF (P1=24, P2=3, P3=3, AT=0)</span>
+            <div class="gantt-wrap"><div class="gantt-title">FCFS</div><div class="gantt"><div class="g-seg g-p1" style="flex:24">P1<small>0–24</small></div><div class="g-seg g-p2" style="flex:3">P2<small>24–27</small></div><div class="g-seg g-p3" style="flex:3">P3<small>27–30</small></div></div></div>
+            <div class="gantt-wrap"><div class="gantt-title">SJF</div><div class="gantt"><div class="g-seg g-p2" style="flex:3">P2<small>0–3</small></div><div class="g-seg g-p3" style="flex:3">P3<small>3–6</small></div><div class="g-seg g-p1" style="flex:24">P1<small>6–30</small></div></div></div>
+            <div class="ans-pill">✓ FCFS WT 0,24,27 (avg 17) vs SJF WT 0,3,6 (avg 3)</div>
+          </div>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.3 — P1(0,4), P2(1,3), P3(2,1), P4(3,2)</span>
+            <div class="gantt-wrap"><div class="gantt-title">FCFS</div><div class="gantt"><div class="g-seg g-p1" style="flex:4">P1<small>0–4</small></div><div class="g-seg g-p2" style="flex:3">P2<small>4–7</small></div><div class="g-seg g-p3" style="flex:1">P3<small>7–8</small></div><div class="g-seg g-p4" style="flex:2">P4<small>8–10</small></div></div></div>
+            <div class="gantt-wrap"><div class="gantt-title">Non-Preemptive SJF</div><div class="gantt"><div class="g-seg g-p1" style="flex:4">P1<small>0–4</small></div><div class="g-seg g-p3" style="flex:1">P3<small>4–5</small></div><div class="g-seg g-p4" style="flex:2">P4<small>5–7</small></div><div class="g-seg g-p2" style="flex:3">P2<small>7–10</small></div></div></div>
+            <div class="ans-pill">✓ FCFS: avg TAT 5.75, avg WT 3.25 · SJF: avg WT 2.5</div>
+          </div>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.4 — SRTF: P1(0,8), P2(1,4), P3(2,2)</span>
+            <div class="gantt-wrap"><div class="gantt"><div class="g-seg g-p1" style="flex:1">P1<small>0–1</small></div><div class="g-seg g-p2" style="flex:1">P2<small>1–2</small></div><div class="g-seg g-p3" style="flex:2">P3<small>2–4</small></div><div class="g-seg g-p2" style="flex:3">P2<small>4–7</small></div><div class="g-seg g-p1" style="flex:7">P1<small>7–14</small></div></div></div>
+            <div class="ans-pill">✓ CT 14,7,4 · TAT 14,6,2 · WT 6,2,0 (avg 8/3 ≈ 2.67)</div>
+          </div>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.5 — Round Robin (q=2): P1(5), P2(3), P3(1) at AT=0</span>
+            <div class="gantt-wrap"><div class="gantt"><div class="g-seg g-p1" style="flex:2">P1<small>0–2</small></div><div class="g-seg g-p2" style="flex:2">P2<small>2–4</small></div><div class="g-seg g-p3" style="flex:1">P3<small>4–5</small></div><div class="g-seg g-p1" style="flex:2">P1<small>5–7</small></div><div class="g-seg g-p2" style="flex:1">P2<small>7–8</small></div><div class="g-seg g-p1" style="flex:1">P1<small>8–9</small></div></div></div>
+            <div class="ans-pill">✓ CT 9,8,5 · avg TAT 22/3 ≈ 7.33 · avg WT 13/3 ≈ 4.33</div>
+          </div>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.6 — Preemptive Priority: P1(0,5,p3), P2(1,3,p1), P3(2,2,p2)</span>
+            <div class="gantt-wrap"><div class="gantt"><div class="g-seg g-p1" style="flex:1">P1<small>0–1</small></div><div class="g-seg g-p2" style="flex:3">P2<small>1–4</small></div><div class="g-seg g-p3" style="flex:2">P3<small>4–6</small></div><div class="g-seg g-p1" style="flex:4">P1<small>6–10</small></div></div></div>
+            <div class="ans-pill">✓ WT: P1 = 5, P2 = 0, P3 = 2</div>
+          </div>
+          <div class="box-trap"><span class="box-lbl">Exam Trap</span><p>Preempted process ke <code>WT = TAT − BT</code> mein hamesha <strong>original BT</strong> ghatao, remaining BT nahi!</p></div>
+        </div>
+      </details>
+
+      <!-- 6. 4.5 PROCESS SYNCHRONISATION -->
+      <details class="chapter" id="sec-4-5" data-num="4.5" open>
+        <summary><span class="ch-badge">4.5</span> Process Synchronisation</summary>
+        <div class="chapter-body">
+          <h3>4.5.1 Race Condition, Critical Section &amp; Peterson's Solution</h3>
+          <p><code>count = 5</code> aur 2 processes dono <code>count++</code> (load, add 1, store) chalate hain: agar dono <code>5</code> load karein before either stores, dono <code>6</code> store karte hain — 1 increment lost! Isse <strong>race condition</strong> kehte hain. Shared data wala code = <strong>critical section</strong>. Required 3 properties: <strong>(1) Mutual exclusion</strong>, <strong>(2) Progress</strong>, <strong>(3) Bounded waiting</strong>.</p>
+<pre><code>flag[i] = true;  <span class="cm">// Main enter karna chahta hoon</span>
+turn = j;        <span class="cm">// Pehle dusre ko jaane deta hoon</span>
+<span class="kw">while</span> (flag[j] &amp;&amp; turn == j); <span class="cm">// Wait karo jab tak dusra ready &amp; turn=j</span>
+<span class="cm">/* critical section */</span>
+flag[i] = false; <span class="cm">// Exit</span></code></pre>
+          <p>Hardware atomic ops: <code>TestAndSet</code>, <code>CompareAndSwap</code> → <strong>mutex locks</strong> &amp; <strong>spinlock</strong> (busy-waiting loop).</p>
+
+          <h3>4.5.2 Semaphores (Edsger Dijkstra)</h3>
+          <p><code>wait(S)</code> / <code>P(S)</code> / down (decrement, block if <code>&lt; 0</code>) · <code>signal(S)</code> / <code>V(S)</code> / up (increment, wake one). <strong>Binary</strong> (0/1) vs <strong>Counting</strong> (<code>-k</code> = <code>k</code> blocked).</p>
+          <div class="box-example"><span class="box-lbl">Worked Example 4.7</span><p>Initial <code>S = 10</code>; <code>6 P</code> and <code>4 V</code>: <code>10 − 6 + 4 = 8</code>.</p><div class="ans-pill">✓ Final S = 8</div></div>
+
+          <h3>4.5.3 Classical Problems</h3>
+<pre><code><span class="cm">// Producer–Consumer (mutex=1, empty=N, full=0)</span>
+Producer: wait(empty); wait(mutex); add item;    signal(mutex); signal(full);
+Consumer: wait(full);  wait(mutex); remove item; signal(mutex); signal(empty);</code></pre>
+          <div class="box-trap"><span class="box-lbl">Exam Trap — Producer-Consumer Deadlock</span><p>Buffer full hone par agar Producer <code>wait(mutex)</code> pehle kare aur <code>wait(empty)</code> baad mein, toh mutex pakad kar sleep ho jayega — Consumer kabhi enter nahi kar payega = <strong>Deadlock!</strong></p></div>
+          <p><strong>Readers–Writers:</strong> many readers OR 1 writer. <strong>Dining Philosophers:</strong> 5 philosophers, 5 chopsticks (fix: max 4 at table OR odd/even pickup order). <strong>Monitor:</strong> 1 active process at a time + condition variables.</p>
+        </div>
+      </details>
+
+      <!-- 7. 4.6 DEADLOCKS -->
+      <details class="chapter" id="sec-4-6" data-num="4.6" open>
+        <summary><span class="ch-badge">4.6</span> Deadlocks &amp; Banker's Algorithm</summary>
+        <div class="chapter-body">
+          <div class="box-def"><span class="box-lbl">4 Coffman Conditions (M-H-N-C)</span><p><strong>(1) Mutual exclusion</strong> · <strong>(2) Hold and wait</strong> · <strong>(3) No preemption</strong> · <strong>(4) Circular wait</strong>.</p></div>
+          <!-- SVG Diagram 5 (Figure 4.2) -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4.2 Resource Allocation Graph cycle">
+              <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--coral)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">
+                <rect x="198" y="10" width="64" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/><text x="230" y="30" fill="var(--blue)">R1</text>
+                <circle cx="96" cy="78" r="22" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.8"/><text x="96" y="83" fill="var(--cyan)">P1</text>
+                <circle cx="364" cy="78" r="22" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.8"/><text x="364" y="83" fill="var(--cyan)">P2</text>
+                <rect x="198" y="112" width="64" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.6"/><text x="230" y="132" fill="var(--blue)">R2</text>
+                <line x1="198" y1="28" x2="118" y2="66" stroke="var(--coral)" stroke-width="2" marker-end="url(#a5)"/><text x="135" y="40" font-size="10" fill="var(--muted)">held by</text>
+                <line x1="118" y1="90" x2="195" y2="124" stroke="var(--coral)" stroke-width="2" marker-end="url(#a5)"/><text x="132" y="120" font-size="10" fill="var(--muted)">requests</text>
+                <line x1="262" y1="124" x2="342" y2="90" stroke="var(--coral)" stroke-width="2" marker-end="url(#a5)"/><text x="325" y="120" font-size="10" fill="var(--muted)">held by</text>
+                <line x1="342" y1="66" x2="265" y2="28" stroke="var(--coral)" stroke-width="2" marker-end="url(#a5)"/><text x="325" y="40" font-size="10" fill="var(--muted)">requests</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 5 (Figure 4.2) — Single-instance cycle = Deadlock! Multi-instance cycle = necessary, NOT sufficient.</div>
+          </div>
+          <div class="box-formula"><span class="box-lbl">Banker's &amp; Resource Bounds</span><p><code>Need = Max − Allocation</code> · <code>Available = Total − ΣAllocation</code> · Min units (no deadlock): <code>n(k − 1) + 1</code>.</p></div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.8 — Banker's Algorithm (Total A=10, B=5, C=7)</span>
+            <p>Sum Alloc = <code>(7,2,5)</code> ⇒ initial <strong>Available = <code>(3,3,2)</code></strong>.</p>
+            <div class="table-wrap"><table><thead><tr><th>Process</th><th>Alloc</th><th>Max</th><th>Need (Max−Alloc)</th><th>Trace</th></tr></thead><tbody>
+              <tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td><td>Step 4: → (7,5,5)</td></tr>
+              <tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td><td>Step 1: → (5,3,2)</td></tr>
+              <tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td><td>Step 5: → (10,5,7)</td></tr>
+              <tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td><td>Step 2: → (7,4,3)</td></tr>
+              <tr><td>P4</td><td>0 0 2</td><td>4 3 3</td><td>4 3 1</td><td>Step 3: → (7,4,5)</td></tr>
+            </tbody></table></div>
+            <div class="ans-pill">✓ Safe Sequence: P1 → P3 → P4 → P0 → P2 (SAFE)</div>
+          </div>
+          <div class="box-example"><span class="box-lbl">Worked Example 4.9</span><p>3 processes, max 4 tape drives each: <code>3(4 − 1) + 1 = 10</code> (with 9, each holds 3 &amp; waits).</p></div>
+        </div>
+      </details>
+
+      <!-- 8. 4.7 MEMORY MANAGEMENT -->
+      <details class="chapter" id="sec-4-7" data-num="4.7" open>
+        <summary><span class="ch-badge">4.7</span> Memory Management &amp; Fragmentation</summary>
+        <div class="chapter-body">
+          <p><strong>MMU</strong> translates logical → physical addresses (relocation). <strong>Swapping</strong> moves processes RAM ↔ disk. <strong>Fixed partitioning</strong> → <strong>internal fragmentation</strong>. <strong>Variable partitioning</strong> → <strong>external fragmentation</strong> (fixed by expensive <strong>compaction</strong>).</p>
+          <!-- SVG Diagram 6 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Internal vs External Fragmentation">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="155" y="18" fill="var(--coral)">Internal Frag (inside block)</text>
+                <rect x="25" y="28" width="195" height="40" rx="6" fill="var(--blue)"/><text x="122" y="52" fill="#fff">Process 3 KB</text>
+                <rect x="220" y="28" width="65" height="40" rx="4" fill="var(--panel)" stroke="var(--coral)" stroke-dasharray="3 2"/><text x="252" y="52" fill="var(--coral)" font-size="10">1KB waste</text>
+                <text x="515" y="18" fill="var(--gold)">External Frag (scattered holes)</text>
+                <rect x="355" y="28" width="60" height="40" rx="4" fill="var(--blue)"/><text x="385" y="52" fill="#fff">P1</text>
+                <rect x="418" y="28" width="44" height="40" rx="4" fill="var(--panel)" stroke="var(--gold)" stroke-dasharray="3 2"/><text x="440" y="52" fill="var(--gold)" font-size="9.5">2KB</text>
+                <rect x="465" y="28" width="70" height="40" rx="4" fill="var(--cyan)"/><text x="500" y="52" fill="#061a24">P2</text>
+                <rect x="538" y="28" width="52" height="40" rx="4" fill="var(--panel)" stroke="var(--gold)" stroke-dasharray="3 2"/><text x="564" y="52" fill="var(--gold)" font-size="9.5">3KB</text>
+                <rect x="593" y="28" width="60" height="40" rx="4" fill="var(--green)"/><text x="623" y="52" fill="#fff">P3</text>
+                <text x="515" y="86" font-size="9.5" fill="var(--muted)">Free = 5 KB total, par 4 KB fit nahi hota (Fix: Compaction)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 6 — Internal vs. External Fragmentation side-by-side.</div>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.10 — Holes: 100, 500, 200, 300, 600 KB | Procs: 212, 417, 112, 426 KB</span>
+            <p><strong>First Fit:</strong> 212→500 (288 left), 417→600 (183 left), 112→288 (176 left), <strong>426 waits!</strong><br>
+            <strong>Best Fit:</strong> 212→300 (88), 417→500 (83), 112→200 (88), 426→600 (174) — <strong>all 4 fit!</strong></p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9. 4.8 PAGING & 4.9 SEGMENTATION -->
+      <details class="chapter" id="sec-4-8" data-num="4.8–4.9" open>
+        <summary><span class="ch-badge">4.8–4.9</span> Paging, TLB &amp; Segmentation</summary>
+        <div class="chapter-body">
+          <p><strong>Paging:</strong> fixed-size <strong>pages</strong> (logical) &amp; <strong>frames</strong> (physical). Eliminates <strong>external fragmentation</strong>; internal frag only in last page (avg <strong>half a page</strong>).</p>
+          <!-- SVG Diagram 7 (Figure 4.3 + Segmentation) -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4.3 Paging and Segmentation check">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="360" y="16" fill="var(--blue)">PAGING ADDRESS TRANSLATION (Fig 4.3)</text>
+                <rect x="30" y="28" width="120" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="64" y="48" fill="var(--blue)">p</text><text x="120" y="48" fill="var(--ink)">d</text><line x1="90" y1="28" x2="90" y2="60" stroke="var(--blue)"/>
+                <rect x="240" y="28" width="160" height="32" rx="6" fill="var(--panel)" stroke="var(--cyan)"/><text x="320" y="48" fill="var(--cyan)">Page Table / TLB → f</text>
+                <rect x="490" y="28" width="120" height="32" rx="6" fill="var(--quote)" stroke="var(--green)"/><text x="524" y="48" fill="var(--green)">f</text><text x="580" y="48" fill="var(--ink)">d</text><line x1="550" y1="28" x2="550" y2="60" stroke="var(--green)"/>
+                <line x1="150" y1="44" x2="238" y2="44" stroke="var(--blue)" stroke-width="1.8"/><line x1="400" y1="44" x2="488" y2="44" stroke="var(--green)" stroke-width="1.8"/>
+
+                <text x="360" y="96" fill="var(--coral)">SEGMENTATION BASE/LIMIT CHECK (4.9)</text>
+                <rect x="30" y="110" width="120" height="32" rx="6" fill="var(--quote)" stroke="var(--coral)"/><text x="90" y="130" fill="var(--coral)">(seg s, offset d)</text>
+                <rect x="210" y="108" width="140" height="36" rx="6" fill="var(--panel)" stroke="var(--blue)"/><text x="280" y="130" fill="var(--ink)">base[s], limit[s]</text>
+                <polygon points="435,98 492,126 435,154 378,126" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.6"/><text x="435" y="130" fill="var(--gold)">d &lt; limit?</text>
+                <rect x="540" y="102" width="150" height="22" rx="5" fill="var(--quote)" stroke="var(--green)"/><text x="615" y="117" fill="var(--green)" font-size="9.5">YES → base + d</text>
+                <rect x="540" y="130" width="150" height="22" rx="5" fill="var(--panel)" stroke="var(--coral)"/><text x="615" y="145" fill="var(--coral)" font-size="9.5">NO → TRAP (Seg Fault)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 7 (Figure 4.3 + 4.9) — Paging translation &amp; Segmentation base/limit hardware check.</div>
+          </div>
+
+          <div class="box-formula">
+            <span class="box-lbl">Paging &amp; TLB Formulas</span>
+            <p><code>Offset bits = log₂(page size)</code> · <code>PT Size = pages × PTE size</code> · <code>PA = frame × page size + offset</code></p>
+            <p><strong>TLB EAT:</strong> <code>h(t + m) + (1 − h)(t + 2m)</code> (TLB miss ≠ page fault!)</p>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Examples 4.11 – 4.15</span>
+            <p><strong>Ex 4.11:</strong> 32-bit, 4 KB page, 4 B PTE → offset 12, page 20, <code>2²⁰</code> pages, PT = <strong><code>4 MB</code></strong>.<br>
+            <strong>Ex 4.12:</strong> 1 KB page, LA 2500, frame 7 → <code>p = ⌊2500/1024⌋ = 2</code>, <code>d = 452</code>, PA = <code>7×1024+452 = </code><strong><code>7620</code></strong>.<br>
+            <strong>Ex 4.13:</strong> TLB 20 ns, RAM 100 ns, h=0.8 → <code>0.8(120)+0.2(220) = </code><strong><code>140 ns</code></strong>.<br>
+            <strong>Ex 4.14:</strong> 32-bit, 4 KB, 4 B PTE → <code>4096/4 = 2¹⁰</code> entries/page → 20b splits <code>10+10</code> → <strong><code>2 levels</code></strong>.<br>
+            <strong>Ex 4.15 (Segmentation):</strong> Seg 2 <code>base=4300, limit=400</code> → <code>(2,53)=</code><strong><code>4353</code></strong> · <code>(2,500)</code> → <strong>TRAP</strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10. 4.10 VIRTUAL MEMORY -->
+      <details class="chapter" id="sec-4-10" data-num="4.10" open>
+        <summary><span class="ch-badge">4.10</span> Virtual Memory, Page Replacement &amp; Thrashing</summary>
+        <div class="chapter-body">
+          <p><strong>Demand Paging EAT:</strong> <code>EAT = (1 − p)×m + p×s</code>. <strong>Ex 4.16:</strong> <code>m=200 ns, s=8 ms, p=0.001</code> → <code>0.999(200) + 0.001(8,000,000) ≈ </code><strong><code>8.2 µs</code></strong> (~40× slower).</p>
+          <p><strong>Ex 4.17 (7,0,1,2,0,3,0,4,2,3 | 3 frames):</strong> FIFO = <strong>9 faults</strong> · LRU = <strong>8 faults</strong> · OPT = <strong>6 faults</strong>.<br>
+          <strong>Ex 4.18 (Belady's Anomaly — 1,2,3,4,1,2,5,1,2,3,4,5 | FIFO):</strong> 3 frames = <strong>9 faults</strong> · 4 frames = <strong>10 faults</strong> ↑!</p>
+          <!-- SVG Diagram 8 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Page Replacement and Belady Bar Chart">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="165" y="18" fill="var(--blue)">Ex 4.17 (3 Frames Faults)</text>
+                <rect x="65" y="52" width="54" height="46" rx="5" fill="var(--green)"/><text x="92" y="46" fill="var(--green)">6</text><text x="92" y="112" fill="var(--ink)" font-size="10">OPT</text>
+                <rect x="138" y="38" width="54" height="60" rx="5" fill="var(--cyan)"/><text x="165" y="32" fill="var(--cyan)">8</text><text x="165" y="112" fill="var(--ink)" font-size="10">LRU</text>
+                <rect x="211" y="30" width="54" height="68" rx="5" fill="var(--coral)"/><text x="238" y="24" fill="var(--coral)">9</text><text x="238" y="112" fill="var(--ink)" font-size="10">FIFO</text>
+
+                <text x="505" y="18" fill="var(--coral)">Ex 4.18 Belady's Anomaly (FIFO)</text>
+                <rect x="425" y="36" width="66" height="62" rx="5" fill="var(--cyan)"/><text x="458" y="30" fill="var(--cyan)">9</text><text x="458" y="112" fill="var(--ink)" font-size="10">3 Frames</text>
+                <rect x="520" y="28" width="66" height="70" rx="5" fill="var(--coral)"/><text x="553" y="22" fill="var(--coral)">10 ↑</text><text x="553" y="112" fill="var(--ink)" font-size="10">4 Frames</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 8 — Ex 4.17 fault comparison &amp; Ex 4.18 Belady's anomaly (more frames → more faults in FIFO).</div>
+          </div>
+          <p><strong>Thrashing:</strong> Excessive paging collapses CPU utilisation → controlled by <strong>working-set model</strong>.</p>
+        </div>
+      </details>
+
+      <!-- 11. 4.11 FILE SYSTEMS -->
+      <details class="chapter" id="sec-4-11" data-num="4.11" open>
+        <summary><span class="ch-badge">4.11</span> File Systems, Disk Scheduling &amp; RAID</summary>
+        <div class="chapter-body">
+          <p><strong>Allocation:</strong> Contiguous (fast, ext frag) · Linked / FAT (no ext frag, slow random) · Indexed / UNIX <strong><code>inode</code></strong> (direct + single/double/triple indirect). <strong>Free space:</strong> bitmap, linked list, grouping, counting.</p>
+          <div class="box-formula"><span class="box-lbl">UNIX inode Formula &amp; Ex 4.19</span><p><code>k = B / p</code> · <code>Max size = (d + k + k² + k³) × B</code>. <strong>Ex 4.19:</strong> <code>B=1 KB, p=4 B, d=10</code> + 1 single indirect ⇒ <code>k=256</code> ⇒ <strong><code>(10+256)×1 KB = 266 KB</code></strong>.</p></div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 4.20 — Head 53 (0–199, up) | Queue: 98,183,37,122,14,124,65,67</span>
+            <p><strong>FCFS:</strong> <code>45+85+146+85+108+110+59+2 = </code><strong><code>640</code></strong> · <strong>SSTF:</strong> <code>12+2+30+23+84+24+2+59 = </code><strong><code>236</code></strong> · <strong>SCAN:</strong> <code>(199−53)+(199−14) = </code><strong><code>331</code></strong> · <em>Bonus LOOK:</em> <code>(183−53)+(183−14) = 299</code>.</p>
+          </div>
+          <!-- SVG Diagram 9 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 106" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ex 4.20 Disk Head Movement">
+              <line x1="40" y1="22" x2="660" y2="22" stroke="var(--muted)" stroke-width="1.4"/>
+              <g font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="var(--muted)">
+                <text x="40" y="14">0</text><text x="84" y="14">14</text><text x="155" y="14">37</text><text x="205" y="14" fill="var(--blue)">53*</text>
+                <text x="242" y="14">65</text><text x="345" y="14">98</text><text x="420" y="14">122</text><text x="610" y="14">183</text><text x="660" y="14">199</text>
+              </g>
+              <polyline points="205,40 242,46 248,50 155,56 84,62 345,68 420,74 426,78 610,84" fill="none" stroke="var(--green)" stroke-width="2"/>
+              <text x="42" y="46" font-size="10" font-weight="800" fill="var(--green)">SSTF (236)</text>
+              <polyline points="205,62 660,72 84,84" fill="none" stroke="var(--coral)" stroke-width="2"/>
+              <text x="42" y="76" font-size="10" font-weight="800" fill="var(--coral)">SCAN (331)</text>
+              <polyline points="205,88 610,94 84,102" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="42" y="99" font-size="10" font-weight="800" fill="var(--blue)">LOOK (299)</text>
+            </svg>
+            <div class="fig-cap">SVG Diagram 9 — Disk head movement comparison on Example 4.20.</div>
+          </div>
+          <p><strong>RAID:</strong> <strong>RAID 0</strong> (striping, no redundancy) · <strong>RAID 1</strong> (mirroring) · <strong>RAID 5</strong> (distributed parity, usable <strong><code>n−1</code> disks</strong>) · <strong>RAID 6</strong> (dual parity, usable <code>n−2</code>). <strong><code>chmod</code>:</strong> <code>r=4, w=2, x=1</code> → <code>chmod 644 = rw-r--r--</code>.</p>
+        </div>
+      </details>
+
+      <!-- 12. INTERACTIVE CALCULATORS (4 LIVE WIDGETS) -->
+      <details class="chapter" id="sec-calcs" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> 4 Live Calculators &amp; Simulators</summary>
+        <div class="chapter-body">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-ct="tlb" type="button">1. Paging / TLB / DP EAT</button>
+            <button class="calc-tab" data-ct="sched" type="button">2. CPU Scheduler</button>
+            <button class="calc-tab" data-ct="pr" type="button">3. Page Replacement</button>
+            <button class="calc-tab" data-ct="disk" type="button">4. inode &amp; Disk Seek</button>
+          </div>
+
+          <div class="calc-panel active" id="cp-tlb">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" onclick="loadP(32,4,4,20,100,0.8,200,8,0.001)">Ex 4.11/13/16 Defaults</button>
+            </div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>VA bits</label><input id="pVA" type="number" value="32"></div>
+              <div class="calc-field"><label>Page KB</label><input id="pKB" type="number" value="4"></div>
+              <div class="calc-field"><label>PTE B</label><input id="pPTE" type="number" value="4"></div>
+              <div class="calc-field"><label>TLB t (ns)</label><input id="pT" type="number" value="20"></div>
+              <div class="calc-field"><label>RAM m (ns)</label><input id="pM" type="number" value="100"></div>
+              <div class="calc-field"><label>Hit h</label><input id="pH" type="number" step="0.05" value="0.8"></div>
+              <div class="calc-field"><label>DP m (ns)</label><input id="dpM" type="number" value="200"></div>
+              <div class="calc-field"><label>Fault s (ms)</label><input id="dpS" type="number" value="8"></div>
+              <div class="calc-field"><label>Fault p</label><input id="dpP" type="number" step="0.001" value="0.001"></div>
+            </div>
+            <div class="calc-out" id="outP"></div>
+          </div>
+
+          <div class="calc-panel" id="cp-sched">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" onclick="loadSc('P1:0,24;P2:0,3;P3:0,3','fcfs',2)">Ex 4.2 FCFS</button>
+              <button class="preset-btn" type="button" onclick="loadSc('P1:0,4;P2:1,3;P3:2,1;P4:3,2','sjf',2)">Ex 4.3 SJF</button>
+              <button class="preset-btn" type="button" onclick="loadSc('P1:0,8;P2:1,4;P3:2,2','srtf',2)">Ex 4.4 SRTF</button>
+              <button class="preset-btn" type="button" onclick="loadSc('P1:0,5;P2:0,3;P3:0,1','rr',2)">Ex 4.5 RR</button>
+            </div>
+            <div class="calc-grid">
+              <div class="calc-field" style="grid-column:span 2"><label>Processes (Name:AT,BT;...)</label><input id="scIn" type="text" value="P1:0,4;P2:1,3;P3:2,1;P4:3,2"></div>
+              <div class="calc-field"><label>Algorithm</label><select id="scAlg"><option value="fcfs">FCFS</option><option value="sjf">SJF (Non-pre)</option><option value="srtf">SRTF</option><option value="rr">Round Robin</option></select></div>
+              <div class="calc-field"><label>Quantum q</label><input id="scQ" type="number" value="2" min="1"></div>
+            </div>
+            <div class="calc-out" id="outSc"></div>
+          </div>
+
+          <div class="calc-panel" id="cp-pr">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" onclick="loadPR('7,0,1,2,0,3,0,4,2,3',3)">Ex 4.17 (3 fr)</button>
+              <button class="preset-btn" type="button" onclick="loadPR('1,2,3,4,1,2,5,1,2,3,4,5',3)">Belady 3 fr (9)</button>
+              <button class="preset-btn" type="button" onclick="loadPR('1,2,3,4,1,2,5,1,2,3,4,5',4)">Belady 4 fr (10)</button>
+            </div>
+            <div class="calc-grid">
+              <div class="calc-field" style="grid-column:span 2"><label>Reference String</label><input id="prStr" type="text" value="7,0,1,2,0,3,0,4,2,3"></div>
+              <div class="calc-field"><label>Frames (1–6)</label><input id="prFr" type="number" value="3" min="1" max="6"></div>
+            </div>
+            <div class="calc-out" id="outPR"></div>
+          </div>
+
+          <div class="calc-panel" id="cp-disk">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Block B (KB)</label><input id="inB" type="number" value="1"></div>
+              <div class="calc-field"><label>Ptr p (B)</label><input id="inPtr" type="number" value="4"></div>
+              <div class="calc-field"><label>Direct d</label><input id="inD" type="number" value="10"></div>
+              <div class="calc-field"><label>Head</label><input id="dkH" type="number" value="53"></div>
+              <div class="calc-field" style="grid-column:span 2"><label>Disk Queue (0–199)</label><input id="dkQ" type="text" value="98,183,37,122,14,124,65,67"></div>
+            </div>
+            <div class="calc-out" id="outDisk"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 13. 4.12 SUMMARY (41 POINTS) -->
+      <details class="chapter" id="sec-4-12" data-num="4.12" open>
+        <summary><span class="ch-badge">4.12</span> Summary — All 41 Rapid-Recall Points</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="sum41"><thead><tr><th>#</th><th>Point</th><th>#</th><th>Point</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 14. 4.13 PRACTICE LAB (50 MCQs) -->
+      <details class="chapter" id="sec-4-13" data-num="4.13" open>
+        <summary><span class="ch-badge">4.13</span> Interactive Practice Lab — 50 MCQs (32 Book + 18 Bonus)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div>Answered: <span class="hl" id="qAtt">0</span>/50 &nbsp;|&nbsp; Correct: <span class="ok" id="qOk">0</span> &nbsp;|&nbsp; Accuracy: <span class="hl" id="qAcc">0%</span></div>
+            <button class="quiz-btn" id="qReset" type="button">Reset</button>
+          </div>
+          <div class="quiz-controls">
+            <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+            <button class="quiz-chip" data-qf="book" type="button">Book MCQs (32)</button>
+            <button class="quiz-chip" data-qf="bonus" type="button">Bonus BHEL (18)</button>
+            <button class="quiz-chip" data-qf="wrong" type="button">Wrong / Review</button>
+          </div>
+          <div id="quizGrid"></div>
+        </div>
+      </details>
+
+      <!-- 15. 4.14 EXAM HOTSPOTS & CHECKLIST -->
+      <details class="chapter" id="sec-4-14" data-num="4.14" open>
+        <summary><span class="ch-badge">4.14</span> Exam Hotspots (13 Topics) &amp; Mastery Checklist</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>OS basics</td><td>Kernel, system calls, user/kernel mode; monolithic vs microkernel; batch, time-sharing, RTOS.</td></tr>
+                <tr><td>2</td><td>Processes</td><td>PCB; states new, ready, running, waiting, terminated; context switch overhead.</td></tr>
+                <tr><td>3</td><td>Threads</td><td>Share code, data, files; user vs kernel threads; many-to-one, one-to-one, many-to-many.</td></tr>
+                <tr><td>4</td><td>CPU scheduling</td><td>FCFS (convoy), SJF optimal avg WT, SRTF, priority (starvation, aging), RR; Gantt numericals.</td></tr>
+                <tr><td>5</td><td>Scheduling formulas</td><td>TAT = CT−AT; WT = TAT−BT; response time.</td></tr>
+                <tr><td>6</td><td>Synchronisation</td><td>CS: mutual exclusion, progress, bounded waiting; Peterson's; semaphores; monitors.</td></tr>
+                <tr><td>7</td><td>Classic problems</td><td>Producer–consumer, readers–writers, dining philosophers.</td></tr>
+                <tr><td>8</td><td>Deadlock</td><td>4 conditions; Banker's algorithm (safe state); RAG.</td></tr>
+                <tr><td>9</td><td>Memory allocation</td><td>First, best, worst fit; internal vs external fragmentation; compaction.</td></tr>
+                <tr><td>10</td><td>Paging</td><td>Page table; TLB; EAT; page size/entries; multilevel &amp; inverted page tables.</td></tr>
+                <tr><td>11</td><td>Segmentation</td><td>Logical segments, external fragmentation; segmentation with paging.</td></tr>
+                <tr><td>12</td><td>Virtual memory</td><td>Demand paging; page fault; FIFO (Belady's), OPT, LRU; thrashing; working set.</td></tr>
+                <tr><td>13</td><td>File systems</td><td>Contiguous, linked, indexed; inode; directories; disk scheduling FCFS, SSTF, SCAN, C-SCAN, LOOK.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Mastery Checklist (Auto-Saved)</h4>
+          <div class="chk-bar-row"><strong id="chkCount">0 / 14 mastered</strong><div class="chk-track"><div class="chk-fill" id="chkFill"></div></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+    </div>
+    <div class="no-results" id="noResults">No matching section found.</div>
+    <div class="footer">BHEL Technical Exam · CS/IT · Chapter 4: Operating Systems · 100% Offline Interactive Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsG = (k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS = (k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+  // Theme
+  const root = document.documentElement;
+  try{const t=localStorage.getItem('bhel_ch4_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  document.getElementById('themeToggle').addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_ch4_theme',n)}catch(e){}
+  });
+
+  // Summary 41
+  const s41 = [
+    'Core of OS always in memory: kernel','Max CPU utilisation OS: multiprogramming','Min response time OS: time sharing',
+    'OS with strict deadlines: real-time OS','Process–OS interface: system call','Loads OS at boot: bootstrap loader',
+    'Process info struct: PCB','Controls multiprogramming: long-term','Most frequent scheduler: short-term',
+    'fork() returns to child: 0','Parent missed wait(): zombie','Threads don\'t share: stack & registers',
+    'Min avg WT algo: SJF','Convoy effect in: FCFS','Starvation fix in priority: aging',
+    'RR huge quantum becomes: FCFS','Best for time-sharing: Round Robin','Semaphores by: Dijkstra',
+    'wait() alias: P (down)','Binary semaphore values: 0 and 1','2-proc SW CS solution: Peterson\'s',
+    'Deadlock necessary conds: 4','Deadlock avoidance: Banker\'s','Need = Max − Allocation',
+    'Ignoring deadlocks: Ostrich algo','Waste inside partition: internal frag','Fix for external frag: compaction',
+    'Paging suffers: internal frag','Segmentation suffers: external frag','Addr translation HW: MMU',
+    'Page table cache: TLB','1 entry per frame: inverted PT','FIFO anomaly: Belady\'s anomaly',
+    'Least faults policy: Optimal','Excessive paging: thrashing','Thrashing control: working set',
+    'UNIX file alloc: indexed (inode)','Elevator disk algo: SCAN','Disk starvation: SSTF',
+    'Mirroring RAID: RAID 1','Distributed parity: RAID 5'
+  ];
+  const tb41 = document.querySelector('#sum41 tbody');
+  for(let i=0;i<21;i++){
+    const r=s41[i+21];
+    tb41.innerHTML += `<tr><td class="num"><strong>${i+1}</strong></td><td>${s41[i]}</td>` +
+      (r?`<td class="num"><strong>${i+22}</strong></td><td>${r}</td>`:`<td></td><td></td>`) + `</tr>`;
+  }
+
+  // Calc Tabs
+  document.querySelectorAll('.calc-tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.calc-tab').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.toggle('active',p.id==='cp-'+btn.dataset.ct));
+  }));
+
+  // Calc 1: Paging/TLB/DP EAT
+  window.loadP = (va,kb,pte,t,m,h,dm,ds,dp)=>{
+    pVA.value=va;pKB.value=kb;pPTE.value=pte;pT.value=t;pM.value=m;pH.value=h;dpM.value=dm;dpS.value=ds;dpP.value=dp;runP();
+  };
+  function runP(){
+    const va=+pVA.value||32, kb=Math.max(1,+pKB.value||4), pte=+pPTE.value||4;
+    const off=Math.round(Math.log2(kb*1024)), pb=Math.max(0,va-off);
+    const ptMB=(Math.pow(2,pb)*pte)/(1024*1024);
+    const t=+pT.value||0, m=+pM.value||0, h=Math.min(1,Math.max(0,+pH.value||0));
+    const eat=h*(t+m)+(1-h)*(t+2*m);
+    const dp=(1-(+dpP.value||0))*(+dpM.value||0)+(+dpP.value||0)*(+dpS.value||0)*1e6;
+    outP.innerHTML=`<strong>Paging:</strong> Offset ${off}b · Page ${pb}b · Pages 2^${pb} · PT Size = <strong>${ptMB.toFixed(2)} MB</strong><br>`+
+      `<strong>TLB EAT:</strong> ${eat.toFixed(2)} ns · <strong>Demand Paging EAT:</strong> ${(dp/1000).toFixed(2)} µs (${dp.toFixed(0)} ns)`;
+  }
+  ['pVA','pKB','pPTE','pT','pM','pH','dpM','dpS','dpP'].forEach(id=>document.getElementById(id).addEventListener('input',runP));
+  runP();
+
+  // Calc 2: CPU Scheduler
+  window.loadSc=(s,a,q)=>{scIn.value=s;scAlg.value=a;scQ.value=q;runSc()};
+  function runSc(){
+    const procs = scIn.value.split(';').map(x=>x.trim()).filter(Boolean).map((p,i)=>{
+      const [name,rest]=p.split(':'); const [at,bt]=rest.split(',').map(Number);
+      return {name:name.trim(),at:at||0,bt:Math.max(1,bt||1),rem:Math.max(1,bt||1),ct:0,idx:i};
+    });
+    const alg=scAlg.value, q=Math.max(1,+scQ.value||2);
+    let t=0, segs=[], done=0, n=procs.length;
+    if(alg==='fcfs'){
+      procs.slice().sort((a,b)=>a.at-b.at||a.idx-b.idx).forEach(p=>{
+        if(t<p.at){segs.push({n:'Idle',s:t,e:p.at,c:'g-idle'});t=p.at}
+        segs.push({n:p.name,s:t,e:t+p.bt,c:'g-p'+((p.idx%5)+1)}); t+=p.bt; p.ct=t;
+      });
+    } else if(alg==='sjf'){
+      const rem=procs.slice();
+      while(rem.length){
+        const av=rem.filter(p=>p.at<=t).sort((a,b)=>a.bt-b.bt||a.at-b.at);
+        if(!av.length){const nt=Math.min(...rem.map(p=>p.at));segs.push({n:'Idle',s:t,e:nt,c:'g-idle'});t=nt;continue;}
+        const p=av[0]; segs.push({n:p.name,s:t,e:t+p.bt,c:'g-p'+((p.idx%5)+1)}); t+=p.bt; p.ct=t; rem.splice(rem.indexOf(p),1);
+      }
+    } else if(alg==='srtf'){
+      while(done<n){
+        const av=procs.filter(p=>p.at<=t&&p.rem>0).sort((a,b)=>a.rem-b.rem||a.at-b.at);
+        if(!av.length){segs.push({n:'Idle',s:t,e:t+1,c:'g-idle'});t++;continue;}
+        const p=av[0]; if(segs.length&&segs[segs.length-1].n===p.name) segs[segs.length-1].e++;
+        else segs.push({n:p.name,s:t,e:t+1,c:'g-p'+((p.idx%5)+1)});
+        p.rem--; t++; if(p.rem===0){p.ct=t;done++;}
+      }
+    } else {
+      const rq=[], added=new Set();
+      procs.slice().sort((a,b)=>a.at-b.at).forEach(p=>{if(p.at<=0){rq.push(p);added.add(p)}});
+      while(done<n){
+        if(!rq.length){t++;procs.forEach(p=>{if(!added.has(p)&&p.at<=t){rq.push(p);added.add(p)}});continue;}
+        const p=rq.shift(), run=Math.min(q,p.rem);
+        segs.push({n:p.name,s:t,e:t+run,c:'g-p'+((p.idx%5)+1)}); t+=run; p.rem-=run;
+        procs.slice().sort((a,b)=>a.at-b.at).forEach(x=>{if(!added.has(x)&&x.at<=t){rq.push(x);added.add(x)}});
+        if(p.rem>0) rq.push(p); else {p.ct=t;done++;}
+      }
+    }
+    const gHtml = '<div class="gantt">'+segs.map(s=>`<div class="g-seg ${s.c}" style="flex:${s.e-s.s}">${s.n}<small>${s.s}–${s.e}</small></div>`).join('')+'</div>';
+    let sTat=0, sWt=0;
+    const rows = procs.map(p=>{const tat=p.ct-p.at, wt=tat-p.bt; sTat+=tat; sWt+=wt; return `<tr><td>${p.name}</td><td class="num">${p.at}</td><td class="num">${p.bt}</td><td class="num">${p.ct}</td><td class="num">${tat}</td><td class="num">${wt}</td></tr>`}).join('');
+    outSc.innerHTML = gHtml + `<div class="table-wrap" style="margin:8px 0"><table><thead><tr><th>Proc</th><th class="num">AT</th><th class="num">BT</th><th class="num">CT</th><th class="num">TAT</th><th class="num">WT</th></tr></thead><tbody>${rows}</tbody></table></div><strong>Avg TAT:</strong> ${(sTat/n).toFixed(2)} &nbsp;|&nbsp; <strong>Avg WT:</strong> ${(sWt/n).toFixed(2)}`;
+  }
+  ['scIn','scAlg','scQ'].forEach(id=>document.getElementById(id).addEventListener('input',runSc));
+  runSc();
+
+  // Calc 3: Page Replacement
+  window.loadPR=(s,f)=>{prStr.value=s;prFr.value=f;runPR()};
+  function simPR(refs,f,alg){
+    let fr=[], order=[], faults=0;
+    refs.forEach((p,i)=>{
+      const idx=fr.indexOf(p);
+      if(idx!==-1){ if(alg==='lru'){order.splice(order.indexOf(p),1);order.push(p);} return; }
+      faults++;
+      if(fr.length<f){fr.push(p);order.push(p);}
+      else{
+        let vic=0;
+        if(alg==='fifo'){vic=fr.indexOf(order.shift());order.push(p);}
+        else if(alg==='lru'){vic=fr.indexOf(order.shift());order.push(p);}
+        else{
+          let far=-1;
+          fr.forEach((x,k)=>{const nx=refs.indexOf(x,i+1);const d=nx===-1?1e9:nx;if(d>far){far=d;vic=k;}});
+        }
+        fr[vic]=p;
+      }
+    });
+    return faults;
+  }
+  function runPR(){
+    const refs=prStr.value.split(/[\s,]+/).map(Number).filter(x=>!isNaN(x));
+    const f=Math.min(6,Math.max(1,Math.floor(+prFr.value||3)));
+    const ff=simPR(refs,f,'fifo'), fl=simPR(refs,f,'lru'), fo=simPR(refs,f,'opt');
+    outPR.innerHTML=`<strong>Frames = ${f}</strong> (${refs.length} refs) → <span class="b-f">FIFO: ${ff} faults</span> &nbsp; <span class="b-h">LRU: ${fl} faults</span> &nbsp; <span class="b-h">OPT: ${fo} faults</span>`;
+  }
+  ['prStr','prFr'].forEach(id=>document.getElementById(id).addEventListener('input',runPR));
+  runPR();
+
+  // Calc 4: inode & Disk
+  function runDisk(){
+    const B=Math.max(1,+inB.value||1)*1024, p=Math.max(1,+inPtr.value||4), d=+inD.value||10;
+    const k=Math.floor(B/p), maxKB=((d+k)*B)/1024;
+    const h=+dkH.value||53, q=dkQ.value.split(/[\s,]+/).map(Number).filter(x=>!isNaN(x));
+    let fcfs=0, cur=h; q.forEach(x=>{fcfs+=Math.abs(x-cur);cur=x;});
+    let sstf=0; cur=h; const rem=q.slice();
+    while(rem.length){rem.sort((a,b)=>Math.abs(a-cur)-Math.abs(b-cur));const nx=rem.shift();sstf+=Math.abs(nx-cur);cur=nx;}
+    const minQ=Math.min(...q), maxQ=Math.max(...q);
+    const scan=(199-h)+(199-minQ), look=(maxQ-h)+(maxQ-minQ);
+    outDisk.innerHTML=`<strong>UNIX inode (d + 1 single indirect):</strong> k=${k}, max = <strong>${maxKB} KB</strong><br>`+
+      `<strong>Disk (0–199, head ${h} → up):</strong> FCFS=<strong>${fcfs}</strong> · SSTF=<strong>${sstf}</strong> · SCAN=<strong>${scan}</strong> · LOOK=<strong>${look}</strong>`;
+  }
+  ['inB','inPtr','inD','dkH','dkQ'].forEach(id=>document.getElementById(id).addEventListener('input',runDisk));
+  runDisk();
+
+  // 50 MCQs (32 Book + 18 Bonus)
+  const quiz=[
+    {id:1,g:'book',q:'Which is not a function of the OS?',o:['Memory management','Process scheduling','Compiling programs','File management'],a:2,e:'Compilers alag system software hote hain.'},
+    {id:2,g:'book',q:'A process in memory waiting for the CPU is in which state?',o:['Running','Ready','Waiting','New'],a:1,e:'Ready queue mein CPU ka intezaar karta hai.'},
+    {id:3,g:'book',q:'Which scheduler is invoked most frequently?',o:['Long-term','Short-term','Medium-term','Job'],a:1,e:'Har switch par short-term CPU scheduler chalta hai.'},
+    {id:4,g:'book',q:'Number of child processes created by 4 fork() calls in sequence:',o:['4','8','15','16'],a:2,e:'2⁴ − 1 = 15 child processes.'},
+    {id:5,g:'book',q:'Average waiting time is minimum in:',o:['FCFS','SJF','Round Robin','Priority'],a:1,e:'Known BT ke saath SJF optimal hai.'},
+    {id:6,g:'book',q:'Round Robin is:',o:['Non-preemptive','Preemptive','Batch only','Priority based'],a:1,e:'Time quantum preempt kar deta hai.'},
+    {id:7,g:'book',q:'Convoy effect is seen in:',o:['SJF','FCFS','RR','SRTF'],a:1,e:'Long job ke peeche short jobs FCFS mein ruk jaati hain.'},
+    {id:8,g:'book',q:'P1(BT 6), P2(BT 8), P3(BT 7), P4(BT 3) arrive at 0. Avg WT in SJF:',o:['7','10.25','6.5','7.75'],a:0,e:'Order P4,P1,P3,P2; WT 0,3,9,16 → avg 7.'},
+    {id:9,g:'book',q:'Which is NOT a condition for deadlock?',o:['Mutual exclusion','Hold and wait','Preemption','Circular wait'],a:2,e:'Condition "No Preemption" hoti hai.'},
+    {id:10,g:'book',q:'Banker\'s algorithm is used for deadlock:',o:['Prevention','Avoidance','Detection','Recovery'],a:1,e:'Safe state check karta hai — Avoidance.'},
+    {id:11,g:'book',q:'3 processes each need 3 units. Minimum units to avoid deadlock:',o:['6','7','8','9'],a:1,e:'3(3−1)+1 = 7.'},
+    {id:12,g:'book',q:'Semaphore initial 5; after 8 P and 6 V, value:',o:['3','1','19','−1'],a:0,e:'5 − 8 + 6 = 3.'},
+    {id:13,g:'book',q:'Busy waiting lock is called:',o:['Mutex','Spinlock','Monitor','Barrier'],a:1,e:'Spinlock loop mein spin karta rehta hai.'},
+    {id:14,g:'book',q:'Which allocation leaves the smallest leftover hole?',o:['First fit','Best fit','Worst fit','Next fit'],a:1,e:'Smallest adequate hole.'},
+    {id:15,g:'book',q:'Paging eliminates:',o:['Internal fragmentation','External fragmentation','Both','Thrashing'],a:1,e:'Any free frame can be used.'},
+    {id:16,g:'book',q:'Page size 2 KB; logical address 5000 lies in page:',o:['1','2','3','4'],a:1,e:'⌊5000/2048⌋ = 2.'},
+    {id:17,g:'book',q:'32-bit address, 8 KB pages: number of pages:',o:['2¹⁹','2²⁰','2¹³','2²¹'],a:0,e:'Offset 13b, page 19b → 2¹⁹.'},
+    {id:18,g:'book',q:'EAT with TLB 10 ns, memory 50 ns, hit ratio 0.9:',o:['65 ns','60 ns','70 ns','110 ns'],a:0,e:'0.9(60) + 0.1(110) = 65 ns.'},
+    {id:19,g:'book',q:'Belady\'s anomaly occurs in:',o:['LRU','Optimal','FIFO','LFU'],a:2,e:'FIFO stack algorithm nahi hai.'},
+    {id:20,g:'book',q:'Thrashing occurs when:',o:['CPU utilisation is very high','Processes spend most time paging','Disk is empty','Too few processes'],a:1,e:'Excessive page faults.'},
+    {id:21,g:'book',q:'Segmentation suffers from:',o:['Internal fragmentation','External fragmentation','No fragmentation','Belady\'s anomaly'],a:1,e:'Variable-size segments.'},
+    {id:22,g:'book',q:'The CPU switching from one process to another is:',o:['Swapping','Context switch','Paging','Spooling'],a:1,e:'PCB save/load.'},
+    {id:23,g:'book',q:'Threads of the same process share:',o:['Stack','Registers','Program counter','Code and data'],a:3,e:'Stack, registers, PC private.'},
+    {id:24,g:'book',q:'Disk scheduling serving the closest request first:',o:['FCFS','SSTF','SCAN','C-LOOK'],a:1,e:'Shortest Seek Time First.'},
+    {id:25,g:'book',q:'Elevator algorithm is:',o:['SSTF','SCAN','FCFS','FIFO'],a:1,e:'End-to-end like a lift.'},
+    {id:26,g:'book',q:'UNIX uses which file allocation method?',o:['Contiguous','Linked','Indexed','FAT'],a:2,e:'inodes are index blocks.'},
+    {id:27,g:'book',q:'RAID level providing mirroring:',o:['0','1','5','6'],a:1,e:'Exact copy on 2 disks.'},
+    {id:28,g:'book',q:'First process started by the Linux kernel:',o:['shell','init/systemd','login','cron'],a:1,e:'PID 1.'},
+    {id:29,g:'book',q:'Real-time OS is mainly evaluated by:',o:['Throughput','Meeting deadlines','Cost','Memory size'],a:1,e:'Timing correctness.'},
+    {id:30,g:'book',q:'Part of a program accessing shared data:',o:['Entry section','Critical section','Remainder section','Exit section'],a:1,e:'Must be mutually exclusive.'},
+    {id:31,g:'book',q:'User-to-kernel transition mechanism:',o:['Function call','System call','Macro','Loop'],a:1,e:'Traps into kernel mode.'},
+    {id:32,g:'book',q:'chmod 644 gives the owner:',o:['rwx','rw-','r--','r-x'],a:1,e:'6 = 4+2 = rw-.'},
+    // 18 Bonus BHEL
+    {id:33,g:'bonus',q:'Demand paging EAT (m=100 ns, s=5 ms, p=0.001):',o:['~5.1 µs','~1.1 µs','~50 µs','~100 ns'],a:0,e:'0.999(100)+0.001(5,000,000) ≈ 5100 ns = 5.1 µs.'},
+    {id:34,g:'bonus',q:'Belady\'s anomaly on 1,2,3,4,1,2,5,1,2,3,4,5 FIFO (3 vs 4 frames):',o:['9 vs 8','9 vs 10','8 vs 10','10 vs 9'],a:1,e:'3 frames = 9 faults, 4 frames = 10 faults.'},
+    {id:35,g:'bonus',q:'UNIX inode: B=2 KB, p=4 B, 12 direct + 1 single indirect. Max file size:',o:['512 KB','1024 KB','1048 KB','2048 KB'],a:2,e:'k=2048/4=512 → (12+512)×2 KB = 1048 KB.'},
+    {id:36,g:'bonus',q:'Ex 4.20 SSTF total head movement (head 53):',o:['640','236','331','299'],a:1,e:'12+2+30+23+84+24+2+59 = 236.'},
+    {id:37,g:'bonus',q:'SCAN vs LOOK turning point:',o:['Both turn at disk end','SCAN at disk end, LOOK at last request','Both turn at last request','Random'],a:1,e:'SCAN physical end tak jaata hai; LOOK last request par.'},
+    {id:38,g:'bonus',q:'RR CPU efficiency with q=15 ms and switch s=5 ms:',o:['60%','75%','80%','66%'],a:1,e:'15 / (15+5) = 75%.'},
+    {id:39,g:'bonus',q:'Producer–Consumer deadlock occurs if Producer runs:',o:['wait(empty); wait(mutex)','wait(mutex); wait(empty) when full','signal(full) last','None'],a:1,e:'Mutex hold karke sleep ho jaata hai.'},
+    {id:40,g:'bonus',q:'Multi-instance RAG cycle means:',o:['Always deadlock','Necessary, NOT sufficient','No deadlock','Safe state'],a:1,e:'Single-instance mein guaranteed deadlock; multi mein possible.'},
+    {id:41,g:'bonus',q:'Purpose of hardware timer interrupt:',o:['Speed up ALU','Regain CPU control from infinite loop','Cache TLB','Replace disk'],a:1,e:'Preemptive multitasking ke liye.'},
+    {id:42,g:'bonus',q:'Hard vs Soft RTOS example pair:',o:['Video vs pacemaker','Aircraft control vs video streaming','Batch vs Linux','Windows vs DOS'],a:1,e:'Strict catastrophic deadline = Hard.'},
+    {id:43,g:'bonus',q:'Second-chance (clock) algorithm approximates:',o:['OPT','LRU using reference bit','FCFS','SRTF'],a:1,e:'Reference bit se sasta LRU approx.'},
+    {id:44,g:'bonus',q:'Free-space bitmap uses how many bits per disk block?',o:['1 bit','8 bits','1 byte','4 bits'],a:0,e:'1 bit per block (0 free / 1 used).'},
+    {id:45,g:'bonus',q:'RAID 5 usable capacity with 5 disks of 2 TB each:',o:['10 TB','8 TB','6 TB','5 TB'],a:1,e:'(n − 1) × 2 TB = 4 × 2 = 8 TB.'},
+    {id:46,g:'bonus',q:'32-bit VA, 4 KB page, 4 B PTE (1 PT fits in 1 page): levels?',o:['1','2','3','4'],a:1,e:'4096/4=2¹⁰ → 20b splits 10+10 → 2 levels.'},
+    {id:47,g:'bonus',q:'Child finished, parent has NOT called wait():',o:['Orphan','Zombie','Daemon','Init'],a:1,e:'Exit status unread = Zombie.'},
+    {id:48,g:'bonus',q:'Symmetric Multiprocessing (SMP) means:',o:['1 master CPU controls others','Every CPU runs the OS','Single core','No shared RAM'],a:1,e:'AMP mein master CPU hota hai; SMP mein sab equal.'},
+    {id:49,g:'bonus',q:'Working-set model is used to prevent:',o:['Deadlock','Thrashing','Convoy effect','Belady\'s anomaly'],a:1,e:'Locality ke hisab se frames deta hai.'},
+    {id:50,g:'bonus',q:'Average internal fragmentation in paging per process:',o:['0','Half a page','1 full page','2 pages'],a:1,e:'Last page mein average half page waste.'}
+  ];
+
+  let qState = lsG('bhel_ch4_mcq_state', {});
+  let activeF = 'all';
+  const qGrid = document.getElementById('quizGrid');
+  function updScore(){
+    const keys=Object.keys(qState), ok=keys.filter(k=>qState[k]===quiz.find(x=>x.id===+k)?.a).length;
+    qAtt.textContent=keys.length; qOk.textContent=ok; qAcc.textContent=keys.length?Math.round(ok/keys.length*100)+'%':'0%';
+  }
+  function renderQ(){
+    qGrid.innerHTML='';
+    quiz.filter(q=>activeF==='all'||q.g===activeF||(activeF==='wrong'&&(q.id in qState)&&qState[q.id]!==q.a)).forEach(q=>{
+      const c=document.createElement('div'); c.className='q-card';
+      c.innerHTML=`<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+q.id:'Q'+q.id}</span></div><div class="q-text">${q.q}</div>`;
+      const opts=document.createElement('div'); opts.className='q-opts';
+      const ans=document.createElement('div'); ans.className='q-ans'+((q.id in qState)?' show':'');
+      ans.innerHTML=`<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}`;
+      q.o.forEach((txt,idx)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='q-opt'; b.textContent=`${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){b.disabled=true;if(idx===q.a)b.classList.add('correct');else if(idx===qState[q.id])b.classList.add('wrong');}
+        b.addEventListener('click',()=>{
+          if(q.id in qState)return; qState[q.id]=idx; lsS('bhel_ch4_mcq_state',qState);
+          Array.from(opts.children).forEach((el,i)=>{el.disabled=true;if(i===q.a)el.classList.add('correct');else if(i===idx)el.classList.add('wrong');});
+          ans.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      c.appendChild(opts); c.appendChild(ans); qGrid.appendChild(c);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(ch=>ch.addEventListener('click',()=>{
+    activeF=ch.dataset.qf; document.querySelectorAll('.quiz-chip').forEach(x=>x.classList.toggle('active',x===ch)); renderQ();
+  }));
+  document.getElementById('qReset').addEventListener('click',()=>{qState={};lsS('bhel_ch4_mcq_state',{});renderQ()});
+  renderQ();
+
+  // Checklist (14 items)
+  const chkItems = [
+    'OS functions, kernel & boot sequence','User/kernel mode, system call & timer interrupt',
+    'Batch, multiprogramming, time-sharing, RTOS, distributed','Concurrency vs parallelism (1-core vs multi-core)',
+    'PCB, 5-state diagram & fork() (2ⁿ / 2ⁿ−1)','Threads shared vs private & 3 mapping models',
+    'CPU scheduling Gantt (Ex 4.2–4.6) & RR efficiency','Race condition, Peterson\'s & semaphores (P/V)',
+    'Producer–Consumer deadlock & Dining Philosophers','4 Coffman conditions, RAG & Banker\'s (Ex 4.8–4.9)',
+    'First/Best/Worst/Next fit & fragmentation','Paging, TLB EAT & Multilevel PT (Ex 4.11–4.14)',
+    'Segmentation base/limit & Belady\'s anomaly (Ex 4.17–18)','UNIX inode (Ex 4.19), Disk (Ex 4.20) & RAID 0/1/5/6'
+  ];
+  let chkS=lsG('bhel_ch4_checklist',[]);
+  const chkUl=document.getElementById('checklist');
+  function updChk(){
+    const done=chkS.filter(Boolean).length;
+    chkCount.textContent=`${done} / ${chkItems.length} mastered`;
+    chkFill.style.width=(done/chkItems.length*100)+'%';
+  }
+  chkItems.forEach((t,i)=>{
+    const li=document.createElement('li'); if(chkS[i])li.classList.add('done');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c4'+i; cb.checked=!!chkS[i];
+    const lb=document.createElement('label'); lb.htmlFor='c4'+i; lb.textContent=t;
+    cb.addEventListener('change',()=>{chkS[i]=cb.checked;li.classList.toggle('done',cb.checked);lsS('bhel_ch4_checklist',chkS);updChk()});
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+  updChk();
+
+  // TOC, Search, Copy, Progress
+  const chapters=Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks=[];
+  function fillToc(el){
+    chapters.forEach(ch=>{
+      const a=document.createElement('a'); a.href='#'+ch.id;
+      const num=ch.dataset.num, title=ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML=`<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click',()=>{ch.open=true;const m=document.querySelector('.mobile-toc details');if(m&&window.innerWidth<=780)m.open=false;});
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(tocDesktop); fillToc(tocMobile);
+
+  document.querySelectorAll('pre').forEach(pre=>{
+    const code=pre.querySelector('code'); if(!code)return;
+    const b=document.createElement('button'); b.className='copy-btn'; b.type='button'; b.textContent='Copy';
+    b.addEventListener('click',()=>{
+      const ta=document.createElement('textarea'); ta.value=code.textContent; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');b.textContent='Copied!'}catch(e){b.textContent='Select'}
+      document.body.removeChild(ta); setTimeout(()=>b.textContent='Copy',1200);
+    });
+    pre.appendChild(b);
+  });
+
+  chapters.forEach(c=>c.dataset.search=c.textContent.toLowerCase());
+  function runSearch(){
+    const q=search.value.trim().toLowerCase();
+    searchClear.style.display=q?'block':'none'; let shown=0;
+    chapters.forEach(c=>{const m=!q||c.dataset.search.includes(q);c.style.display=m?'':'none';if(m){shown++;if(q)c.open=true;}});
+    searchMeta.style.display=q?'inline':'none'; searchMeta.textContent=`${shown}/${chapters.length}`;
+    noResults.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',runSearch);
+  searchClear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+  expandAll.addEventListener('click',()=>chapters.forEach(c=>c.open=true));
+  collapseAll.addEventListener('click',()=>chapters.forEach(c=>c.open=false));
+  printBtn.addEventListener('click',()=>{chapters.forEach(c=>c.open=true);window.print()});
+
+  function updP(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%'; readPct.textContent=pct+'%';
+  }
+  window.addEventListener('scroll',updP,{passive:true}); window.addEventListener('resize',updP); updP();
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=chapters.indexOf(e.target);tocLinks.forEach((a,j)=>a.classList.toggle('active',j===i||j===i+chapters.length));}
+  }),{rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

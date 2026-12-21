@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Computer Graphics — Chapter 10 Complete Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL_Master_Notes_All_10_Chapters.html
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#f8faff;
+  --ink:#17233c;
+  --muted:#66728a;
+  --line:#dfe5f0;
+  --navy:#101a33;
+  --blue:#4263eb;
+  --cyan:#25a6b8;
+  --coral:#e76f51;
+  --green:#23856d;
+  --gold:#a86b16;
+  --code:#111b31;
+  --codeink:#e5efff;
+  --quote:#eef4ff;
+  --tablehead:#eaf0ff;
+  --shadow:0 12px 32px rgba(21,37,71,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;
+  --panel:#151f34;
+  --panel2:#1a2740;
+  --ink:#edf2ff;
+  --muted:#a7b3ca;
+  --line:#2c3a56;
+  --navy:#080f1e;
+  --blue:#91a6ff;
+  --cyan:#62d1dc;
+  --coral:#ff9a7d;
+  --green:#67c8a9;
+  --gold:#f1bd68;
+  --code:#080f1e;
+  --codeink:#e5efff;
+  --quote:#1b2a46;
+  --tablehead:#202f4e;
+  --shadow:0 12px 32px rgba(0,0,0,.24);
+}
+
+/* =====================================================================
+   BASE & TYPOGRAPHY
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.89em;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+  color:var(--blue);
+}
+pre{
+  position:relative;
+  background:var(--code);
+  color:var(--codeink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px 18px;
+  overflow-x:auto;
+  font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  margin:12px 0 16px;
+  white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:8px;right:8px;
+  background:#223354;color:#e5efff;border:1px solid #3c5482;
+  border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+
+/* =====================================================================
+   PROGRESS BAR & STICKY TOPBAR
+   ===================================================================== */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;
+  background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:42px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:14px;
+  display:grid;place-items:center;letter-spacing:-.02em;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:8px 54px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-wrap input:focus{border-color:#62d1dc;box-shadow:0 0 0 3px rgba(98,209,220,.2)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* =====================================================================
+   2-COLUMN LAYOUT & SIDEBAR
+   ===================================================================== */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:272px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:5.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:34px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1000px}
+
+/* =====================================================================
+   HERO BANNER
+   ===================================================================== */
+.hero{
+  background:linear-gradient(125deg,#101a33 0%,#1d3461 54%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"CG";position:absolute;right:24px;bottom:-44px;font-size:180px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.1;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);border-radius:999px;color:#edf6ff;
+}
+
+/* =====================================================================
+   CHAPTER CARDS
+   ===================================================================== */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:15px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:16px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:10px 24px 24px}
+.chapter-body h3{font-size:17.5px;margin:20px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:5px}
+.chapter-body h3:first-child{margin-top:8px}
+.chapter-body h4{font-size:14.5px;margin:14px 0 6px;color:var(--blue)}
+.chapter-body p{margin:8px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* =====================================================================
+   SEMANTIC CALLOUT BOXES
+   ===================================================================== */
+.def-box,.analogy-box,.formula-box,.example-box,.trap-box{
+  margin:13px 0;padding:12px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.analogy-box{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula-box{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.example-box{
+  border-left-color:#5f3dc4;background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.trap-box{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+:root[data-theme="dark"] .analogy-box{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .example-box{border-left-color:#b197fc}
+:root[data-theme="dark"] .trap-box{background:rgba(255,154,125,.11)}
+
+.box-lbl{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:5px;color:#fff;background:var(--blue);
+}
+.analogy-box .box-lbl{background:var(--gold)}
+.formula-box .box-lbl{background:var(--green)}
+.example-box .box-lbl{background:#5f3dc4}
+:root[data-theme="dark"] .example-box .box-lbl{background:#7950f2}
+.trap-box .box-lbl{background:var(--coral)}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* =====================================================================
+   TABLES & SVGs
+   ===================================================================== */
+.table-wrap{overflow-x:auto;margin:11px 0 16px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.svg-wrap{
+  margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);text-align:center;
+}
+.svg-wrap svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* =====================================================================
+   CALCULATORS
+   ===================================================================== */
+.calc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.calc-tab{
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+.calc-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.calc-panel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.calc-panel.active{display:block}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:10px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.calc-field input{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;overflow-x:auto;
+}
+
+/* =====================================================================
+   PRACTICE LAB (50 MCQs)
+   ===================================================================== */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;margin:8px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard span.hl{color:var(--blue)}.quiz-scoreboard span.ok{color:var(--green)}.quiz-scoreboard span.bad{color:var(--coral)}
+.quiz-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.q-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel);margin-bottom:11px}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;color:#fff;background:var(--blue)}
+.q-id.bonus{background:var(--gold)}
+.q-topic{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.q-text{font-weight:700;font-size:14px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.q-toggle{
+  margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--blue);
+  border-radius:7px;padding:4px 10px;font-size:11.8px;font-weight:700;
+}
+.explanation{
+  display:none;margin-top:9px;padding:11px 14px;border-radius:10px;
+  background:rgba(35,133,109,.08);border-left:4px solid var(--green);font-size:13px;line-height:1.58;
+}
+.explanation.show{display:block}
+.exp-wrong{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink);font-size:12.5px}
+
+/* Checklist */
+.chk-bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.chk-track{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.chk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:232px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}.hero::after{font-size:112px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}.chapter-body{padding:8px 14px 20px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:9.8pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.calc-tabs,.calc-grid,.quiz-controls,.q-toggle,.footer,.hero-tags,#sec-calcs{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 10px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:5px 0}
+  .def-box,.analogy-box,.formula-box,.example-box,.trap-box,.svg-wrap,.table-wrap,pre,.q-card{break-inside:avoid}
+  .explanation{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">CG</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 10 · Computer Graphics</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search Bresenham, Cohen-Sutherland, Z-buffer, LP…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand All</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse All</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐ Theme</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Chapter Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Chapter 10 · Computer Graphics</div>
+      <h1>Computer Graphics</h1>
+      <p>Raster vs vector displays, DDA/Bresenham/Midpoint rasterisation, polygon filling, 2D/3D homogeneous transformations, Cohen-Sutherland &amp; Liang-Barsky clipping, parallel &amp; perspective projections, Z-buffer/Warnock HSR, linear convex optimisation, shading/curves, 3 live calculators, and 50 detailed MCQs.</p>
+      <div class="hero-tags">
+        <span>12 sections</span>
+        <span>15 worked examples</span>
+        <span>8 SVG diagrams</span>
+        <span>3 live calculators</span>
+        <span>50 interactive MCQs</span>
+        <span>Print-friendly</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Chapter Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ol>
+            <li>Describe raster and vector displays, frame buffers and colour models;</li>
+            <li>Apply the DDA, Bresenham and midpoint algorithms for lines and circles;</li>
+            <li>Explain polygon filling and inside-outside tests;</li>
+            <li>Perform 2-D and 3-D transformations with homogeneous coordinates;</li>
+            <li>Clip lines and polygons and map windows to viewports;</li>
+            <li>Explain the specification of a 3-D view, parallel and perspective projections and vanishing points;</li>
+            <li>Compare image-precision and object-precision visible-surface methods, including the z-buffer and area-subdivision algorithms;</li>
+            <li>Formulate simple optimisation problems with linear costs over convex domains.</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- 10.1 INTRODUCTION, DISPLAYS & COLOUR MODELS -->
+      <details class="chapter" id="sec-10-1" data-num="10.1" open>
+        <summary><span class="ch-badge">10.1</span> Introduction, Display Systems &amp; Colour Models</summary>
+        <div class="chapter-body">
+          <div class="def-box">
+            <span class="box-lbl">Simple Definition</span>
+            <p>Screen par har image chhote-chhote coloured dots ka grid hoti hai jinhe <strong>pixels</strong> (picture elements) kehte hain. Computer graphics 3 kaam karta hai: shapes ko mathematically describe karna, unhe transform/project karna, aur final pixels mein convert karna (<strong>rasterisation</strong>, filling, hidden-surface removal, shading).</p>
+          </div>
+          <div class="analogy-box">
+            <span class="box-lbl">Real-Life Analogy — Taking a Photograph</span>
+            <p>Table par objects set karna = <strong>Modelling</strong> · Camera ki position &amp; direction = <strong>Viewing Transformation</strong> · Lens ka 3D scene ko 2D banana = <strong>Projection</strong> · Viewfinder ke bahar ka hissa kaatna = <strong>Clipping</strong> · Paas wale object ka door wale ko chhupana = <strong>Hidden-Surface Removal</strong> · Camera sensor ka grid = <strong>Frame Buffer</strong>.</p>
+          </div>
+
+          <h3>10.1.1 Raster-Scan vs. Random-Scan (Vector) Displays</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>Raster-Scan (CRT, LCD, LED)</th><th>Random-Scan (Vector)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>How it draws</strong></td><td>Row-by-row top to bottom; intensity stored in <strong>frame buffer</strong></td><td>Beam directly draws lines from a <strong>display list</strong> of commands</td></tr>
+                <tr><td><strong>Strengths</strong></td><td>Filled, shaded, realistic images</td><td>Smooth, crisp lines (no jaggies)</td></tr>
+                <tr><td><strong>Weakness</strong></td><td>Staircase effect = <strong>aliasing ("jaggies")</strong> → fixed by anti-aliasing (supersampling)</td><td>Filled areas are difficult</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Key Display Terms:</strong> <em>Resolution</em> (e.g., <code>1920×1080</code>) · <em>Aspect Ratio</em> (width : height) · <em>Refresh Rate</em> (Hz) · <em>Interlaced Scanning</em> (odd aur even scan lines alternate refresh hoti hain).</p>
+
+          <div class="formula-box">
+            <span class="box-lbl">Key Formulas — Frame Buffer &amp; Pixel Time</span>
+            <ul>
+              <li><code>Frame Buffer Size = (Pixels × bpp) / 8 bytes</code></li>
+              <li><code>Simultaneous Colours = 2<sup>bpp</sup></code></li>
+              <li><code>Time per Pixel = 1 / (Refresh Rate × Pixels)</code></li>
+            </ul>
+          </div>
+
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 10.1 &amp; 10.2</span>
+            <p><strong>Ex 10.1 (1024×768, 24 bpp):</strong> <code>1024 × 768 × 3 bytes = 2,359,296 bytes = </code><strong><code>2.25 MB</code></strong> · Colours = <code>2²⁴ ≈ </code><strong><code>16.7 million</code></strong>.<br>
+            <strong>Ex 10.2 (640×480 at 60 Hz):</strong> <code>640 × 480 × 60 = 18,432,000 pixels/s</code> ⇒ <code>1 / 18,432,000 ≈ </code><strong><code>54 ns / pixel</code></strong>.</p>
+          </div>
+
+          <h3>10.1.2 Colour Models</h3>
+          <p><strong>RGB (Additive — Monitors):</strong> Black <code>(0,0,0)</code>, White <code>(1,1,1)</code>. <strong>CMY / CMYK (Subtractive — Printers):</strong> <code>(C, M, Y) = (1, 1, 1) − (R, G, B)</code>, plus Black ink <code>K</code>. <strong>HSV:</strong> Hue, Saturation, Value (human-friendly). <strong>CLUT (Colour Lookup Table):</strong> 8-bit index ⇒ <strong>256 simultaneous colours</strong> chosen from millions.</p>
+
+          <!-- SVG 1: Graphics Pipeline + Raster vs Vector -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphics Pipeline and Raster vs Vector">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="370" y="16" fill="var(--blue)">Graphics Pipeline (3D Scene → Screen Pixels)</text>
+                <rect x="14" y="28" width="96" height="34" rx="7" fill="var(--quote)" stroke="var(--blue)"/><text x="62" y="49" fill="var(--blue)">Modelling</text>
+                <rect x="130" y="28" width="96" height="34" rx="7" fill="var(--quote)" stroke="var(--cyan)"/><text x="178" y="49" fill="var(--cyan)">Viewing</text>
+                <rect x="246" y="28" width="96" height="34" rx="7" fill="var(--quote)" stroke="var(--blue)"/><text x="294" y="49" fill="var(--blue)">Projection</text>
+                <rect x="362" y="28" width="96" height="34" rx="7" fill="var(--panel)" stroke="var(--coral)"/><text x="410" y="49" fill="var(--coral)">Clipping</text>
+                <rect x="478" y="28" width="110" height="34" rx="7" fill="var(--panel)" stroke="var(--gold)"/><text x="533" y="49" fill="var(--gold)">HSR / Shading</text>
+                <rect x="608" y="28" width="116" height="34" rx="7" fill="var(--green)"/><text x="666" y="49" fill="#fff">Frame Buffer</text>
+                <line x1="110" y1="45" x2="130" y2="45" stroke="var(--ink)"/><line x1="226" y1="45" x2="246" y2="45" stroke="var(--ink)"/><line x1="342" y1="45" x2="362" y2="45" stroke="var(--ink)"/><line x1="458" y1="45" x2="478" y2="45" stroke="var(--ink)"/><line x1="588" y1="45" x2="608" y2="45" stroke="var(--ink)"/>
+
+                <rect x="60" y="82" width="280" height="52" rx="8" fill="var(--panel)" stroke="var(--blue)"/>
+                <text x="200" y="102" fill="var(--blue)">Raster Scan (Row-by-row grid)</text>
+                <text x="200" y="120" font-size="9.5" fill="var(--muted)">Frame buffer · Realistic fills · Aliasing (jaggies)</text>
+                <rect x="400" y="82" width="280" height="52" rx="8" fill="var(--panel)" stroke="var(--green)"/>
+                <text x="540" y="102" fill="var(--green)">Random / Vector Scan (Display list)</text>
+                <text x="540" y="120" font-size="9.5" fill="var(--muted)">Smooth lines · No jaggies · Hard to fill</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 1 — Graphics Pipeline &amp; Raster vs. Vector Display Comparison.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.2 SCAN CONVERSION -->
+      <details class="chapter" id="sec-10-2" data-num="10.2" open>
+        <summary><span class="ch-badge">10.2</span> Scan Conversion — DDA, Bresenham &amp; Midpoint Circle</summary>
+        <div class="chapter-body">
+          <h3>10.2.1 DDA Line Algorithm</h3>
+          <p><code>steps = max(|Δx|, |Δy|)</code>, <code>x_inc = Δx/steps</code>, <code>y_inc = Δy/steps</code>; har step par round karo. Drawback: <strong>floating-point arithmetic + rounding</strong> slow hai aur error accumulate hota hai.</p>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 10.3 — DDA (0,0) to (6,3)</span>
+            <p><code>steps = 6</code>, <code>x_inc = 1</code>, <code>y_inc = 0.5</code>. Exact y: <code>0, 0.5, 1, 1.5, 2, 2.5, 3</code> → rounding 0.5 up gives: <strong><code>(0,0), (1,1), (2,1), (3,2), (4,2), (5,3), (6,3)</code></strong>.</p>
+          </div>
+
+          <h3>10.2.2 Bresenham's Line Algorithm (0 &lt; m &lt; 1)</h3>
+          <div class="formula-box">
+            <span class="box-lbl">Bresenham Integer-Only Rules</span>
+            <ul>
+              <li>Initial decision parameter: <strong><code>p₀ = 2Δy − Δx</code></strong></li>
+              <li>If <code>p<sub>k</sub> &lt; 0</code>: next pixel <code>(x<sub>k</sub>+1, y<sub>k</sub>)</code>, <code>p<sub>k+1</sub> = p<sub>k</sub> + 2Δy</code></li>
+              <li>Else (<code>p<sub>k</sub> ≥ 0</code>): next pixel <code>(x<sub>k</sub>+1, y<sub>k</sub>+1)</code>, <code>p<sub>k+1</sub> = p<sub>k</sub> + 2Δy − 2Δx</code></li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 10.4 — Bresenham (20,10) to (30,18)</span>
+            <p><code>Δx = 10, Δy = 8</code> ⇒ <code>2Δy = 16</code>, <code>2Δy − 2Δx = −4</code>, <code>p₀ = 16 − 10 = 6</code>.</p>
+            <div class="table-wrap" style="margin:6px 0">
+              <table>
+                <thead><tr><th>k</th><th class="num">p_k</th><th>Next Pixel</th><th>k</th><th class="num">p_k</th><th>Next Pixel</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td class="num">6</td><td>(21, 11)</td><td>5</td><td class="num">6</td><td>(26, 15)</td></tr>
+                  <tr><td>1</td><td class="num">2</td><td>(22, 12)</td><td>6</td><td class="num">2</td><td>(27, 16)</td></tr>
+                  <tr><td>2</td><td class="num">−2</td><td>(23, 12)</td><td>7</td><td class="num">−2</td><td>(28, 16)</td></tr>
+                  <tr><td>3</td><td class="num">14</td><td>(24, 13)</td><td>8</td><td class="num">14</td><td>(29, 17)</td></tr>
+                  <tr><td>4</td><td class="num">10</td><td>(25, 14)</td><td>9</td><td class="num">10</td><td>(30, 18)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3>10.2.3 Midpoint Circle Algorithm</h3>
+          <p><strong>8-way symmetry</strong>: <code>(±x, ±y)</code> &amp; <code>(±y, ±x)</code> — sirf 1 octant <code>(0, r)</code> se <code>x ≥ y</code> tak compute karo. <strong><code>p₀ = 1 − r</code></strong>. If <code>p &lt; 0</code> → <code>(x+1, y)</code>, <code>p += 2x + 3</code>; else → <code>(x+1, y−1)</code>, <code>p += 2(x − y) + 5</code>. <em>Ellipses</em> have only <strong>4-way symmetry</strong> (two regions).</p>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 10.5 — Midpoint Circle (r = 8)</span>
+            <p><code>p₀ = −7</code>, start <code>(0,8)</code> → pixels: <strong><code>(1,8), (2,8), (3,7), (4,7), (5,6), (6,5)</code></strong> with <code>p = −7, −4, 1, −6, 3, 2</code>.</p>
+          </div>
+
+          <!-- SVG 2: Bresenham & 8-way Circle Symmetry -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bresenham Line Grid and 8-Way Circle Symmetry">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="16" fill="var(--blue)">Bresenham Ex 10.4 (Integer Steps)</text>
+                <rect x="40" y="114" width="22" height="14" fill="var(--blue)"/><rect x="64" y="104" width="22" height="14" fill="var(--blue)"/>
+                <rect x="88" y="94" width="22" height="14" fill="var(--blue)"/><rect x="112" y="94" width="22" height="14" fill="var(--cyan)"/>
+                <rect x="136" y="84" width="22" height="14" fill="var(--blue)"/><rect x="160" y="74" width="22" height="14" fill="var(--blue)"/>
+                <rect x="184" y="64" width="22" height="14" fill="var(--blue)"/><rect x="208" y="54" width="22" height="14" fill="var(--blue)"/>
+                <rect x="232" y="54" width="22" height="14" fill="var(--cyan)"/><rect x="256" y="44" width="22" height="14" fill="var(--blue)"/>
+                <rect x="280" y="34" width="22" height="14" fill="var(--green)"/>
+                <text x="175" y="144" font-size="9.5" fill="var(--muted)">(20,10) → (30,18) · Cyan = p &lt; 0 (y unchanged)</text>
+
+                <text x="530" y="16" fill="var(--green)">8-Way Circle Symmetry</text>
+                <circle cx="530" cy="84" r="54" fill="none" stroke="var(--green)" stroke-width="2"/>
+                <line x1="466" y1="84" x2="594" y2="84" stroke="var(--muted)" stroke-dasharray="3 2"/>
+                <line x1="530" y1="22" x2="530" y2="146" stroke="var(--muted)" stroke-dasharray="3 2"/>
+                <line x1="485" y1="39" x2="575" y2="129" stroke="var(--muted)" stroke-dasharray="3 2"/>
+                <line x1="485" y1="129" x2="575" y2="39" stroke="var(--muted)" stroke-dasharray="3 2"/>
+                <text x="556" y="46" font-size="9" fill="var(--blue)">(x,y)</text>
+                <text x="576" y="68" font-size="9" fill="var(--cyan)">(y,x)</text>
+                <text x="504" y="46" font-size="9" fill="var(--muted)">(−x,y)</text>
+                <text x="556" y="128" font-size="9" fill="var(--muted)">(x,−y)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 2 — Bresenham pixel steps (Ex 10.4) &amp; 8-way circle octant symmetry.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.3 FILLING -->
+      <details class="chapter" id="sec-10-3" data-num="10.3" open>
+        <summary><span class="ch-badge">10.3</span> Polygon Filling &amp; Inside-Outside Tests</summary>
+        <div class="chapter-body">
+          <p><strong>Inside-Outside Tests:</strong> <em>Odd-Even Rule</em> (ray to ∞, odd crossings = inside) vs <em>Non-Zero Winding Number</em> (signed crossings; differs on self-intersecting polygons). <strong>Scan-Line Fill:</strong> Edge Table (ET) + Active Edge Table (AET), sort x-intersections, fill pairs.</p>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 10.6 — Triangle (2,1), (8,1), (5,7) at y = 4</span>
+            <p>Left edge <code>(2,1)→(5,7)</code> at <code>y=4</code>: <code>x = 2 + 3×(3/6) = 3.5</code> · Right edge <code>(8,1)→(5,7)</code>: <code>x = 6.5</code> ⇒ Filled pixels: <strong><code>4, 5, 6</code></strong>.</p>
+          </div>
+          <p><strong>Seed Fill:</strong> <em>Boundary Fill</em> (stops at boundary colour) vs <em>Flood Fill</em> (replaces old interior colour). 4-connected vs 8-connected (<strong>8-connected can leak through diagonal gaps!</strong>).</p>
+          <!-- SVG 3: 4-connected vs 8-connected -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-connected vs 8-connected neighbourhoods">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="18" fill="var(--blue)">4-Connected (N, S, E, W)</text>
+                <rect x="163" y="28" width="24" height="24" fill="var(--cyan)"/><rect x="163" y="54" width="24" height="24" fill="var(--blue)"/>
+                <rect x="163" y="80" width="24" height="24" fill="var(--cyan)"/><rect x="137" y="54" width="24" height="24" fill="var(--cyan)"/><rect x="189" y="54" width="24" height="24" fill="var(--cyan)"/>
+
+                <text x="505" y="18" fill="var(--coral)">8-Connected (Includes Diagonals — Can Leak!)</text>
+                <rect x="467" y="28" width="24" height="24" fill="var(--coral)"/><rect x="493" y="28" width="24" height="24" fill="var(--cyan)"/><rect x="519" y="28" width="24" height="24" fill="var(--coral)"/>
+                <rect x="467" y="54" width="24" height="24" fill="var(--cyan)"/><rect x="493" y="54" width="24" height="24" fill="var(--blue)"/><rect x="519" y="54" width="24" height="24" fill="var(--cyan)"/>
+                <rect x="467" y="80" width="24" height="24" fill="var(--coral)"/><rect x="493" y="80" width="24" height="24" fill="var(--cyan)"/><rect x="519" y="80" width="24" height="24" fill="var(--coral)"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 3 — 4-connected vs. 8-connected seed-fill neighbourhoods.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.4 TRANSFORMATIONS -->
+      <details class="chapter" id="sec-10-4" data-num="10.4" open>
+        <summary><span class="ch-badge">10.4</span> 2D &amp; 3D Transformations (Homogeneous Coordinates)</summary>
+        <div class="chapter-body">
+          <div class="formula-box">
+            <span class="box-lbl">2D Basic &amp; 3×3 Homogeneous Matrices</span>
+            <ul>
+              <li><strong>Translation:</strong> <code>x'=x+t_x, y'=y+t_y</code> · <strong>Scaling:</strong> <code>x'=s_x x, y'=s_y y</code></li>
+              <li><strong>Rotation (anticlockwise):</strong> <code>x' = x cosθ − y sinθ</code>, <code>y' = x sinθ + y cosθ</code></li>
+              <li><strong>Reflections:</strong> x-axis <code>(x,−y)</code> · y-axis <code>(−x,y)</code> · <code>y=x → (y,x)</code> · <code>y=−x → (−y,−x)</code></li>
+              <li><strong>x-Shear:</strong> <code>x' = x + sh_x·y, y' = y</code> · <strong>Pivot Transform:</strong> <code>M = T(x_f,y_f) R(θ) T(−x_f,−y_f)</code></li>
+              <li><strong>3D:</strong> <code>(x, y, z, 1)</code> → <strong>4×4 matrices</strong> (z-axis rotation = 2D rotation, z unchanged).</li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 10.7 &amp; 10.8</span>
+            <p><strong>Ex 10.7 (Rotate (5,2) by 90° CCW about (2,2)):</strong> Translate <code>(−2,−2)</code> → <code>(3,0)</code> → Rotate 90° → <code>(0,3)</code> → Translate back <code>(+2,+2)</code> ⇒ <strong><code>(2, 5)</code></strong>.<br>
+            <strong>Ex 10.8 (Non-commutativity on (1,0), R 90°, T(1,0)):</strong> R then T = <code>(0,1) → </code><strong><code>(1,1)</code></strong> · T then R = <code>(2,0) → </code><strong><code>(0,2)</code></strong>.</p>
+          </div>
+          <!-- SVG 4: Pivot Rotation Ex 10.7 -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example 10.7 Pivot Rotation Steps">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="16" y="34" width="124" height="44" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="78" y="53" fill="var(--blue)">Start (5, 2)</text><text x="78" y="69" font-size="9.5" fill="var(--muted)">Pivot (2, 2)</text>
+                <rect x="176" y="34" width="124" height="44" rx="8" fill="var(--panel)" stroke="var(--cyan)"/><text x="238" y="53" fill="var(--cyan)">T(−2, −2)</text><text x="238" y="69" font-size="9.5" fill="var(--ink)">→ (3, 0)</text>
+                <rect x="336" y="34" width="124" height="44" rx="8" fill="var(--panel)" stroke="var(--gold)"/><text x="398" y="53" fill="var(--gold)">R(90° CCW)</text><text x="398" y="69" font-size="9.5" fill="var(--ink)">→ (0, 3)</text>
+                <rect x="496" y="34" width="128" height="44" rx="8" fill="var(--green)"/><text x="560" y="53" fill="#fff">T(+2, +2)</text><text x="560" y="69" font-size="9.5" fill="#eafaf4">Result (2, 5) ✓</text>
+                <line x1="140" y1="56" x2="176" y2="56" stroke="var(--ink)" stroke-width="1.8"/><line x1="300" y1="56" x2="336" y2="56" stroke="var(--ink)" stroke-width="1.8"/><line x1="460" y1="56" x2="496" y2="56" stroke="var(--ink)" stroke-width="1.8"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 4 — 3-step Pivot Rotation (Example 10.7).</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.5 VIEWING & CLIPPING -->
+      <details class="chapter" id="sec-10-5" data-num="10.5" open>
+        <summary><span class="ch-badge">10.5</span> Viewing &amp; Clipping (Cohen-Sutherland, Liang-Barsky)</summary>
+        <div class="chapter-body">
+          <p><strong>Window-to-Viewport:</strong> <code>s_x = (x_vmax − x_vmin)/(x_wmax − x_wmin)</code>, <code>x_v = x_vmin + (x_w − x_wmin)s_x</code>. <strong>Cohen-Sutherland:</strong> 4-bit <strong>TBRL</strong> outcode, 9 regions, window=<code>0000</code>. Both <code>0000</code> = trivial accept; <code>AND ≠ 0</code> = trivial reject. <strong>Liang-Barsky:</strong> parametric <code>t ∈ [0,1]</code> (fewer intersections); <strong>Cyrus-Beck</strong> (any convex polygon). <strong>Polygon Clipping:</strong> <em>Sutherland-Hodgman</em> (convex windows) vs <em>Weiler-Atherton</em> (concave polygons).</p>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 10.9, 10.10 &amp; 10.11</span>
+            <p><strong>Ex 10.9 (Viewport):</strong> W<code>(0,0)–(100,100)</code>, V<code>(0,0)–(200,400)</code>, pt <code>(50,25)</code> → <code>s_x=2, s_y=4</code> ⇒ <strong><code>(100, 100)</code></strong>.<br>
+            <strong>Ex 10.10 (Outcode):</strong> W <code>x∈[10,50], y∈[10,40]</code>, pt <code>(60,5)</code> → Bottom &amp; Right ⇒ <strong><code>0110</code></strong>.<br>
+            <strong>Ex 10.11 (Liang-Barsky):</strong> <code>(−5,5)→(15,5)</code> vs <code>[0,10]×[0,10]</code> → <code>t_enter=5/20=0.25</code>, <code>t_exit=15/20=0.75</code> ⇒ <strong><code>(0,5) to (10,5)</code></strong>.</p>
+          </div>
+          <!-- SVG 5: Cohen-Sutherland 9-region TBRL -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cohen-Sutherland 9-region TBRL grid">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="195" y="16" fill="var(--blue)">Cohen-Sutherland 9 Regions (TBRL)</text>
+                <rect x="60" y="26" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="105" y="47" fill="var(--muted)">1001</text>
+                <rect x="150" y="26" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="195" y="47" fill="var(--muted)">1000</text>
+                <rect x="240" y="26" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="285" y="47" fill="var(--muted)">1010</text>
+                <rect x="60" y="60" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="105" y="81" fill="var(--muted)">0001</text>
+                <rect x="150" y="60" width="90" height="34" fill="var(--quote)" stroke="var(--green)" stroke-width="2"/><text x="195" y="81" fill="var(--green)">0000 (Win)</text>
+                <rect x="240" y="60" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="285" y="81" fill="var(--muted)">0010</text>
+                <rect x="60" y="94" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="105" y="115" fill="var(--muted)">0101</text>
+                <rect x="150" y="94" width="90" height="34" fill="var(--panel)" stroke="var(--line)"/><text x="195" y="115" fill="var(--muted)">0100</text>
+                <rect x="240" y="94" width="90" height="34" fill="rgba(231,111,81,.16)" stroke="var(--coral)"/><text x="285" y="115" fill="var(--coral)">0110 (Ex 10.10)</text>
+
+                <text x="515" y="16" fill="var(--cyan)">Window → Viewport</text>
+                <rect x="385" y="42" width="90" height="66" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="430" y="79" fill="var(--blue)">World Win</text>
+                <line x1="475" y1="75" x2="535" y2="75" stroke="var(--cyan)" stroke-width="2"/><text x="505" y="66" font-size="9.5" fill="var(--cyan)">s_x, s_y</text>
+                <rect x="538" y="34" width="110" height="82" rx="6" fill="var(--panel)" stroke="var(--green)" stroke-width="1.8"/><text x="593" y="79" fill="var(--green)">Viewport</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 5 — Cohen-Sutherland 9-Region Outcode Grid (Figure 10.1) &amp; Window-to-Viewport Mapping.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.6 3D VIEWING & PROJECTIONS -->
+      <details class="chapter" id="sec-10-6" data-num="10.6" open>
+        <summary><span class="ch-badge">10.6</span> 3D Viewing, Projections &amp; Vanishing Points</summary>
+        <div class="chapter-body">
+          <p><strong>3D View:</strong> VRP, VPN, VUP, near/far planes (box = parallel; frustum = perspective). <strong>Pipeline:</strong> Modelling → World → Viewing → Projection → NDC → Device.</p>
+          <p><strong>Parallel Projection (COP at ∞):</strong> Preserves parallel lines (engineering drawings). <em>Orthographic</em> (multiview, axonometric/isometric 120° equal foreshortening) &amp; <em>Oblique</em> (<strong>Cavalier</strong> = full depth; <strong>Cabinet</strong> = half depth). <strong>Perspective (COP at eye):</strong> Foreshortening; <code>x_p = x·d/z, y_p = y·d/z</code>. <strong>Vanishing Points:</strong> 1-, 2-, 3-point = # principal axes cut; lines parallel to projection plane have <strong>no vanishing point</strong>.</p>
+          <div class="example-box"><span class="box-lbl">Worked Example 10.12</span><p>Project <code>(6, 4, 12)</code> onto <code>z = 3</code> (COP at origin): <code>x_p = 6×3/12 = 1.5</code>, <code>y_p = 4×3/12 = 1</code> ⇒ <strong><code>(1.5, 1)</code></strong>.</p></div>
+          <!-- SVG 6: Planar Projections Tree -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 10.2 Planar Projections Taxonomy">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="260" y="8" width="160" height="28" rx="7" fill="var(--blue)"/><text x="340" y="26" fill="#fff">Planar Projections</text>
+                <line x1="300" y1="36" x2="180" y2="54" stroke="var(--ink)"/><line x1="380" y1="36" x2="500" y2="54" stroke="var(--ink)"/>
+                <rect x="115" y="54" width="130" height="26" rx="6" fill="var(--quote)" stroke="var(--cyan)"/><text x="180" y="71" fill="var(--cyan)">Parallel (COP ∞)</text>
+                <rect x="435" y="54" width="130" height="26" rx="6" fill="var(--quote)" stroke="var(--coral)"/><text x="500" y="71" fill="var(--coral)">Perspective (Eye)</text>
+                <line x1="150" y1="80" x2="95" y2="98" stroke="var(--ink)"/><line x1="210" y1="80" x2="265" y2="98" stroke="var(--ink)"/><line x1="500" y1="80" x2="500" y2="98" stroke="var(--ink)"/>
+                <rect x="20" y="98" width="150" height="24" rx="5" fill="var(--panel)" stroke="var(--blue)"/><text x="95" y="114" font-size="9.5" fill="var(--ink)">Orthographic (Isometric)</text>
+                <rect x="190" y="98" width="155" height="24" rx="5" fill="var(--panel)" stroke="var(--blue)"/><text x="267" y="114" font-size="9.5" fill="var(--ink)">Oblique (Cavalier/Cabinet)</text>
+                <rect x="415" y="98" width="170" height="24" rx="5" fill="var(--panel)" stroke="var(--coral)"/><text x="500" y="114" font-size="9.5" fill="var(--coral)">1-, 2-, 3-Point Vanishing</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 6 (Figure 10.2) — Classification of Planar Projections.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.7 VISIBLE-SURFACE DETECTION -->
+      <details class="chapter" id="sec-10-7" data-num="10.7" open>
+        <summary><span class="ch-badge">10.7</span> Visible-Surface Detection (Z-Buffer, Back-Face, Warnock)</summary>
+        <div class="chapter-body">
+          <p><strong>Object-Precision (Object-Space, O(n²)):</strong> Back-face detection (<code>N·V &gt; 0</code> removes ~50% polygons), Roberts, BSP trees. <strong>Image-Precision (Image-Space, O(n·pixels)):</strong> <strong>Z-buffer</strong> (Catmull, 1974; incremental <code>Δz = −A/C</code>; A-buffer for transparency), Scan-line, Ray-casting/tracing, <strong>Warnock's Area-Subdivision</strong> (4 quadrants). <strong>Painter's Algorithm:</strong> sorts polygons far-to-near.</p>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 10.13 &amp; 10.14</span>
+            <p><strong>Ex 10.13 (Z-buffer):</strong> bg <code>1.0</code> → A(red, 0.6) replaces bg → B(blue, 0.4) replaces A → C(green, 0.5) rejected ⇒ <strong><code>Blue</code></strong>.<br>
+            <strong>Ex 10.14 (Z-buffer memory):</strong> <code>1024 × 1024 × 4 bytes = </code><strong><code>4 MB</code></strong>.</p>
+          </div>
+          <!-- SVG 7: Z-buffer & Warnock -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Z-buffer and Warnock quadrant subdivision">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="16" fill="var(--blue)">Z-Buffer Comparison (Ex 10.13)</text>
+                <rect x="25" y="28" width="66" height="32" rx="6" fill="var(--panel)" stroke="var(--muted)"/><text x="58" y="48" fill="var(--muted)">bg 1.0</text>
+                <rect x="103" y="28" width="66" height="32" rx="6" fill="rgba(231,111,81,.2)" stroke="var(--coral)"/><text x="136" y="48" fill="var(--coral)">A 0.6</text>
+                <rect x="181" y="28" width="66" height="32" rx="6" fill="var(--blue)"/><text x="214" y="48" fill="#fff">B 0.4 ✓</text>
+                <rect x="259" y="28" width="66" height="32" rx="6" fill="var(--panel2)" stroke="var(--green)" stroke-dasharray="3 2"/><text x="292" y="48" fill="var(--muted)">C 0.5 ✕</text>
+                <text x="175" y="84" font-size="9.5" fill="var(--blue)">Nearest depth (0.4) wins → Blue displayed</text>
+
+                <text x="515" y="16" fill="var(--green)">Warnock's Area Subdivision</text>
+                <rect x="460" y="26" width="110" height="72" fill="var(--panel)" stroke="var(--green)" stroke-width="1.8"/>
+                <line x1="515" y1="26" x2="515" y2="98" stroke="var(--green)"/><line x1="460" y1="62" x2="570" y2="62" stroke="var(--green)"/>
+                <line x1="542" y1="26" x2="542" y2="62" stroke="var(--coral)" stroke-dasharray="2 2"/><line x1="515" y1="44" x2="570" y2="44" stroke="var(--coral)" stroke-dasharray="2 2"/>
+                <text x="488" y="48" font-size="9" fill="var(--muted)">Q1</text><text x="488" y="84" font-size="9" fill="var(--muted)">Q3</text><text x="542" y="84" font-size="9" fill="var(--muted)">Q4</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 7 — Z-buffer depth test &amp; Warnock's recursive 4-quadrant subdivision.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.8 OPTIMISATION & 10.9 SHADING/CURVES -->
+      <details class="chapter" id="sec-10-8" data-num="10.8–10.9" open>
+        <summary><span class="ch-badge">10.8–10.9</span> Linear Convex Optimisation, Shading &amp; Curves</summary>
+        <div class="chapter-body">
+          <h3>10.8 Linear Costs over Convex Domains</h3>
+          <p><strong>Convex Set:</strong> Kisi bhi 2 points ko jodne wala line segment poora andar rahe (disc, triangle, half-plane = convex; L-shape, annulus/ring = non-convex). <strong>Key Theorems:</strong> (1) Convex function on convex domain ⇒ <strong>local min = global min</strong>. (2) Linear objective over bounded convex polygon ⇒ <strong>optimum lies at a vertex (corner point)</strong>. Methods: Graphical, <strong>Simplex (Dantzig)</strong>, Interior-point. Direct link to Liang-Barsky/Cyrus-Beck clipping interval <code>[t_enter, t_exit]</code>.</p>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 10.15 — Max Z = 3x + 2y s.t. x+y ≤ 4, x ≤ 3, x,y ≥ 0</span>
+            <p>Corner points: <code>(0,0) → 0</code> · <code>(3,0) → 9</code> · <strong><code>(3,1) → 11</code></strong> · <code>(0,4) → 8</code> ⇒ <strong>Max Z = 11 at (3, 1)</strong>.</p>
+          </div>
+          <!-- SVG 8: Convex vs Non-Convex + LP Plot -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convex vs Non-Convex and LP Feasible Region Ex 10.15">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="150" y="16" fill="var(--green)">Convex vs Non-Convex</text>
+                <polygon points="45,104 95,36 145,104" fill="var(--quote)" stroke="var(--green)" stroke-width="1.8"/><text x="95" y="120" font-size="9.5" fill="var(--green)">Triangle (Convex)</text>
+                <circle cx="225" cy="70" r="34" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.8"/><circle cx="225" cy="70" r="14" fill="var(--bg)" stroke="var(--coral)" stroke-width="1.6"/>
+                <text x="225" y="120" font-size="9.5" fill="var(--coral)">Annulus (Non-Convex)</text>
+
+                <text x="505" y="16" fill="var(--blue)">Ex 10.15 Feasible Region</text>
+                <line x1="390" y1="112" x2="620" y2="112" stroke="var(--ink)"/><line x1="390" y1="112" x2="390" y2="24" stroke="var(--ink)"/>
+                <polygon points="390,112 510,112 510,92 390,32" fill="rgba(66,99,235,.18)" stroke="var(--blue)" stroke-width="2"/>
+                <circle cx="510" cy="92" r="5" fill="var(--coral)"/><text x="562" y="90" fill="var(--coral)">(3,1) Max Z=11 ✓</text>
+                <text x="408" y="34" font-size="9" fill="var(--muted)">(0,4)</text><text x="510" y="126" font-size="9" fill="var(--muted)">(3,0)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 8 — Convex vs. Non-Convex shapes &amp; Example 10.15 LP Feasible Region.</div>
+          </div>
+
+          <h3>10.9 Shading and Curves</h3>
+          <p><strong>Shading:</strong> <em>Flat</em> (1 intensity/polygon) · <em>Gouraud</em> (interpolates vertex intensities) · <em>Phong</em> (interpolates normal vectors, best highlights). <strong>Phong Illumination:</strong> Ambient + Diffuse (<code>∝ cosθ</code>, Lambert's law) + Specular. <strong>Curves:</strong> <em>Bézier</em> (<code>n+1</code> control points ⇒ degree <code>n</code>, passes through endpoints, convex hull) · <em>B-splines</em> (<strong>local control</strong>).</p>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE CALCULATORS (3 LIVE TOOLS) -->
+      <details class="chapter" id="sec-calcs" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> 3 Live Offline Calculators</summary>
+        <div class="chapter-body">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-ct="fb" type="button">1. Frame Buffer &amp; RGB↔CMY</button>
+            <button class="calc-tab" data-ct="br" type="button">2. Bresenham &amp; Viewport</button>
+            <button class="calc-tab" data-ct="cs" type="button">3. Outcode, Persp &amp; Z-Buf</button>
+          </div>
+          <div class="calc-panel active" id="cp-fb">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Width</label><input id="fbW" type="number" value="1024"></div>
+              <div class="calc-field"><label>Height</label><input id="fbH" type="number" value="768"></div>
+              <div class="calc-field"><label>bpp</label><input id="fbB" type="number" value="24"></div>
+              <div class="calc-field"><label>Refresh (Hz)</label><input id="fbHz" type="number" value="60"></div>
+              <div class="calc-field"><label>RGB (0–1)</label><input id="fbRGB" type="text" value="0,1,0"></div>
+            </div>
+            <div class="calc-out" id="outFB"></div>
+          </div>
+          <div class="calc-panel" id="cp-br">
+            <div class="calc-grid">
+              <div class="calc-field"><label>x1,y1</label><input id="br1" type="text" value="20,10"></div>
+              <div class="calc-field"><label>x2,y2</label><input id="br2" type="text" value="30,18"></div>
+              <div class="calc-field"><label>Circle r</label><input id="mcR" type="number" value="8"></div>
+              <div class="calc-field"><label>Win W,H</label><input id="vpW" type="text" value="100,100"></div>
+              <div class="calc-field"><label>VP W,H</label><input id="vpV" type="text" value="200,400"></div>
+              <div class="calc-field"><label>Pt x,y</label><input id="vpP" type="text" value="50,25"></div>
+            </div>
+            <div class="calc-out" id="outBR"></div>
+          </div>
+          <div class="calc-panel" id="cp-cs">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Win xmin,xmax</label><input id="csX" type="text" value="10,50"></div>
+              <div class="calc-field"><label>Win ymin,ymax</label><input id="csY" type="text" value="10,40"></div>
+              <div class="calc-field"><label>Pt x,y</label><input id="csP" type="text" value="60,5"></div>
+              <div class="calc-field"><label>3D x,y,z,d</label><input id="pr3D" type="text" value="6,4,12,3"></div>
+              <div class="calc-field"><label>Z-Buf W,H,b</label><input id="zbIn" type="text" value="1024,1024,32"></div>
+            </div>
+            <div class="calc-out" id="outCS"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10.10 SUMMARY (40 POINTS) -->
+      <details class="chapter" id="sec-10-10" data-num="10.10" open>
+        <summary><span class="ch-badge">10.10</span> Complete 40-Point Rapid Summary</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="sum40"><thead><tr><th>#</th><th>Key Fact</th><th>#</th><th>Key Fact</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 10.12 EXAM HOTSPOTS & CHECKLIST -->
+      <details class="chapter" id="sec-10-12" data-num="10.12" open>
+        <summary><span class="ch-badge">10.12</span> Exam Hotspots (13 Topics) &amp; Mastery Checklist</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Display basics</td><td>Raster vs random scan; frame buffer = res × bpp; refresh rate; aspect ratio.</td></tr>
+                <tr><td>2</td><td>Line drawing</td><td>DDA (float) vs Bresenham (integers); p0 = 2Δy − Δx.</td></tr>
+                <tr><td>3</td><td>Circle drawing</td><td>Midpoint circle; 8-way symmetry; p0 = 1 − r.</td></tr>
+                <tr><td>4</td><td>Filling</td><td>Scan-line fill; boundary fill &amp; flood fill (4- vs 8-connected).</td></tr>
+                <tr><td>5</td><td>2D transforms</td><td>Translation, scaling, rotation, reflection, shear; 3×3 homogeneous; composite.</td></tr>
+                <tr><td>6</td><td>Rotation matrix</td><td>x'=x cosθ − y sinθ, y'=x sinθ + y cosθ (CCW about origin).</td></tr>
+                <tr><td>7</td><td>Viewing</td><td>Window-to-viewport mapping; normalisation.</td></tr>
+                <tr><td>8</td><td>Clipping</td><td>Cohen-Sutherland (4-bit TBRL), Liang-Barsky (parametric), Sutherland-Hodgman.</td></tr>
+                <tr><td>9</td><td>3D viewing</td><td>Parallel (orthographic, oblique) vs perspective; vanishing points; 4×4 matrices.</td></tr>
+                <tr><td>10</td><td>Visible surfaces</td><td>Back-face, Z-buffer, Painter's, Scan-line.</td></tr>
+                <tr><td>11</td><td>Optimisation</td><td>Linear costs over convex domains: optimum at a vertex (LP).</td></tr>
+                <tr><td>12</td><td>Shading</td><td>Flat, Gouraud (intensities), Phong (normals); ambient, diffuse, specular.</td></tr>
+                <tr><td>13</td><td>Curves</td><td>Bézier (endpoints, convex hull, degree n for n+1 pts); B-splines (local control).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Final Mastery Checklist (13 Auto-Saved Items)</h4>
+          <div class="chk-bar-row"><strong id="chkCount">0 / 13 mastered</strong><div class="chk-track"><div class="chk-fill" id="chkFill"></div></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+      <!-- 10.11 INTERACTIVE 50-QUESTION PRACTICE LAB -->
+      <details class="chapter" id="sec-10-11" data-num="10.11" open>
+        <summary><span class="ch-badge">10.11</span> Interactive 50-Question Practice Lab (32 Book + 18 Bonus BHEL)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div>Score: <span class="ok" id="qOk">0</span> / <span class="hl" id="qAtt">0</span> attempted &nbsp;|&nbsp; Accuracy: <span class="hl" id="qAcc">0%</span></div>
+            <div style="display:flex;gap:6px"><button class="quiz-btn" id="qShowAll" type="button">Show All Explanations</button><button class="quiz-btn" id="qReset" type="button">Reset Quiz</button></div>
+          </div>
+          <div class="quiz-controls">
+            <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+            <button class="quiz-chip" data-qf="book" type="button">Book MCQs (32)</button>
+            <button class="quiz-chip" data-qf="bonus" type="button">Bonus BHEL (18)</button>
+            <button class="quiz-chip" data-qf="unanswered" type="button">Unanswered</button>
+            <button class="quiz-chip" data-qf="wrong" type="button">Wrong</button>
+          </div>
+          <div id="quizGrid"></div>
+        </div>
+      </details>
+
+    </div>
+    <div class="no-results" id="noResults">No matching section found.</div>
+    <div class="footer">BHEL Technical Exam · Chapter 10: Computer Graphics · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('bhel_cg_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  themeToggle.addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_cg_theme',n)}catch(e){}
+  });
+
+  // Summary 40
+  const s40=[
+    'Smallest display element: pixel','Image memory: frame buffer','Line-only display: random (vector) scan','Staircase effect: aliasing (jaggies)',
+    'Printer colour model: CMYK','Monitor colour model: RGB','Colours w/ 8 bpp: 256','Integer-only line algo: Bresenham',
+    'DDA uses: floating-point arithmetic','Bresenham p0: 2Δy − Δx','Circle symmetry: 8-way','Midpoint circle p0: 1 − r',
+    'Stops at boundary colour: boundary fill','Crossing-count inside test: odd-even rule','Translation as matrix mult: homogeneous','2D homogeneous matrix: 3×3',
+    'Transform matrix mult: not commutative','Reflect y=x: (y, x)','Cohen-Sutherland outcode bits: 4','Cohen-Sutherland regions: 9',
+    'Parametric line clipping: Liang-Barsky','Convex polygon clipping: Sutherland-Hodgman','Concave polygon clipping: Weiler-Atherton','Converging projectors: perspective',
+    'Engineering drawings: parallel (orthographic)','Equal-foreshortening axonometric: isometric','Half-depth oblique: cabinet','Max principal vanishing pts: 3',
+    'Z-buffer inventor: Catmull','Z-buffer type: image-space','Back-face type: object-space','Warnock\'s algo: area subdivision',
+    'Painter\'s draw order: farthest first','Z-buffer stores: depth per pixel','Interpolates normals: Phong','Interpolates intensities: Gouraud',
+    '4-pt Bézier degree: 3','LP optimum lies at: a vertex','Convex local min = global min','LP algorithm: Simplex (Dantzig)'
+  ];
+  const tb40=document.querySelector('#sum40 tbody');
+  for(let i=0;i<20;i++){
+    tb40.innerHTML+=`<tr><td class="num"><strong>${i+1}</strong></td><td>${s40[i]}</td><td class="num"><strong>${i+21}</strong></td><td>${s40[i+20]}</td></tr>`;
+  }
+
+  // Calc Tabs
+  document.querySelectorAll('.calc-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.calc-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.toggle('active',p.id==='cp-'+b.dataset.ct));
+  }));
+
+  // Calc 1: Frame Buffer & RGB<->CMY
+  function runFB(){
+    const w=+fbW.value||1024, h=+fbH.value||768, b=+fbB.value||24, hz=+fbHz.value||60;
+    const bytes=w*h*(b/8), mb=bytes/(1024*1024), ns=1e9/(w*h*hz);
+    const [r,g,bl]=fbRGB.value.split(',').map(Number);
+    outFB.innerHTML=`<strong>Frame Buffer:</strong> ${bytes.toLocaleString()} B (<strong>${mb.toFixed(2)} MB</strong>) · Colours: <strong>2<sup>${b}</sup></strong> · Pixel time: <strong>${ns.toFixed(1)} ns</strong><br>`+
+      `<strong>CMY = 1 − RGB:</strong> (${(1-(r||0)).toFixed(2)}, ${(1-(g||0)).toFixed(2)}, ${(1-(bl||0)).toFixed(2)})`;
+  }
+  ['fbW','fbH','fbB','fbHz','fbRGB'].forEach(id=>document.getElementById(id).addEventListener('input',runFB)); runFB();
+
+  // Calc 2: Bresenham, Midpoint Circle & Viewport
+  function runBR(){
+    const [x1,y1]=br1.value.split(',').map(Number), [x2,y2]=br2.value.split(',').map(Number);
+    const dx=Math.abs((x2||30)-(x1||20)), dy=Math.abs((y2||18)-(y1||10));
+    const p0=2*dy-dx, r=Math.max(1,+mcR.value||8);
+    const [ww,wh]=vpW.value.split(',').map(Number), [vw,vh]=vpV.value.split(',').map(Number), [px,py]=vpP.value.split(',').map(Number);
+    const sx=(vw||200)/Math.max(1,ww||100), sy=(vh||400)/Math.max(1,wh||100);
+    outBR.innerHTML=`<strong>Bresenham:</strong> Δx=${dx}, Δy=${dy}, p₀=<strong>${p0}</strong>, 2Δy=${2*dy}, 2Δy−2Δx=${2*dy-2*dx}<br>`+
+      `<strong>Midpoint Circle (r=${r}):</strong> p₀ = <strong>${1-r}</strong> · <strong>Viewport:</strong> s_x=${sx.toFixed(2)}, s_y=${sy.toFixed(2)} → <strong>(${((px||0)*sx).toFixed(1)}, ${((py||0)*sy).toFixed(1)})</strong>`;
+  }
+  ['br1','br2','mcR','vpW','vpV','vpP'].forEach(id=>document.getElementById(id).addEventListener('input',runBR)); runBR();
+
+  // Calc 3: Outcode, Perspective & Z-Buffer
+  function runCS(){
+    const [xn,xx]=csX.value.split(',').map(Number), [yn,yx]=csY.value.split(',').map(Number), [px,py]=csP.value.split(',').map(Number);
+    const code=`${py>yx?1:0}${py<yn?1:0}${px>xx?1:0}${px<xn?1:0}`;
+    const [x,y,z,d]=pr3D.value.split(',').map(Number);
+    const [zw,zh,zb]=zbIn.value.split(',').map(Number);
+    const zmb=((zw||1024)*(zh||1024)*((zb||32)/8))/(1024*1024);
+    outCS.innerHTML=`<strong>Cohen-Sutherland TBRL:</strong> <strong><code>${code}</code></strong> (${code==='0000'?'Inside':'Outside'})<br>`+
+      `<strong>Perspective (z=${d}):</strong> (${(((x||0)*(d||1))/Math.max(1e-6,z||1)).toFixed(2)}, ${(((y||0)*(d||1))/Math.max(1e-6,z||1)).toFixed(2)}) · <strong>Z-Buffer:</strong> <strong>${zmb.toFixed(2)} MB</strong>`;
+  }
+  ['csX','csY','csP','pr3D','zbIn'].forEach(id=>document.getElementById(id).addEventListener('input',runCS)); runCS();
+
+  // 50 MCQs (32 Book + 18 Bonus)
+  const quiz=[
+    {id:1,g:'book',q:'Frame buffer for 800×600 with 16 bits per pixel',o:['960,000 bytes','480,000 bytes','7.68 MB','1.44 MB'],a:0,e:'800 × 600 × (16/8) = 480,000 × 2 = 960,000 bytes.',w:'480,000 bytes sirf 8 bpp (1 byte/pixel) ka hota.'},
+    {id:2,g:'book',q:'Number of colours with 12 bits per pixel',o:['1024','4096','2048','65536'],a:1,e:'2¹² = 4096 simultaneous colours.',w:'1024=2¹⁰, 2048=2¹¹, 65536=2¹⁶.'},
+    {id:3,g:'book',q:'Display that stores a display list of line commands',o:['Raster','Random (vector)','LCD','Plasma'],a:1,e:'Random/vector scan beam seedha display list se lines draw karta hai.',w:'Raster/LCD/Plasma frame buffer pixel grid use karte hain.'},
+    {id:4,g:'book',q:'Bresenham\'s line algorithm uses',o:['Floating point multiplication','Only integer addition/subtraction','Trigonometry','Square roots'],a:1,e:'Integer decision parameter p_k se fast hardware execution hota hai.',w:'DDA floating-point use karta hai.'},
+    {id:5,g:'book',q:'DDA steps for a line from (1,1) to (8,5)',o:['4','5','7','8'],a:2,e:'Δx = 7, Δy = 4 ⇒ steps = max(7, 4) = 7.',w:'4 toh Δy hai.'},
+    {id:6,g:'book',q:'Initial decision parameter in Bresenham for Δx=8, Δy=3',o:['−2','2','6','−5'],a:0,e:'p₀ = 2Δy − Δx = 2(3) − 8 = −2.',w:'Formula 2Δy − Δx hai, Δx − 2Δy nahi.'},
+    {id:7,g:'book',q:'Midpoint circle p0 for r = 10',o:['−9','9','10','−10'],a:0,e:'p₀ = 1 − r = 1 − 10 = −9.',w:'Sign ulta mat karo.'},
+    {id:8,g:'book',q:'A circle algorithm calculates one octant because of',o:['4-way symmetry','8-way symmetry','2-way symmetry','Anti-aliasing'],a:1,e:'(±x,±y) aur (±y,±x) se 8 symmetric points milte hain.',w:'4-way symmetry ellipse ki hoti hai.'},
+    {id:9,g:'book',q:'Fill method that stops at a boundary colour',o:['Flood fill','Boundary fill','Scan-line fill','Seed-less fill'],a:1,e:'Boundary fill tab tak bharta hai jab tak boundary colour na mile.',w:'Flood fill purane interior colour ko replace karta hai.'},
+    {id:10,g:'book',q:'Homogeneous coordinates are used to',o:['Save memory','Represent translation as matrix multiplication','Draw circles','Remove hidden surfaces'],a:1,e:'3×3 matrix mein translation bhi multiplication ban jaata hai.',w:'Memory thodi zyada lagti hai, par uniform composition milta hai.'},
+    {id:11,g:'book',q:'Point (2, 3) after scaling by (3, 2)',o:['(5, 5)','(6, 6)','(6, 5)','(3, 2)'],a:1,e:'(2×3, 3×2) = (6, 6).',w:'Scaling multiply karti hai, add nahi.'},
+    {id:12,g:'book',q:'Point (1, 0) rotated 180° about origin',o:['(0, 1)','(−1, 0)','(0, −1)','(1, 0)'],a:1,e:'cos 180° = −1, sin 180° = 0 ⇒ (−1, 0).',w:'(0,1) 90° CCW par aata hai.'},
+    {id:13,g:'book',q:'Reflection of (4, 7) about the x-axis',o:['(−4, 7)','(4, −7)','(7, 4)','(−4, −7)'],a:1,e:'x-axis reflection y ka sign flip karta hai: (x, −y).',w:'(−4,7) y-axis reflection hai; (7,4) y=x hai.'},
+    {id:14,g:'book',q:'Region code of a point inside the window',o:['1111','0000','1000','0101'],a:1,e:'Saare TBRL outside tests false ⇒ 0000.',w:'Koi bhi 1 bit matlab point bahar hai.'},
+    {id:15,g:'book',q:'Cohen-Sutherland rejects a line when',o:['Both codes are 0000','AND of codes is non-zero','OR of codes is 0000','Codes differ'],a:1,e:'Non-zero AND matlab dono endpoints window ke same bahar side par hain.',w:'Both 0000 trivial accept hai.'},
+    {id:16,g:'book',q:'Clipping algorithm that handles concave polygons',o:['Sutherland-Hodgman','Weiler-Atherton','Cohen-Sutherland','Liang-Barsky'],a:1,e:'Weiler-Atherton polygon aur window boundaries follow karke concave polygons clip karta hai.',w:'Sutherland-Hodgman concave par extraneous edges chhod sakta hai.'},
+    {id:17,g:'book',q:'Viewport mapping factor s_x for window width 50 and viewport width 200',o:['0.25','4','150','250'],a:1,e:'s_x = 200 / 50 = 4.',w:'Viewport / Window ratio hota hai.'},
+    {id:18,g:'book',q:'In perspective projection, farther objects appear',o:['Larger','Smaller','Same size','Inverted'],a:1,e:'Foreshortening (divide by z) se door ke objects chhote dikhte hain.',w:'Parallel projection mein same size dikhte hain.'},
+    {id:19,g:'book',q:'Isometric projection is a type of',o:['Oblique','Perspective','Axonometric orthographic','Cavalier'],a:2,e:'Teeno axes equal foreshorten hote hain (120° apart).',w:'Cavalier oblique projection hai.'},
+    {id:20,g:'book',q:'Cavalier projection draws depth at',o:['Half length','Full length','Zero','Double length'],a:1,e:'Cavalier = full depth; Cabinet = half depth.',w:'Half length Cabinet ka rule hai.'},
+    {id:21,g:'book',q:'Point (6, 9, 3) projected on plane z=1 with COP at origin',o:['(2, 3)','(6, 9)','(18, 27)','(3, 4.5)'],a:0,e:'x_p = 6×1/3 = 2, y_p = 9×1/3 = 3.',w:'Formula xd/z, yd/z.'},
+    {id:22,g:'book',q:'Lines parallel to the projection plane have',o:['One vanishing point','Two vanishing points','No vanishing point','Three vanishing points'],a:2,e:'Parallel lines projection plane ke parallel hon toh woh kabhi converge nahi hoti.',w:'Vanishing point sirf cutting axes par banta hai.'},
+    {id:23,g:'book',q:'Z-buffer needs',o:['Sorting of polygons','A depth value per pixel','Ray tracing','Polygon clipping'],a:1,e:'Depth buffer har pixel ka nearest z store karta hai — bina sorting ke!',w:'Painter\'s algorithm sorting mangta hai.'},
+    {id:24,g:'book',q:'Which is an object-space method?',o:['Z-buffer','Scan-line','Back-face detection','Warnock'],a:2,e:'Back-face detection 3D polygon normals par kaam karta hai.',w:'Z-buffer, Scan-line, Warnock image-space hain.'},
+    {id:25,g:'book',q:'Warnock\'s algorithm uses',o:['Depth sorting','Area subdivision','Ray tracing','BSP trees'],a:1,e:'Screen ko 4 quadrants mein recursively divide karta hai.',w:'Depth sorting Painter\'s algo hai.'},
+    {id:26,g:'book',q:'Depth buffer size for 1280×1024 at 24 bits',o:['3.75 MB','1.25 MB','5 MB','2.5 MB'],a:0,e:'1280 × 1024 × 3 bytes = 3,932,160 B = 3.75 MB.',w:'24 bits = 3 bytes/pixel.'},
+    {id:27,g:'book',q:'Painter\'s algorithm draws polygons',o:['Near to far','Far to near','Randomly','By colour'],a:1,e:'Sabse door wala pehle draw hota hai taaki paas wala use paint-over kar de.',w:'Near-to-far ulta ho jayega.'},
+    {id:28,g:'book',q:'Gouraud shading interpolates',o:['Normals','Intensities','Textures','Depths only'],a:1,e:'Vertex intensities linearly interpolate hoti hain.',w:'Normals Phong shading mein interpolate hote hain.'},
+    {id:29,g:'book',q:'Bézier curve with 5 control points has degree',o:['3','4','5','6'],a:1,e:'n + 1 control points ⇒ degree n = 5 − 1 = 4.',w:'Degree hamesha points − 1 hoti hai.'},
+    {id:30,g:'book',q:'A linear objective over a bounded convex polygon has its optimum at',o:['The centroid','A vertex','Any interior point','Origin'],a:1,e:'Corner Point Theorem — optimum hamesha kisi vertex par milta hai.',w:'Interior point strictly optimal nahi hota.'},
+    {id:31,g:'book',q:'Which set is NOT convex?',o:['A triangle','A disc','An annulus (ring)','A half-plane'],a:2,e:'Ring ke beech ka hole line segment ko bahar nikal deta hai.',w:'Triangle, disc, half-plane sab convex hain.'},
+    {id:32,g:'book',q:'CMY value of pure green RGB (0, 1, 0)',o:['(1, 0, 1)','(0, 1, 0)','(1, 1, 0)','(0, 0, 1)'],a:0,e:'(1−0, 1−1, 1−0) = (1, 0, 1) = Magenta.',w:'CMY = 1 − RGB.'},
+    // 18 BONUS BHEL
+    {id:33,g:'bonus',q:'Aliasing ("jaggies") on raster lines is reduced by:',o:['Interlacing','Anti-aliasing / supersampling','Flood fill','Perspective'],a:1,e:'Supersampling edges ko smooth karta hai.',w:'Interlacing refresh technique hai.'},
+    {id:34,g:'bonus',q:'An 8-bit Colour Lookup Table (CLUT) displays how many simultaneous colours?',o:['8','64','256','16.7 million'],a:2,e:'2⁸ = 256 simultaneous colours.',w:'24-bit true colour 16.7M deta hai.'},
+    {id:35,g:'bonus',q:'Ellipses have how many ways of symmetry?',o:['2-way','4-way','8-way','16-way'],a:1,e:'Major/minor axes alag hone se sirf 4-way symmetry hoti hai.',w:'Circle 8-way hota hai.'},
+    {id:36,g:'bonus',q:'Which seed-fill neighbourhood can leak through diagonal gaps?',o:['4-connected','8-connected','Scan-line','Odd-even'],a:1,e:'8-connected diagonal pixels bhi check karta hai.',w:'4-connected sirf N,S,E,W dekhta hai.'},
+    {id:37,g:'bonus',q:'3D homogeneous transformation matrices have size:',o:['2×2','3×3','4×4','4×3'],a:2,e:'(x, y, z, 1) ke liye 4×4 matrices.',w:'3×3 2D ke liye hota hai.'},
+    {id:38,g:'bonus',q:'Which pair of 2D transformations DOES commute?',o:['Rotation & Translation','Scaling & Translation','Two Rotations','Shear & Rotation'],a:2,e:'Same-type transforms (R1·R2, T1·T2, S1·S2) commute karte hain.',w:'Mixed transforms commute nahi karte.'},
+    {id:39,g:'bonus',q:'Cyrus-Beck line clipping generalises Liang-Barsky to:',o:['Circular windows','Any convex clipping polygon','Concave polygons only','3D spheres'],a:1,e:'Parametric clipping against arbitrary convex polygons.',w:'Liang-Barsky upright rectangle ke liye fast hai.'},
+    {id:40,g:'bonus',q:'View volume in perspective projection has the shape of a:',o:['Rectangular box','Truncated pyramid (frustum)','Cylinder','Sphere'],a:1,e:'Near & far planes pyramid ko cut karke frustum banate hain.',w:'Parallel projection ka box hota hai.'},
+    {id:41,g:'bonus',q:'Back-face detection test for outward normal N and viewing direction V:',o:['N · V < 0','N · V > 0','N × V = 0','N · V = 1'],a:1,e:'N·V > 0 matlab face viewer se door point kar raha hai (back face).',w:'N·V < 0 front face hota hai.'},
+    {id:42,g:'bonus',q:'Incremental depth change Δz along a scan line (x+1) for plane Ax+By+Cz+D=0:',o:['A/C','−A/C','−B/C','C/A'],a:1,e:'z = −(Ax+By+D)/C ⇒ x badhane par Δz = −A/C.',w:'Sign negative hota hai.'},
+    {id:43,g:'bonus',q:'Extension of Z-buffer keeping fragment lists per pixel for transparency:',o:['Frame buffer','A-buffer','BSP tree','Edge table'],a:1,e:'A-buffer (Accumulation/Anti-aliased) transparency & AA support karta hai.',w:'Z-buffer sirf 1 nearest depth rakhta hai.'},
+    {id:44,g:'bonus',q:'Max number of principal vanishing points in perspective projection:',o:['1','2','3','Infinite'],a:2,e:'3 principal axes (X, Y, Z) ⇒ max 3 principal vanishing points.',w:'Each cut axis adds 1.'},
+    {id:45,g:'bonus',q:'Diffuse reflection in Phong illumination is proportional to cosθ by:',o:['Catmull\'s law','Lambert\'s cosine law','Snell\'s law','Dantzig\'s law'],a:1,e:'Lambert\'s law: I_d ∝ cosθ = N·L.',w:'Snell refraction ka hai.'},
+    {id:46,g:'bonus',q:'Advantage of B-splines over Bézier curves:',o:['Passes through all points','Local control (moving 1 point changes only part)','No control points','Only degree 1'],a:1,e:'Bézier mein 1 point hilane se poora curve badalta hai; B-spline local control deta hai.',w:'Bézier sirf endpoints se pass hota hai.'},
+    {id:47,g:'bonus',q:'Simplex method for Linear Programming was developed by:',o:['Edwin Catmull','George Dantzig','Jack Bresenham','Ivan Sutherland'],a:1,e:'Dantzig\'s Simplex algorithm vertices par jump karke LP solve karta hai.',w:'Catmull=Z-buffer, Bresenham=line.'},
+    {id:48,g:'bonus',q:'In a 3D viewing pipeline, coordinates immediately after projection are:',o:['Modelling coords','World coords','Normalised device coords (NDC)','Camera coords'],a:2,e:'Modelling → World → Viewing → Projection → NDC → Device.',w:'Pipeline order yaad rakho.'},
+    {id:49,g:'bonus',q:'Reflection of (3, −5) about the line y = −x gives:',o:['(−5, 3)','(5, −3)','(−3, 5)','(3, 5)'],a:1,e:'(x, y) → (−y, −x) ⇒ (5, −3).',w:'y=x par (−5, 3) hota.'},
+    {id:50,g:'bonus',q:'Point (2, 4) after x-shear with sh_x = 2:',o:['(2, 8)','(10, 4)','(4, 8)','(6, 4)'],a:1,e:'x\' = x + sh_x·y = 2 + 2(4) = 10, y\' = 4 ⇒ (10, 4).',w:'x-shear mein y unchanged rehta hai.'}
+  ];
+
+  let qState=lsG('bhel_cg_quiz',{}), activeF='all';
+  const qGrid=document.getElementById('quizGrid');
+  function updScore(){
+    const keys=Object.keys(qState), ok=keys.filter(k=>qState[k]===quiz.find(x=>x.id===+k)?.a).length;
+    qAtt.textContent=keys.length; qOk.textContent=ok;
+    qAcc.textContent=keys.length?Math.round(ok/keys.length*100)+'%':'0%';
+  }
+  function renderQ(){
+    qGrid.innerHTML='';
+    quiz.filter(q=>activeF==='all'||q.g===activeF||(activeF==='unanswered'&&!(q.id in qState))||(activeF==='wrong'&&(q.id in qState)&&qState[q.id]!==q.a)).forEach(q=>{
+      const c=document.createElement('div'); c.className='q-card';
+      c.innerHTML=`<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+(q.id-32):'Q'+q.id}</span><span class="q-topic">${q.g==='bonus'?'Bonus BHEL':'Book MCQ'}</span></div><div class="q-text">${q.q}</div>`;
+      const opts=document.createElement('div'); opts.className='q-opts';
+      const exp=document.createElement('div'); exp.className='explanation'+((q.id in qState)?' show':'');
+      exp.innerHTML=`<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}<div class="exp-wrong"><strong>Why others fail:</strong> ${q.w}</div>`;
+      q.o.forEach((txt,idx)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='q-opt'; b.textContent=`${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){b.disabled=true;if(idx===q.a)b.classList.add('correct');else if(idx===qState[q.id])b.classList.add('wrong');}
+        b.addEventListener('click',()=>{
+          if(q.id in qState)return; qState[q.id]=idx; lsS('bhel_cg_quiz',qState);
+          Array.from(opts.children).forEach((el,i)=>{el.disabled=true;if(i===q.a)el.classList.add('correct');else if(i===idx)el.classList.add('wrong');});
+          exp.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      const tg=document.createElement('button'); tg.type='button'; tg.className='q-toggle';
+      tg.textContent=exp.classList.contains('show')?'Hide Explanation':'Show Explanation';
+      tg.addEventListener('click',()=>{const s=exp.classList.toggle('show');tg.textContent=s?'Hide Explanation':'Show Explanation';});
+      c.appendChild(opts); c.appendChild(tg); c.appendChild(exp); qGrid.appendChild(c);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(ch=>ch.addEventListener('click',()=>{
+    activeF=ch.dataset.qf; document.querySelectorAll('.quiz-chip').forEach(x=>x.classList.toggle('active',x===ch)); renderQ();
+  }));
+  qShowAll.addEventListener('click',()=>qGrid.querySelectorAll('.explanation').forEach(e=>e.classList.add('show')));
+  qReset.addEventListener('click',()=>{qState={};lsS('bhel_cg_quiz',{});renderQ()});
+  renderQ();
+
+  // Checklist (13 items)
+  const chkItems=[
+    'Raster vs Vector, Frame Buffer (Ex 10.1–10.2) & RGB/CMY','DDA (Ex 10.3) & Bresenham integer line (Ex 10.4)',
+    'Midpoint circle 8-way symmetry (Ex 10.5) & Ellipses','Odd-even/Winding, Scan-line (Ex 10.6), Boundary/Flood fill',
+    '2D/3D Homogeneous matrices & Pivot rotation (Ex 10.7–10.8)','Window-to-Viewport mapping (Ex 10.9)',
+    'Cohen-Sutherland TBRL (Ex 10.10) & Liang-Barsky (Ex 10.11)','Sutherland-Hodgman vs Weiler-Atherton clipping',
+    '3D viewing pipeline, Parallel vs Perspective (Ex 10.12)','Vanishing points (1-, 2-, 3-point) & Cavalier/Cabinet',
+    'Back-face, Z-buffer (Ex 10.13–10.14), Warnock & Painter\'s','Convex domains, Corner Point Theorem & LP (Ex 10.15)',
+    'Flat/Gouraud/Phong shading & Bézier vs B-spline curves'
+  ];
+  let chkS=lsG('bhel_cg_checks',[]);
+  const chkUl=document.getElementById('checklist');
+  function updChk(){const d=chkS.filter(Boolean).length;chkCount.textContent=`${d} / ${chkItems.length} mastered`;chkFill.style.width=(d/chkItems.length*100)+'%';}
+  chkItems.forEach((t,i)=>{
+    const li=document.createElement('li'); if(chkS[i])li.classList.add('done');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c10'+i; cb.checked=!!chkS[i];
+    const lb=document.createElement('label'); lb.htmlFor='c10'+i; lb.textContent=t;
+    cb.addEventListener('change',()=>{chkS[i]=cb.checked;li.classList.toggle('done',cb.checked);lsS('bhel_cg_checks',chkS);updChk()});
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+  updChk();
+
+  // TOC, Search, Progress & Scroll Spy
+  const chapters=Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks=[];
+  function fillToc(el){
+    chapters.forEach(ch=>{
+      const a=document.createElement('a'); a.href='#'+ch.id;
+      const num=ch.dataset.num, title=ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML=`<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click',()=>{ch.open=true;const m=document.querySelector('.mobile-toc details');if(m&&window.innerWidth<=780)m.open=false;});
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(tocDesktop); fillToc(tocMobile);
+
+  chapters.forEach(c=>c.dataset.search=c.textContent.toLowerCase());
+  function runSearch(){
+    const q=search.value.trim().toLowerCase();
+    searchClear.style.display=q?'block':'none'; let shown=0;
+    chapters.forEach(c=>{const m=!q||c.dataset.search.includes(q);c.style.display=m?'':'none';if(m){shown++;if(q)c.open=true;}});
+    searchMeta.style.display=q?'inline':'none'; searchMeta.textContent=`${shown}/${chapters.length}`;
+    noResults.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',runSearch);
+  searchClear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+  expandAll.addEventListener('click',()=>chapters.forEach(c=>c.open=true));
+  collapseAll.addEventListener('click',()=>chapters.forEach(c=>c.open=false));
+  printBtn.addEventListener('click',()=>{chapters.forEach(c=>c.open=true);window.print()});
+
+  function updP(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%'; readPct.textContent=pct+'%';
+  }
+  window.addEventListener('scroll',updP,{passive:true}); window.addEventListener('resize',updP); updP();
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=chapters.indexOf(e.target);tocLinks.forEach((a,j)=>a.classList.toggle('active',j===i||j===i+chapters.length));}
+  }),{rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Appendix A — Numerical Practice Workbook (50 Solved Numericals)</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL_Master_Notes_All_10_Chapters.html
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#f8faff;
+  --ink:#17233c;
+  --muted:#66728a;
+  --line:#dfe5f0;
+  --navy:#101a33;
+  --blue:#4263eb;
+  --cyan:#25a6b8;
+  --coral:#e76f51;
+  --green:#23856d;
+  --gold:#a86b16;
+  --code:#111b31;
+  --codeink:#e5efff;
+  --quote:#eef4ff;
+  --tablehead:#eaf0ff;
+  --shadow:0 12px 32px rgba(21,37,71,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;
+  --panel:#151f34;
+  --panel2:#1a2740;
+  --ink:#edf2ff;
+  --muted:#a7b3ca;
+  --line:#2c3a56;
+  --navy:#080f1e;
+  --blue:#91a6ff;
+  --cyan:#62d1dc;
+  --coral:#ff9a7d;
+  --green:#67c8a9;
+  --gold:#f1bd68;
+  --code:#080f1e;
+  --codeink:#e5efff;
+  --quote:#1b2a46;
+  --tablehead:#202f4e;
+  --shadow:0 12px 32px rgba(0,0,0,.25);
+}
+
+/* =====================================================================
+   BASE & TYPOGRAPHY
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.89em;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+  color:var(--blue);
+}
+pre{
+  background:var(--code);
+  color:var(--codeink);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:13px 16px;
+  overflow-x:auto;
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  margin:10px 0 12px;
+  white-space:pre;
+}
+
+/* =====================================================================
+   PROGRESS BAR & STICKY TOPBAR
+   ===================================================================== */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;
+  background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:42px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:13.5px;
+  display:grid;place-items:center;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:300px;min-width:130px}
+.search-wrap input{
+  width:100%;padding:8px 52px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-wrap input:focus{border-color:#62d1dc;box-shadow:0 0 0 3px rgba(98,209,220,.2)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+.tool-btn.active-mode{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* =====================================================================
+   2-COLUMN LAYOUT & SIDEBAR
+   ===================================================================== */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:268px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:26px}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1020px}
+
+/* =====================================================================
+   HERO BANNER & LIVE PROGRESS BAR
+   ===================================================================== */
+.hero{
+  background:linear-gradient(125deg,#101a33 0%,#1d3461 54%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:28px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:18px;
+}
+.hero::after{
+  content:"W50";position:absolute;right:20px;bottom:-42px;font-size:150px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(25px,3.6vw,38px);line-height:1.12;margin:9px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.2px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;align-items:center;position:relative;z-index:2}
+.hero-btn{
+  padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:750;
+}
+.hero-btn:hover{background:rgba(255,255,255,.22)}
+.hero-btn.primary{background:#25a6b8;border-color:#25a6b8;color:#061a24}
+.hero-btn.active-mode{background:var(--gold);border-color:var(--gold);color:#fff}
+.progress-pill{
+  margin-left:auto;padding:7px 14px;border-radius:999px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);
+  font-size:12.5px;font-weight:800;color:#fff;
+}
+
+/* =====================================================================
+   FILTER BAR
+   ===================================================================== */
+.filter-bar{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;margin-bottom:18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:9px;
+}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-lbl{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:11.8px;font-weight:700;
+}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* =====================================================================
+   DOMAIN CARDS & PROBLEM CARDS
+   ===================================================================== */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:16px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:16px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:14px 20px 22px}
+
+.prob-card{
+  border:1px solid var(--line);border-radius:14px;padding:15px 18px;
+  background:var(--panel);margin-bottom:14px;
+  transition:border-color .15s,background .15s;
+}
+.prob-card.is-solved{border-left:4px solid var(--green)}
+.prob-card.is-revise{border-left:4px solid var(--gold)}
+.prob-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.prob-id-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prob-id{
+  font-size:11.5px;font-weight:850;padding:3px 9px;border-radius:7px;
+  background:var(--blue);color:#fff;letter-spacing:.03em;
+}
+.prob-tag{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+}
+.prob-actions{display:flex;gap:6px}
+.mark-btn{
+  padding:4px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--muted);font-size:11.8px;font-weight:750;
+}
+.mark-btn.solved.on{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green)}
+.mark-btn.revise.on{background:rgba(168,107,22,.16);border-color:var(--gold);color:var(--gold)}
+.prob-stmt{font-size:15px;font-weight:700;margin:4px 0 10px;color:var(--ink)}
+
+/* Collapsible Solution Box */
+details.sol-box{
+  border:1px solid var(--line);border-radius:11px;background:var(--panel2);overflow:hidden;
+}
+details.sol-box>summary{
+  list-style:none;cursor:pointer;padding:9px 14px;font-size:12.5px;font-weight:800;
+  color:var(--blue);display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.sol-box>summary::-webkit-details-marker{display:none}
+details.sol-box>summary::before{content:"▸";font-size:13px;transition:transform .15s}
+details.sol-box[open]>summary::before{transform:rotate(90deg)}
+details.sol-box[open]>summary{border-bottom:1px solid var(--line);background:var(--quote)}
+.sol-inner{padding:12px 15px 14px;font-size:13.8px}
+
+/* Formula, Step, Trap & Answer inside Solution */
+.f-box{
+  padding:9px 12px;border-radius:0 9px 9px 0;border-left:3.5px solid var(--green);
+  background:rgba(35,133,109,.08);margin-bottom:10px;font-size:13.2px;
+}
+.t-box{
+  padding:9px 12px;border-radius:0 9px 9px 0;border-left:3.5px solid var(--coral);
+  background:rgba(231,111,81,.09);margin-top:10px;font-size:13px;
+}
+:root[data-theme="dark"] .f-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .t-box{background:rgba(255,154,125,.11)}
+.lbl{
+  display:inline-block;font-size:9.8px;font-weight:850;letter-spacing:.1em;
+  text-transform:uppercase;padding:1.5px 7px;border-radius:999px;color:#fff;margin-right:6px;
+}
+.lbl-f{background:var(--green)}
+.lbl-t{background:var(--coral)}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.14);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13.2px;
+}
+
+/* Tables, Gantt Bars, Hash Grid, Bit Bars, SVGs */
+.table-wrap{overflow-x:auto;margin:8px 0 10px;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.6px;line-height:1.45;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:6.5px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.gantt{display:flex;width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--line);min-height:36px;margin:8px 0}
+.g-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;padding:3px 2px;border-right:1px solid rgba(255,255,255,.35);min-width:24px}
+.g-seg:last-child{border-right:0}
+.g-seg small{font-size:9px;opacity:.92}
+.g1{background:#4263eb}.g2{background:#25a6b8}.g3{background:#e76f51}.g4{background:#23856d}
+
+.hash-grid{display:grid;grid-template-columns:repeat(11,minmax(38px,1fr));gap:4px;margin:8px 0;overflow-x:auto}
+.h-cell{border:1px solid var(--line);border-radius:7px;text-align:center;padding:5px 2px;background:var(--panel);font-size:11.5px}
+.h-cell.hit{border-color:var(--blue);background:var(--quote);font-weight:800}
+.h-cell.target{border-color:var(--green);background:rgba(35,133,109,.18);color:var(--green);font-weight:900}
+.h-cell small{display:block;font-size:9.5px;color:var(--muted)}
+
+.bit-bar{display:flex;width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0;font-size:11.5px;font-weight:800;text-align:center}
+.bit-bar div{padding:7px 4px;color:#fff}
+
+.step-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;font-family:ui-monospace,monospace;font-size:12.5px}
+.step-pill{padding:5px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-weight:700}
+.step-pill.fin{border-color:var(--green);background:rgba(35,133,109,.12);color:var(--green)}
+
+.svg-wrap{margin:10px 0;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.svg-wrap svg{width:100%;max-width:680px;height:auto;display:block;margin:0 auto}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:230px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:20px 18px}.hero::after{font-size:95px}
+  .progress-pill{margin-left:0}
+  .chapter-body{padding:10px 12px 16px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:9.8pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.filter-bar,.hero-actions,.prob-actions,.footer{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 12px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:6px 0}
+  .prob-card{break-inside:avoid;border:1px solid #ccc;margin-bottom:10px}
+  details.sol-box>summary{display:none}
+  details.sol-box>.sol-inner{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-title">BHEL Appendix A</div>
+        <div class="brand-sub">Numerical Practice Workbook · 50 Problems</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search W1–W50, SRTF, CRC, RSA, COCOMO…" aria-label="Search problems">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <button class="tool-btn" id="tryFirstTop" type="button">Try-First Mode</button>
+      <button class="tool-btn" id="expandAll" type="button">Expand All</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Workbook Domains</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Appendix A · BHEL Technical Exam · 100% Offline</div>
+      <h1>Numerical Practice Workbook (50 Solved Numericals)</h1>
+      <p>PSU exams mein numericals aksar 1 formula + 2–3 lines arithmetic maangte hain. Har problem (W1–W50) pehle paper par solve karo, phir step-by-step Hinglish explanation, tables, Gantt bars aur exam traps check karo!</p>
+      <div class="hero-actions">
+        <button class="hero-btn primary" id="tryFirstHero" type="button">🎯 Enable Try-First Mode</button>
+        <button class="hero-btn" id="revealAllSol" type="button">Reveal All Solutions</button>
+        <button class="hero-btn" id="hideAllSol" type="button">Hide All Solutions</button>
+        <div class="progress-pill" id="progressPill">Solved: 0/50 | Revise: 0</div>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Jump to Domain (A–I + Formula Sheet)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-row" id="statusFilters">
+        <span class="filter-lbl">Status:</span>
+        <button class="chip active" data-sf="all" type="button">All (50)</button>
+        <button class="chip" data-sf="unsolved" type="button">Unsolved</button>
+        <button class="chip" data-sf="revise" type="button">Needs Revision ⚑</button>
+        <button class="chip" data-sf="solved" type="button">Solved ✓</button>
+      </div>
+      <div class="filter-row" id="domainFilters">
+        <span class="filter-lbl">Domain:</span>
+        <button class="chip active" data-df="ALL" type="button">All (A–I)</button>
+        <button class="chip" data-df="A" type="button">A. Num/Prog</button>
+        <button class="chip" data-df="B" type="button">B. DSA</button>
+        <button class="chip" data-df="C" type="button">C. COA</button>
+        <button class="chip" data-df="D" type="button">D. OS</button>
+        <button class="chip" data-df="E" type="button">E. DBMS</button>
+        <button class="chip" data-df="F" type="button">F. Networks</button>
+        <button class="chip" data-df="G" type="button">G. SE</button>
+        <button class="chip" data-df="H" type="button">H. Crypto</button>
+        <button class="chip" data-df="I" type="button">I. Graphics</button>
+      </div>
+    </div>
+
+    <div id="content"></div>
+
+    <!-- QUICK FORMULA REFERENCE (ALL 9 DOMAINS) -->
+    <details class="chapter" id="sec-formulas" data-num="REF" open>
+      <summary><span class="ch-badge">REF</span> Quick Formula Reference (All 9 Domains)</summary>
+      <div class="chapter-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Domain</th><th>Must-Memorise Exam Formulas</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A. Num / Prog</strong></td><td>2's comp: invert + 1 · Col-major 2D: <code>B + [(j−LC)m + (i−LR)]w</code> · Row-major: <code>B + [(i−LR)n + (j−LC)]w</code></td></tr>
+              <tr><td><strong>B. DSA</strong></td><td>Complete BT min nodes (height h): <code>2^h</code>, max: <code>2^(h+1)−1</code> · Directed max edges: <code>n(n−1)</code> · Master Thm: <code>a=b^k ⇒ Θ(n^k log n)</code> · Max inversions: <code>n(n−1)/2</code></td></tr>
+              <tr><td><strong>C. COA</strong></td><td>Cache size: <code>sets × ways × block</code> · Direct: <code>Tag = Addr − Index − Offset</code> · <code>CPI = Σ(f_i × CPI_i)</code> · <code>Time ∝ CPI/Clock</code> · <code>T_pipe = (k+n−1)t_p + stalls</code></td></tr>
+              <tr><td><strong>D. OS</strong></td><td><code>TAT = CT − AT</code>, <code>WT = TAT − BT</code> · Deadlock safe min: <code>n(k−1)+1</code> · <code>EAT = (1−p)m + p·s</code> · inode: <code>(d + k + k²)×B</code> where <code>k=B/p</code></td></tr>
+              <tr><td><strong>E. DBMS</strong></td><td>Super keys (2 CKs): <code>|S_A| + |S_B| − |S_(A∪B)|</code> · <code>bfr = ⌊B/R⌋</code> · Concurrent schedules: <code>(Σn_i)! / Π(n_i!)</code></td></tr>
+              <tr><td><strong>F. Networks</strong></td><td>Subnets: <code>2^(new−old)</code> · Hosts: <code>2^h − 2</code> · Stop-Wait: <code>η = 1/(1+2a)</code>, <code>a=T_p/T_t</code> · TCP max thr: <code>Window / RTT</code></td></tr>
+              <tr><td><strong>G. SE</strong></td><td>Critical path = longest path (slack 0) · <code>V(G) = E − N + 2P</code> · Basic COCOMO organic: <code>2.4(KLOC)^1.05</code> · <code>DRE = E/(E+D)</code></td></tr>
+              <tr><td><strong>H. Crypto</strong></td><td>RSA: <code>φ=(p−1)(q−1)</code>, <code>ed ≡ 1 (mod φ)</code>, <code>C = M^e mod n</code> · DH: <code>A=g^a mod p, K=B^a mod p</code> · Brute force: <code>2^k / rate</code></td></tr>
+              <tr><td><strong>I. Graphics</strong></td><td>VRAM = <code>W×H×(bpp/8)</code> (×2 double buf) · Viewport: <code>x_v = x_vmin + (x_w−x_wmin)s_x</code> · Perspective: <code>x_p = x·d/z, y_p = y·d/z</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <div class="no-results" id="noResults">No matching numerical problem found. Try clearing filters or searching another keyword.</div>
+    <div class="footer">BHEL Technical Exam · Appendix A: Numerical Practice Workbook (W1–W50) · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const DOMAINS = [
+    {id:'A', name:'A. Number Systems & Programming', range:'W1–W5'},
+    {id:'B', name:'B. Data Structures & Algorithms', range:'W6–W13'},
+    {id:'C', name:'C. Computer Architecture', range:'W14–W20'},
+    {id:'D', name:'D. Operating Systems', range:'W21–W27'},
+    {id:'E', name:'E. DBMS', range:'W28–W32'},
+    {id:'F', name:'F. Computer Networks', range:'W33–W38'},
+    {id:'G', name:'G. Software Engineering', range:'W39–W42'},
+    {id:'H', name:'H. Cryptography', range:'W43–W46'},
+    {id:'I', name:'I. Computer Graphics', range:'W47–W50'}
+  ];
+
+  const PROBLEMS = [
+    // SECTION A
+    {id:'W1',d:'A',t:'Base Conversion',q:'Convert (253)₁₀ to binary, octal and hexadecimal.',
+     f:'Decimal integer → Binary: baar-baar 2 se divide karo, remainders <strong>bottom-to-top</strong> padho. Binary → Octal (3-bit right groups) & Hex (4-bit right groups).',
+     s:`<div class="table-wrap"><table><thead><tr><th>Division</th><th>Quotient</th><th>Remainder</th><th>Division</th><th>Quotient</th><th>Remainder</th></tr></thead><tbody>
+        <tr><td>253 ÷ 2</td><td>126</td><td><strong>1</strong> (LSB)</td><td>15 ÷ 2</td><td>7</td><td><strong>1</strong></td></tr>
+        <tr><td>126 ÷ 2</td><td>63</td><td><strong>0</strong></td><td>7 ÷ 2</td><td>3</td><td><strong>1</strong></td></tr>
+        <tr><td>63 ÷ 2</td><td>31</td><td><strong>1</strong></td><td>3 ÷ 2</td><td>1</td><td><strong>1</strong></td></tr>
+        <tr><td>31 ÷ 2</td><td>15</td><td><strong>1</strong></td><td>1 ÷ 2</td><td>0</td><td><strong>1</strong> (MSB)</td></tr>
+        </tbody></table></div>
+        <p><strong>Binary:</strong> <code>11111101₂</code><br><strong>Octal (3-bit from right):</strong> <code>011 111 101</code> = <strong>(375)₈</strong><br><strong>Hex (4-bit from right):</strong> <code>1111 1101</code> = 15(F), 13(D) = <strong>(FD)₁₆</strong>.</p>`,
+     a:'Binary: 11111101₂ · Octal: (375)₈ · Hex: (FD)₁₆',
+     tr:'Shortcut: 255 = 11111111₂ hota hai; 253 = 255 − 2, toh bas 2nd-last bit 0 kar do → 11111101₂!'},
+
+    {id:'W2',d:'A',t:'Fraction to Binary',q:'Convert (0.625)₁₀ to binary.',
+     f:'Fraction ko base 2 se baar-baar multiply karo aur integer part ko <strong>top-to-bottom</strong> padho.',
+     s:`<div class="table-wrap"><table><thead><tr><th>Step</th><th>Multiply by 2</th><th>Integer Bit</th><th>Remaining Fraction</th></tr></thead><tbody>
+        <tr><td>1</td><td>0.625 × 2 = 1.25</td><td><strong>1</strong></td><td>0.25</td></tr>
+        <tr><td>2</td><td>0.25 × 2 = 0.50</td><td><strong>0</strong></td><td>0.50</td></tr>
+        <tr><td>3</td><td>0.50 × 2 = 1.00</td><td><strong>1</strong></td><td>0.00 (stop)</td></tr>
+        </tbody></table></div>`,
+     a:'(0.101)₂',
+     tr:'Integer part bottom-to-top padhte hain, par fraction part hamesha TOP-to-BOTTOM!'},
+
+    {id:'W3',d:'A',t:'2\'s Complement',q:'Find the decimal value of the 8-bit 2\'s complement number 11110110.',
+     f:'MSB = 1 ⇒ negative number. Magnitude nikalne ke liye 2\'s complement lo (invert all bits + 1).',
+     s:`<p>1. MSB is <code>1</code> → number negative hai.<br>2. Invert all bits (1\'s complement): <code>00001001</code>.<br>3. Add 1: <code>00001001 + 1 = 00001010₂ = 8 + 2 = 10</code>.<br>4. Negative sign lagao → <strong>−10</strong>.</p>`,
+     a:'−10',
+     tr:'Shortcut: Right se pehle "1" tak bits same rakho, uske left ke sab flip kar do: 111101[10] → 000010[10] = 10 ⇒ −10!'},
+
+    {id:'W4',d:'A',t:'2D Array Address',q:'int a[4][5] in column-major order, base 500, element size 2 bytes, indices from 0. Find address of a[2][3].',
+     f:'Column-major (m×n): <code>Addr(a[i][j]) = B + [(j − LC)·m + (i − LR)] · w</code>',
+     s:`<p>Given: <code>B = 500, m = 4 (rows), n = 5 (cols), w = 2, LR = LC = 0, i = 2, j = 3</code>.<br><code>Addr = 500 + [(3 − 0)×4 + (2 − 0)] × 2 = 500 + (12 + 2) × 2 = 500 + 28 = 528</code>.</p>`,
+     a:'528',
+     tr:'Row-major trap! Agar row-major hota toh 500 + (2×5 + 3)×2 = 526 aata. Column-major mein hamesha j ko m (rows) se multiply karo.'},
+
+    {id:'W5',d:'A',t:'Loop Count',q:'How many times is x++ executed? for(i=n; i>0; i/=3) for(j=0; j<10; j++) x++; with n = 81.',
+     f:'Nested independent loops: Total executions = (Outer iterations) × (Inner iterations). Integer division 1/3 = 0.',
+     s:`<p>Outer loop <code>i</code> values: <code>81 → 27 → 9 → 3 → 1</code> (phir <code>1/3 = 0</code>, loop stops) ⇒ <strong>5 iterations</strong>.<br>Inner loop <code>j = 0..9</code> ⇒ <strong>10 iterations</strong>.<br>Total = <code>5 × 10 = 50</code>.</p>`,
+     a:'50 times',
+     tr:'i = 1 wali iteration bhoolna mat! 81 = 3⁴ hai, isliye iterations = 4 + 1 = 5.'},
+
+    // SECTION B
+    {id:'W6',d:'B',t:'Complete Binary Tree',q:'Number of nodes in a complete binary tree of height 5 (root at 0) is at least?',
+     f:'Height h (root=0) ke complete binary tree mein levels 0..(h−1) full hote hain (<code>2^h − 1</code> nodes) + kam se kam 1 node level h par ⇒ Min = <strong><code>2^h</code></strong>, Max = <strong><code>2^(h+1) − 1</code></strong>.',
+     s:`<p>Levels 0 to 4 full = <code>1 + 2 + 4 + 8 + 16 = 2⁵ − 1 = 31</code> nodes.<br>Level 5 par minimum <strong>1 node</strong> zaroori hai taaki height 5 bane.<br>Min nodes = <code>31 + 1 = 32</code> (Max = <code>2⁶ − 1 = 63</code>).</p>
+        <div class="svg-wrap"><svg viewBox="0 0 520 82"><g font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+        <rect x="20" y="10" width="380" height="30" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="210" y="29" fill="var(--blue)">Levels 0–4 Completely Full: 1+2+4+8+16 = 31 nodes</text>
+        <rect x="20" y="48" width="90" height="24" rx="6" fill="var(--green)"/><text x="65" y="64" fill="#fff">Lvl 5: ≥1</text>
+        <rect x="116" y="48" width="284" height="24" rx="6" fill="var(--panel2)" stroke="var(--muted)" stroke-dasharray="3 2"/><text x="258" y="64" fill="var(--muted)">Optional up to 31 more (Max total 63)</text>
+        </g></svg></div>`,
+     a:'At least 32 nodes (Max 63)',
+     tr:'Root at level 0 vs level 1 dhyan se padho — root at 0 par min nodes hamesha 2^h hota hai!'},
+
+    {id:'W7',d:'B',t:'Bottom-Up Max-Heap',q:'Max-heap built from [4, 10, 3, 5, 1] using bottom-up heapify. Final array?',
+     f:'1-based array mein last internal node = <code>⌊n/2⌋</code> se index 1 tak sift-down (swap with larger child) karo.',
+     s:`<p><code>n = 5 ⇒ ⌊5/2⌋ = 2</code>. Start at index 2:</p>
+        <div class="step-row">
+          <span class="step-pill">Init: [4, 10, 3, 5, 1]</span><span>→</span>
+          <span class="step-pill">Idx 2 (10 ≥ 5,1): OK</span><span>→</span>
+          <span class="step-pill">Idx 1: swap 4↔10 → [10, 4, 3, 5, 1]</span><span>→</span>
+          <span class="step-pill fin">Sift 4↔5 → [10, 5, 3, 4, 1]</span>
+        </div>`,
+     a:'[10, 5, 3, 4, 1]',
+     tr:'Swap karne ke baad naye index par phir se children check karna mat bhulo (4 ko 5 se dubara swap karna pada)!'},
+
+    {id:'W8',d:'B',t:'Linear Probing',q:'Hash table of size 11, h(k) = k mod 11, linear probing. Insert 22, 33, 44, 15. Position of 15?',
+     f:'Slot occupied ho toh <code>(h(k) + i) mod m</code> check karo jab tak empty slot na mile.',
+     s:`<p><code>22%11 = 0</code> → slot 0 · <code>33%11 = 0</code> (full) → slot 1 · <code>44%11 = 0</code> (0,1 full) → slot 2 · <code>15%11 = 4</code> (empty!) → <strong>slot 4</strong>.</p>
+        <div class="hash-grid">
+          <div class="h-cell hit"><small>0</small>22</div><div class="h-cell hit"><small>1</small>33</div><div class="h-cell hit"><small>2</small>44</div><div class="h-cell"><small>3</small>—</div>
+          <div class="h-cell target"><small>4</small>15 ✓</div><div class="h-cell"><small>5</small>—</div><div class="h-cell"><small>6</small>—</div><div class="h-cell"><small>7</small>—</div>
+          <div class="h-cell"><small>8</small>—</div><div class="h-cell"><small>9</small>—</div><div class="h-cell"><small>10</small>—</div>
+        </div>`,
+     a:'Position 4',
+     tr:'Primary clustering 0,1,2 par hui, par 15 seedha slot 4 par gaya — bina collision ke!'},
+
+    {id:'W9',d:'B',t:'Directed Graph Edges',q:'Directed graph with 6 vertices. Maximum number of edges (no self-loops)?',
+     f:'Har vertex baaki <code>(n − 1)</code> vertices ko directed edge bhej sakta hai ⇒ <code>n(n − 1)</code>.',
+     s:`<p><code>n = 6</code> ⇒ <code>6 × (6 − 1) = 6 × 5 = 30</code> directed edges.</p>`,
+     a:'30 edges',
+     tr:'Undirected graph mein n(n−1)/2 = 15 hota hai; directed mein divide by 2 NAHI karte!'},
+
+    {id:'W10',d:'B',t:'Master Theorem',q:'Solve recurrence T(n) = 3T(n/3) + n.',
+     f:'Master Theorem: <code>T(n) = aT(n/b) + Θ(n^k log^p n)</code>. Compare <code>a</code> vs <code>b^k</code>.',
+     s:`<p><code>a = 3, b = 3, k = 1, p = 0</code>.<br><code>b^k = 3¹ = 3 = a</code> ⇒ <strong>Case 2</strong>: <code>Θ(n^k log^(p+1) n) = Θ(n log n)</code>.</p>`,
+     a:'Θ(n log n)',
+     tr:'Jab a == b^k ho toh bas f(n) mein ek log n multiply kar do!'},
+
+    {id:'W11',d:'B',t:'Linear Recurrence',q:'Recurrence T(n) = T(n−1) + n, T(1) = 1. Find T(5).',
+     f:'Substitution / telescoping sum: <code>T(n) = 1 + 2 + … + n = n(n + 1)/2</code>.',
+     s:`<p><code>T(5) = 5 + T(4) = 5 + 4 + 3 + 2 + 1 = 15</code>. General complexity = <code>O(n²)</code>.</p>`,
+     a:'T(5) = 15 · General: O(n²)',
+     tr:'n(n+1)/2 formula se 5×6/2 = 15 turant mil jaata hai.'},
+
+    {id:'W12',d:'B',t:'Selection Sort Swaps',q:'Number of swaps made by selection sort on [3, 1, 2]?',
+     f:'Har pass i mein unsorted part ka min dhoondh kar index i se swap karo (at most n−1 swaps).',
+     s:`<p>Pass 1: min <code>1</code> (idx 1) swaps with <code>3</code> (idx 0) → <code>[1, 3, 2]</code> (1 swap).<br>Pass 2: min <code>2</code> (idx 2) swaps with <code>3</code> (idx 1) → <code>[1, 2, 3]</code> (1 swap).<br>Total = <strong>2 swaps</strong>.</p>`,
+     a:'2 swaps',
+     tr:'Selection sort mein minimum swaps hote hain — worst case mein bhi max n−1 swaps!'},
+
+    {id:'W13',d:'B',t:'Inversion Count',q:'Find the number of inversions in [4, 3, 2, 1].',
+     f:'Inversion = pair <code>(i, j)</code> jahan <code>i &lt; j</code> par <code>A[i] &gt; A[j]</code>. Reverse-sorted array mein max inversions = <code>C(n, 2) = n(n−1)/2</code>.',
+     s:`<p>All 6 inverted pairs: <code>(4,3), (4,2), (4,1), (3,2), (3,1), (2,1)</code>.<br>Formula: <code>4 × 3 / 2 = 6</code>.</p>`,
+     a:'6 inversions',
+     tr:'Insertion sort ke total swaps exact inversion count ke barabar hote hain!'},
+
+    // SECTION C
+    {id:'W14',d:'C',t:'Cache Size',q:'A 4-way set-associative cache has 256 sets and 32-byte blocks. Find cache size.',
+     f:'<code>Cache Size = Sets × Ways (k) × Block Size</code>.',
+     s:`<p><code>256 × 4 × 32 bytes = 1024 × 32 bytes = 32,768 bytes = 32 KB</code>.</p>`,
+     a:'32 KB',
+     tr:'Powers of 2 shortcut: 2⁸ × 2² × 2⁵ = 2¹⁵ bytes = 32 KB.'},
+
+    {id:'W15',d:'C',t:'Direct-Mapped Split',q:'Memory 1 GB byte-addressable, cache 1 MB, block 64 B, direct mapped. Find Tag, Index, Offset bits.',
+     f:'<code>Addr = log₂(RAM)</code> · <code>Offset = log₂(Block)</code> · <code>Index = log₂(Cache/Block)</code> · <code>Tag = Addr − Index − Offset</code>.',
+     s:`<p><code>RAM = 1 GB = 2³⁰ ⇒ 30 bits</code> · <code>Block = 64 B = 2⁶ ⇒ Offset = 6</code> · <code>Lines = 2²⁰/2⁶ = 2¹⁴ ⇒ Index = 14</code> · <code>Tag = 30 − 14 − 6 = 10</code>.</p>
+        <div class="bit-bar"><div style="flex:10;background:var(--blue)">Tag (10b)</div><div style="flex:14;background:var(--cyan);color:#061a24">Index (14b)</div><div style="flex:6;background:var(--green)">Offset (6b)</div></div>`,
+     a:'Tag = 10 · Index = 14 · Offset = 6',
+     tr:'Direct-mapped mein Index + Offset hamesha log₂(Cache Size) = 20 hota hai!'},
+
+    {id:'W16',d:'C',t:'Average CPI',q:'Program: 40% ALU (1 cyc), 30% load (3 cyc), 20% store (2 cyc), 10% branch (2 cyc). Average CPI?',
+     f:'<code>Avg CPI = Σ (Fraction_i × CPI_i)</code>.',
+     s:`<p><code>0.4(1) + 0.3(3) + 0.2(2) + 0.1(2) = 0.4 + 0.9 + 0.4 + 0.2 = 1.9</code>.</p>`,
+     a:'1.9 cycles/instruction',
+     tr:'Percentages ka sum 100% (1.0) check kar lo calculation ke pehle.'},
+
+    {id:'W17',d:'C',t:'Machine Speedup',q:'Machine A: 2 GHz, CPI 2. Machine B: 1.5 GHz, CPI 1.2. Which is faster for the same program, and by how much?',
+     f:'Same program (same IC) ke liye <code>CPU Time ∝ CPI / Clock Rate</code>. Kam time = faster!',
+     s:`<p><code>Time_A ∝ 2 / 2 = 1.0</code> · <code>Time_B ∝ 1.2 / 1.5 = 0.8</code>.<br>Speedup of B over A = <code>1.0 / 0.8 = 1.25×</code> (25% faster).</p>`,
+     a:'Machine B is faster by 1.25×',
+     tr:'Higher GHz hamesha faster nahi hota — kam CPI clock speed ko beat kar sakta hai!'},
+
+    {id:'W18',d:'C',t:'Disk Capacity',q:'Disk: 8 surfaces, 1024 tracks/surface, 256 sectors/track, 512 bytes/sector. Find capacity.',
+     f:'<code>Capacity = Surfaces × Tracks × Sectors × Bytes/sector</code>.',
+     s:`<p>Convert to powers of 2: <code>2³ × 2¹⁰ × 2⁸ × 2⁹ = 2^(3+10+8+9) = 2³⁰ bytes = 1 GB</code>.</p>`,
+     a:'1 GB',
+     tr:'2¹⁰ = 1 KB, 2²⁰ = 1 MB, 2³⁰ = 1 GB — powers add karne se zero calculation mistake hoti hai.'},
+
+    {id:'W19',d:'C',t:'Disk Sector Read',q:'Disk at 7200 RPM, seek 4 ms, 500 sectors per track. Time to read one sector?',
+     f:'<code>Total = Seek + Avg Rotational Latency (0.5 rot) + Transfer Time (1 rot / sectors)</code>.',
+     s:`<p>1 rotation = <code>60,000 ms / 7200 = 8.333 ms</code>.<br>Avg rotational latency = <code>8.333 / 2 = 4.167 ms</code>.<br>Transfer time (1 sector) = <code>8.333 / 500 = 0.017 ms</code>.<br>Total = <code>4 + 4.167 + 0.017 ≈ 8.19 ms</code>.</p>`,
+     a:'≈ 8.19 ms',
+     tr:'RPM ko ms mein badalne ke liye seedha 60,000 / RPM karo!'},
+
+    {id:'W20',d:'C',t:'Pipeline with Stalls',q:'6-stage pipeline, stage time 2 ns, 1000 instructions, 20% need 1 stall cycle each. Total time?',
+     f:'<code>Total Time = [(k + n − 1) + Stall Cycles] × t_p</code>.',
+     s:`<p>Ideal cycles = <code>6 + 1000 − 1 = 1005</code> ⇒ <code>1005 × 2 = 2010 ns</code>.<br>Stall cycles = <code>20% of 1000 = 200</code> ⇒ <code>200 × 2 = 400 ns</code>.<br>Total = <code>2010 + 400 = 2410 ns</code>.</p>`,
+     a:'2410 ns',
+     tr:'Total cycles (1005 + 200 = 1205) × 2 ns = 2410 ns — dono tarah se verify kar lo.'},
+
+    // SECTION D
+    {id:'W21',d:'D',t:'SRTF Scheduling',q:'Processes (AT, BT): P1(0,7), P2(2,4), P3(4,1), P4(5,4). Find average WT with SRTF.',
+     f:'Har arrival par remaining BT compare karo; chota aaye toh preempt karo. <code>TAT = CT − AT</code>, <code>WT = TAT − BT</code>.',
+     s:`<div class="gantt"><div class="g-seg g1" style="flex:2">P1<small>0–2</small></div><div class="g-seg g2" style="flex:2">P2<small>2–4</small></div><div class="g-seg g3" style="flex:1">P3<small>4–5</small></div><div class="g-seg g2" style="flex:2">P2<small>5–7</small></div><div class="g-seg g4" style="flex:4">P4<small>7–11</small></div><div class="g-seg g1" style="flex:5">P1<small>11–16</small></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Proc</th><th class="num">AT</th><th class="num">BT</th><th class="num">CT</th><th class="num">TAT</th><th class="num">WT</th></tr></thead><tbody>
+        <tr><td>P1</td><td class="num">0</td><td class="num">7</td><td class="num">16</td><td class="num">16</td><td class="num">9</td></tr>
+        <tr><td>P2</td><td class="num">2</td><td class="num">4</td><td class="num">7</td><td class="num">5</td><td class="num">1</td></tr>
+        <tr><td>P3</td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>P4</td><td class="num">5</td><td class="num">4</td><td class="num">11</td><td class="num">6</td><td class="num">2</td></tr>
+        </tbody></table></div>
+        <p>Avg WT = <code>(9 + 1 + 0 + 2) / 4 = 12 / 4 = 3</code>.</p>`,
+     a:'Avg WT = 3',
+     tr:'WT = TAT − original BT (remaining BT nahi!).'},
+
+    {id:'W22',d:'D',t:'Non-Preemptive SJF',q:'Same processes P1(0,7), P2(2,4), P3(4,1), P4(5,4) with non-preemptive SJF. Find average WT.',
+     f:'Ek baar process start ho gaya toh finish hone tak preempt nahi hota.',
+     s:`<div class="gantt"><div class="g-seg g1" style="flex:7">P1<small>0–7</small></div><div class="g-seg g3" style="flex:1">P3<small>7–8</small></div><div class="g-seg g2" style="flex:4">P2<small>8–12</small></div><div class="g-seg g4" style="flex:4">P4<small>12–16</small></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Proc</th><th class="num">AT</th><th class="num">BT</th><th class="num">CT</th><th class="num">TAT</th><th class="num">WT</th></tr></thead><tbody>
+        <tr><td>P1</td><td class="num">0</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">0</td></tr>
+        <tr><td>P2</td><td class="num">2</td><td class="num">4</td><td class="num">12</td><td class="num">10</td><td class="num">6</td></tr>
+        <tr><td>P3</td><td class="num">4</td><td class="num">1</td><td class="num">8</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>P4</td><td class="num">5</td><td class="num">4</td><td class="num">16</td><td class="num">11</td><td class="num">7</td></tr>
+        </tbody></table></div>
+        <p>Avg WT = <code>(0 + 6 + 3 + 7) / 4 = 16 / 4 = 4</code>.</p>`,
+     a:'Avg WT = 4',
+     tr:'t=8 par P2(4) aur P4(4) tie hain → chota AT / PID (P2) pehle chalta hai.'},
+
+    {id:'W23',d:'D',t:'Deadlock Resource Bound',q:'A system has 4 processes and 9 tape drives; each process needs at most 3. Can deadlock occur?',
+     f:'Deadlock-free minimum resources = <code>n(k − 1) + 1</code>.',
+     s:`<p><code>n = 4, k = 3</code> ⇒ Min needed = <code>4(3 − 1) + 1 = 8 + 1 = 9</code>.<br>Available = <code>9 ≥ 9</code> ⇒ <strong>No deadlock can occur!</strong></p>`,
+     a:'No deadlock (Safe)',
+     tr:'8 drives par sab 2-2 pakad kar atak sakte the; 9th drive kisi ek ko finish karwa degi.'},
+
+    {id:'W24',d:'D',t:'Paging Address Split',q:'Page size 512 bytes. Logical address 3000. Find page number and offset.',
+     f:'<code>Page = ⌊LA / Page Size⌋</code> · <code>Offset = LA mod Page Size</code>.',
+     s:`<p><code>3000 ÷ 512 = 5</code> (since <code>5 × 512 = 2560</code>), remainder = <code>3000 − 2560 = 440</code>.</p>`,
+     a:'Page 5, Offset 440',
+     tr:'Verify: 5 × 512 + 440 = 2560 + 440 = 3000 ✓.'},
+
+    {id:'W25',d:'D',t:'LRU Page Replacement',q:'Reference string 0, 1, 2, 0, 3, 0, 4, 2, 3 with 3 frames. Count page faults with LRU.',
+     f:'Miss hone par woh page nikalo jo piche sabse zyada time se use nahi hua. Hit par recency update karo!',
+     s:`<div class="table-wrap"><table><thead><tr><th>Ref</th><th>Frames (LRU → MRU)</th><th>Status</th></tr></thead><tbody>
+        <tr><td>0</td><td>[0]</td><td>Fault 1</td></tr><tr><td>1</td><td>[0, 1]</td><td>Fault 2</td></tr>
+        <tr><td>2</td><td>[0, 1, 2]</td><td>Fault 3</td></tr><tr><td>0</td><td>[1, 2, 0]</td><td><strong>Hit</strong></td></tr>
+        <tr><td>3</td><td>[2, 0, 3] (evict 1)</td><td>Fault 4</td></tr><tr><td>0</td><td>[2, 3, 0]</td><td><strong>Hit</strong></td></tr>
+        <tr><td>4</td><td>[3, 0, 4] (evict 2)</td><td>Fault 5</td></tr><tr><td>2</td><td>[0, 4, 2] (evict 3)</td><td>Fault 6</td></tr>
+        <tr><td>3</td><td>[4, 2, 3] (evict 0)</td><td>Fault 7</td></tr>
+        </tbody></table></div>`,
+     a:'7 page faults (2 hits)',
+     tr:'Hit hone par page ko MRU (most recent) banana mat bhulo — warna galat victim evict hoga!'},
+
+    {id:'W26',d:'D',t:'Demand Paging EAT',q:'Page fault service 10 ms, memory access 100 ns. Max page fault rate p so EAT ≤ 200 ns?',
+     f:'<code>EAT = (1 − p)·m + p·s</code> (dono ko same unit ns mein convert karo!).',
+     s:`<p><code>10 ms = 10⁷ ns</code>.<br><code>200 ≥ 100(1 − p) + 10⁷ p ⇒ 100 ≥ p(10⁷ − 100) ⇒ p ≤ 100 / 9,999,900 ≈ 10⁻⁵</code> (1 in 100,000).</p>`,
+     a:'p ≤ 10⁻⁵ (1 in 100,000)',
+     tr:'Unit trap: 1 ms = 10⁶ ns! Milliseconds aur nanoseconds ko mix mat karna.'},
+
+    {id:'W27',d:'D',t:'UNIX inode Max File Size',q:'Block 2 KB, pointer 4 bytes. File system uses 8 direct, 1 single indirect and 1 double indirect pointers. Max file size?',
+     f:'<code>k = B / p</code> · <code>Max Size = (d + k + k²) × B</code>.',
+     s:`<p><code>k = 2048 / 4 = 512</code>.<br>Total data blocks = <code>8 + 512 + 512² = 8 + 512 + 262,144 = 262,664 blocks</code>.<br>Size = <code>262,664 × 2 KB = 525,328 KB ≈ 513 MB</code>.</p>`,
+     a:'≈ 513 MB (525,328 KB)',
+     tr:'Double indirect part (k² × B = 512 MB) hi lagbhag poora answer dominate karta hai!'},
+
+    // SECTION E
+    {id:'W28',d:'E',t:'Candidate Keys',q:'R(A,B,C,D): A→B, B→C, C→D, D→A. Find all candidate keys.',
+     f:'Har attribute ka closure X⁺ nikalo; jo sabko determine kare aur minimal ho, woh CK hai.',
+     s:`<p>Cyclic FDs: <code>A⁺ = ABCD</code>, <code>B⁺ = BCDA</code>, <code>C⁺ = CDAB</code>, <code>D⁺ = DABC</code>.<br>Har single attribute poora relation determine karta hai ⇒ <strong>4 candidate keys: A, B, C, D</strong>.</p>`,
+     a:'A, B, C, D (4 candidate keys)',
+     tr:'Cyclic chain A→B→C→D→A mein hamesha har single attribute ek candidate key hota hai!'},
+
+    {id:'W29',d:'E',t:'Super Keys Count',q:'R(A,B,C,D,E) with candidate keys A and BC. Find number of super keys.',
+     f:'Inclusion–Exclusion: <code>|S_A ∪ S_BC| = |S_A| + |S_BC| − |S_ABC|</code>.',
+     s:`<p>Containing A: <code>2^(5−1) = 16</code>.<br>Containing BC: <code>2^(5−2) = 8</code>.<br>Containing both (ABC): <code>2^(5−3) = 4</code>.<br>Total = <code>16 + 8 − 4 = 20</code>.</p>`,
+     a:'20 super keys',
+     tr:'Overlap (containing both A and BC) minus karna mat bhulo, warna 24 galat answer aayega!'},
+
+    {id:'W30',d:'E',t:'File Blocking & Search',q:'5000 records, 200 bytes each, block 4096 bytes, unspanned. Blocks needed & binary search cost?',
+     f:'<code>bfr = ⌊B / R⌋</code> · <code>Blocks = ⌈r / bfr⌉</code> · Binary search = <code>⌈log₂(Blocks)⌉</code>.',
+     s:`<p><code>bfr = ⌊4096 / 200⌋ = 20</code> records/block.<br><code>Blocks = 5000 / 20 = 250</code> blocks.<br>Binary search = <code>⌈log₂ 250⌉ = 8</code> block accesses (since <code>2⁷ = 128 &lt; 250 ≤ 256 = 2⁸</code>).</p>`,
+     a:'250 blocks · 8 block accesses',
+     tr:'Unspanned mein hamesha floor(B/R) lo — 96 bytes per block waste hote hain.'},
+
+    {id:'W31',d:'E',t:'Concurrent Schedules',q:'Three transactions with 2, 2 and 1 operations. Number of concurrent schedules?',
+     f:'Multinomial formula: <code>(n₁ + n₂ + n₃)! / (n₁! n₂! n₃!)</code>.',
+     s:`<p>Total ops = <code>2 + 2 + 1 = 5</code>.<br>Schedules = <code>5! / (2! × 2! × 1!) = 120 / 4 = 30</code>.</p>`,
+     a:'30 schedules',
+     tr:'Agar sirf serial schedules puchta toh answer 3! = 6 hota.'},
+
+    {id:'W32',d:'E',t:'SQL HAVING Trap',q:'EMP has 100 rows, 10 departments with 10 employees each. SELECT dept, COUNT(*) FROM EMP GROUP BY dept HAVING COUNT(*) > 10; — how many rows returned?',
+     f:'<code>HAVING</code> grouping ke baad aggregate condition check karta hai.',
+     s:`<p>Har department mein exact <code>10</code> employees hain.<br>Condition hai strict <code>COUNT(*) &gt; 10</code> (<code>10 &gt; 10</code> is FALSE for every dept) ⇒ <strong>0 rows</strong>.</p>`,
+     a:'0 rows',
+     tr:'Strict > vs >= exam ka favourite trap hai — hamesha symbol dhyaan se padho!'},
+
+    // SECTION F
+    {id:'W33',d:'F',t:'IPv4 Subnetting',q:'IP 200.10.20.70/27. Find network address and broadcast address.',
+     f:'<code>/27</code> ⇒ 4th octet mein <code>32 − 27 = 5</code> host bits ⇒ block size = <code>2⁵ = 32</code>.',
+     s:`<p>Multiples of 32: <code>0, 32, 64, 96, …</code>.<br><code>70</code> lies in <code>64 to 95</code>.<br>Network = <strong>200.10.20.64</strong> · Broadcast = <strong>200.10.20.95</strong>.</p>`,
+     a:'Net: 200.10.20.64 · Bcast: 200.10.20.95',
+     tr:'Broadcast hamesha next network (96) minus 1 = 95 hota hai.'},
+
+    {id:'W34',d:'F',t:'Subnetting Count',q:'How many /26 subnets can be made from a /22 block, and hosts per subnet?',
+     f:'Borrowed bits <code>s = 26 − 22 = 4</code> ⇒ <code>2^s</code> subnets. Host bits <code>h = 32 − 26 = 6</code> ⇒ <code>2^h − 2</code> usable hosts.',
+     s:`<p>Subnets = <code>2⁴ = 16</code>.<br>Usable hosts/subnet = <code>2⁶ − 2 = 64 − 2 = 62</code>.</p>`,
+     a:'16 subnets · 62 hosts/subnet',
+     tr:'Usable hosts mein hamesha −2 (network + broadcast) subtract karo.'},
+
+    {id:'W35',d:'F',t:'Stop-and-Wait Efficiency',q:'Link 10 Mbps, distance 2000 km, v = 2×10⁸ m/s, frame 10,000 bits. Find stop-and-wait efficiency.',
+     f:'<code>T_t = L / B</code>, <code>T_p = d / v</code>, <code>a = T_p / T_t</code>, <code>η = 1 / (1 + 2a)</code>.',
+     s:`<p><code>T_t = 10,000 / 10⁷ = 1 ms</code>.<br><code>T_p = (2×10⁶ m) / (2×10⁸ m/s) = 10 ms</code>.<br><code>a = 10 / 1 = 10</code> ⇒ <code>η = 1 / (1 + 20) = 1/21 ≈ 4.76% ≈ 4.8%</code>.</p>`,
+     a:'≈ 4.8% (1/21)',
+     tr:'2000 km = 2 × 10⁶ metres — km se m conversion mein zero mat bhulo!'},
+
+    {id:'W36',d:'F',t:'CRC Modulo-2 Division',q:'Data 100100, generator 1101. Find CRC and transmitted frame.',
+     f:'Generator degree <code>r = 3</code> (4 bits − 1) ⇒ data ke aage 3 zeros lagao aur XOR (mod-2) divide karo.',
+     s:`<pre>Dividend: 100100000  |  Divisor: 1101
+1001 ⊕ 1101 = 0100  → bring down 0 → 1000
+1000 ⊕ 1101 = 0101  → bring down 0 → 1010
+1010 ⊕ 1101 = 0111  → bring down 0 → 1110
+1110 ⊕ 1101 = 0011  → bring down 0,0 → 1100
+1100 ⊕ 1101 = 0001  ⇒ Remainder (CRC) = 001</pre>
+        <p>Transmitted frame = <code>100100</code> + <code>001</code> = <strong>100100001</strong>.</p>`,
+     a:'CRC: 001 · Frame: 100100001',
+     tr:'Mod-2 division mein koi borrow nahi hota — bas same bit 0, different bit 1 (XOR)!'},
+
+    {id:'W37',d:'F',t:'TCP Max Throughput',q:'TCP: RTT 50 ms, window 64 KB. Find maximum throughput.',
+     f:'<code>Max Throughput = Window Size (bits) / RTT (sec)</code>.',
+     s:`<p><code>(64 × 1024 × 8 bits) / 0.05 s = 524,288 / 0.05 = 10,485,760 bps ≈ 10.5 Mbps</code>.</p>`,
+     a:'≈ 10.5 Mbps',
+     tr:'Bytes ko bits mein (× 8) aur ms ko seconds mein (÷ 1000) convert karna zaroori hai.'},
+
+    {id:'W38',d:'F',t:'TCP cwnd Growth',q:'Give cwnd sequence with threshold 8, starting at 1, no loss, for 6 RTTs.',
+     f:'Slow start (<code>cwnd &lt; ssthresh</code>): doubles each RTT. Congestion avoidance (<code>cwnd ≥ ssthresh</code>): +1 each RTT.',
+     s:`<p>RTT 1: <code>1</code> → RTT 2: <code>2</code> → RTT 3: <code>4</code> → RTT 4: <code>8</code> (threshold hit!) → RTT 5: <code>9</code> → RTT 6: <code>10</code>.</p>`,
+     a:'1, 2, 4, 8, 9, 10',
+     tr:'Threshold 8 par pahunchte hi exponential band aur linear (+1) shuru!'},
+
+    // SECTION G
+    {id:'W39',d:'G',t:'CPM Critical Path',q:'Activities: A (4 days), B (6, after A), C (3, after A), D (5, after B and C). Find project duration, critical path & slack of C.',
+     f:'Critical path = longest path through network (zero slack). <code>Slack = Project Dur − Path Dur</code>.',
+     s:`<div class="svg-wrap"><svg viewBox="0 0 540 120"><g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+        <line x1="94" y1="54" x2="210" y2="30" stroke="var(--coral)" stroke-width="2.4"/><line x1="274" y1="30" x2="390" y2="54" stroke="var(--coral)" stroke-width="2.4"/>
+        <line x1="94" y1="66" x2="210" y2="90" stroke="var(--blue)" stroke-width="1.8"/><line x1="274" y1="90" x2="390" y2="66" stroke="var(--blue)" stroke-width="1.8"/>
+        <rect x="30" y="42" width="64" height="34" rx="7" fill="var(--coral)"/><text x="62" y="63" fill="#fff">A (4)</text>
+        <rect x="210" y="12" width="64" height="34" rx="7" fill="var(--coral)"/><text x="242" y="33" fill="#fff">B (6)</text>
+        <rect x="210" y="74" width="64" height="34" rx="7" fill="var(--quote)" stroke="var(--blue)"/><text x="242" y="95" fill="var(--blue)">C (3)</text>
+        <rect x="390" y="42" width="64" height="34" rx="7" fill="var(--coral)"/><text x="422" y="63" fill="#fff">D (5)</text>
+        </g></svg></div>
+        <p>Path <code>A–B–D = 4 + 6 + 5 = 15 days</code> · Path <code>A–C–D = 4 + 3 + 5 = 12 days</code>.<br>Critical Path = <strong>A–B–D (15 days)</strong> · Slack of C = <code>15 − 12 = 3 days</code>.</p>`,
+     a:'Duration 15 · Critical Path A–B–D · Slack(C) = 3',
+     tr:'Critical path hamesha LONGEST path hota hai, shortest nahi!'},
+
+    {id:'W40',d:'G',t:'Cyclomatic Complexity',q:'Flow graph: 12 edges, 10 nodes, 2 connected components. Find V(G).',
+     f:'<code>V(G) = E − N + 2P</code> (P = number of connected components).',
+     s:`<p><code>V(G) = 12 − 10 + 2(2) = 2 + 4 = 6</code>.</p>`,
+     a:'V(G) = 6',
+     tr:'Exam trap: P=2 diya hai, toh +2P = +4 add karo, +2 nahi!'},
+
+    {id:'W41',d:'G',t:'Basic COCOMO',q:'Organic project, 8 KLOC. Find effort with basic COCOMO.',
+     f:'Basic COCOMO Organic: <code>E = 2.4 × (KLOC)^1.05</code> person-months.',
+     s:`<p><code>8^1.05 ≈ 8.88</code> ⇒ <code>E = 2.4 × 8.88 ≈ 21.3 PM</code>.</p>`,
+     a:'≈ 21.3 person-months',
+     tr:'Organic (2.4, 1.05), Semi-detached (3.0, 1.12), Embedded (3.6, 1.20) yaad rakho!'},
+
+    {id:'W42',d:'G',t:'Defect Removal Efficiency',q:'1200 defects found in testing, 300 after release. Find Defect Removal Efficiency (DRE).',
+     f:'<code>DRE = E / (E + D)</code> (E = found before delivery, D = found after).',
+     s:`<p><code>DRE = 1200 / (1200 + 300) = 1200 / 1500 = 0.8 = 80%</code>.</p>`,
+     a:'80% (0.8)',
+     tr:'Denominator mein TOTAL defects (E + D = 1500) aata hai, sirf 1200 ya 300 nahi.'},
+
+    // SECTION H
+    {id:'W43',d:'H',t:'RSA Private Key d',q:'RSA: p = 13, q = 17, e = 5. Find d.',
+     f:'<code>φ(n) = (p − 1)(q − 1)</code> · Find <code>d</code> such that <code>e·d ≡ 1 (mod φ)</code>.',
+     s:`<p><code>φ = 12 × 16 = 192</code>.<br>Check <code>(k·192 + 1) / 5</code>: for <code>k = 2</code>, <code>(384 + 1) / 5 = 385 / 5 = 77</code>.<br>Verify: <code>5 × 77 = 385 = 2×192 + 1 ≡ 1 (mod 192)</code> ✓.</p>`,
+     a:'d = 77',
+     tr:'Shortcut: (k·φ + 1) ko e se divide karo k=1,2,3... ke liye jab tak exact integer na mile!'},
+
+    {id:'W44',d:'H',t:'RSA Encryption',q:'RSA: n = 15, e = 3. Encrypt M = 7.',
+     f:'<code>C = M^e mod n</code>.',
+     s:`<p><code>7³ = 343</code>.<br><code>343 = 22 × 15 + 13</code> ⇒ <code>343 mod 15 = 13</code>.</p>`,
+     a:'C = 13',
+     tr:'343 = 330 + 13 (330 divisible by 15) ⇒ remainder 13 turant!'},
+
+    {id:'W45',d:'H',t:'Diffie-Hellman',q:'Diffie-Hellman: p = 17, g = 3, a = 4, b = 5. Find shared key K.',
+     f:'<code>A = g^a mod p</code>, <code>B = g^b mod p</code>, <code>K = B^a mod p = A^b mod p</code>.',
+     s:`<p><code>A = 3⁴ mod 17 = 81 mod 17 = 13</code>.<br><code>B = 3⁵ mod 17 = 243 mod 17 = 5</code>.<br><code>K = 5⁴ mod 17 = 625 mod 17 = 13</code> (Verify: <code>13⁵ mod 17 = 13</code> ✓).</p>`,
+     a:'Shared Key K = 13',
+     tr:'Hamesha chote base (5⁴) ko choose karo 13⁵ ke bajaye — calculation 10× fast hogi!'},
+
+    {id:'W46',d:'H',t:'Brute-Force Time',q:'Brute force on a 40-bit key at 10⁹ keys/s. Worst-case time?',
+     f:'<code>Total Keys = 2^k</code> · <code>Time = 2^k / Rate</code>.',
+     s:`<p><code>2⁴⁰ = (2¹⁰)⁴ ≈ (1024)⁴ ≈ 1.0995 × 10¹² keys</code>.<br><code>Time = 1.1 × 10¹² / 10⁹ ≈ 1100 seconds ≈ 18.3 minutes</code>.</p>`,
+     a:'≈ 1100 s (≈ 18.3 minutes)',
+     tr:'2¹⁰ ≈ 10³ approximation se 2⁴⁰ ≈ 10¹² turant estimate ho jaata hai!'},
+
+    // SECTION I
+    {id:'W47',d:'I',t:'Double-Buffer VRAM',q:'Video RAM needed for 1280×1024 at 32 bits per pixel with double buffering?',
+     f:'<code>1 Buffer = W × H × (bpp / 8)</code> · Double buffering = <code>2 × 1 Buffer</code>.',
+     s:`<p>1 buffer = <code>1280 × 1024 × 4 bytes = 5,242,880 bytes = 5 MB</code>.<br>Double buffering = <code>2 × 5 MB = 10 MB</code>.</p>`,
+     a:'10 MB',
+     tr:'"Double buffering" keyword miss mat karo — 5 MB option trap hota hai!'},
+
+    {id:'W48',d:'I',t:'2D Composite Transform',q:'Translate triangle (1,1), (3,1), (2,4) by (2,−1), then scale about the origin by 2.',
+     f:'Step 1: <code>(x+2, y−1)</code> · Step 2: <code>(2x\', 2y\')</code> (order matters!).',
+     s:`<p>After Translate <code>(2, −1)</code>: <code>(3, 0), (5, 0), (4, 3)</code>.<br>After Scale <code>(×2)</code>: <strong><code>(6, 0), (10, 0), (8, 6)</code></strong>.</p>`,
+     a:'(6, 0), (10, 0), (8, 6)',
+     tr:'Agar pehle scale aur phir translate karte toh alag answer aata — non-commutative!'},
+
+    {id:'W49',d:'I',t:'Window to Viewport',q:'Window (10,10) to (60,60); viewport (0,0) to (100,50). Map point (35,35).',
+     f:'<code>s_x = Δx_v / Δx_w</code>, <code>x_v = x_vmin + (x_w − x_wmin)s_x</code>.',
+     s:`<p><code>s_x = 100 / (60 − 10) = 2</code> · <code>s_y = 50 / (60 − 10) = 1</code>.<br><code>x_v = 0 + (35 − 10)×2 = 50</code> · <code>y_v = 0 + (35 − 10)×1 = 25</code>.</p>`,
+     a:'(50, 25)',
+     tr:'Shortcut: (35,35) window ka exact centre hai, toh woh viewport (0–100, 0–50) ke exact centre (50,25) par map hoga!'},
+
+    {id:'W50',d:'I',t:'Perspective Projection',q:'Perspective projection, COP at origin, plane z = 5. Project (10, 20, 25).',
+     f:'<code>x_p = x·d / z</code>, <code>y_p = y·d / z</code>.',
+     s:`<p><code>x_p = 10 × 5 / 25 = 50 / 25 = 2</code>.<br><code>y_p = 20 × 5 / 25 = 100 / 25 = 4</code>.</p>`,
+     a:'(2, 4)',
+     tr:'Ratio d/z = 5/25 = 1/5 nikalo aur x, y dono ko 5 se divide kar do!'}
+  ];
+
+  // STATE (localStorage)
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  let state = lsG('bhel_appA_state', {}); // { W1: 'solved' | 'revise' }
+  let tryFirst = false, activeSF = 'all', activeDF = 'ALL';
+
+  // Theme
+  const root = document.documentElement;
+  try{const t=localStorage.getItem('bhel_appA_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  themeToggle.addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_appA_theme',n)}catch(e){}
+  });
+
+  // Render Domains & Problems
+  const content = document.getElementById('content');
+  const tocDesktop = document.getElementById('tocDesktop');
+  const tocMobile = document.getElementById('tocMobile');
+  const tocLinks = [];
+
+  DOMAINS.forEach(dom => {
+    const det = document.createElement('details');
+    det.className = 'chapter'; det.id = 'dom-' + dom.id; det.dataset.domain = dom.id; det.open = true;
+    det.innerHTML = `<summary><span class="ch-badge">${dom.range}</span> ${dom.name}</summary><div class="chapter-body"></div>`;
+    const body = det.querySelector('.chapter-body');
+
+    PROBLEMS.filter(p => p.d === dom.id).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'prob-card';
+      card.id = 'prob-' + p.id;
+      card.dataset.id = p.id;
+      card.dataset.domain = p.d;
+      card.dataset.search = `${p.id} ${p.t} ${p.q} ${p.f} ${p.a} ${p.tr}`.toLowerCase();
+
+      card.innerHTML = `
+        <div class="prob-head">
+          <div class="prob-id-wrap">
+            <span class="prob-id">${p.id}</span>
+            <span class="prob-tag">${p.t}</span>
+          </div>
+          <div class="prob-actions">
+            <button type="button" class="mark-btn solved" data-act="solved" data-pid="${p.id}">Solved ✓</button>
+            <button type="button" class="mark-btn revise" data-act="revise" data-pid="${p.id}">Revise ⚑</button>
+          </div>
+        </div>
+        <div class="prob-stmt">${p.q}</div>
+        <details class="sol-box" open>
+          <summary>Step-by-Step Solution &amp; Exam Trap</summary>
+          <div class="sol-inner">
+            <div class="f-box"><span class="lbl lbl-f">Formula &amp; Concept</span>${p.f}</div>
+            <div>${p.s}</div>
+            <div class="ans-pill">✓ Final Answer: ${p.a}</div>
+            <div class="t-box"><span class="lbl lbl-t">Exam Trap / Shortcut</span>${p.tr}</div>
+          </div>
+        </details>`;
+      body.appendChild(card);
+    });
+    content.appendChild(det);
+
+    // TOC link
+    [tocDesktop, tocMobile].forEach(nav => {
+      const a = document.createElement('a');
+      a.href = '#dom-' + dom.id;
+      a.innerHTML = `<span class="num">${dom.id}</span><span>${dom.name.slice(3)} (${dom.range})</span>`;
+      a.addEventListener('click', () => {
+        det.open = true;
+        const m = document.querySelector('.mobile-toc details');
+        if(m && window.innerWidth <= 780) m.open = false;
+      });
+      nav.appendChild(a);
+      tocLinks.push(a);
+    });
+  });
+
+  // Add Formula Ref to TOC
+  [tocDesktop, tocMobile].forEach(nav => {
+    const a = document.createElement('a');
+    a.href = '#sec-formulas';
+    a.innerHTML = `<span class="num">REF</span><span>Quick Formula Reference</span>`;
+    nav.appendChild(a);
+    tocLinks.push(a);
+  });
+
+  // Mastery State Sync
+  function syncUI(){
+    let solved = 0, revise = 0;
+    document.querySelectorAll('.prob-card').forEach(card => {
+      const pid = card.dataset.id, st = state[pid] || '';
+      if(st === 'solved') solved++;
+      if(st === 'revise') revise++;
+      card.classList.toggle('is-solved', st === 'solved');
+      card.classList.toggle('is-revise', st === 'revise');
+      card.querySelector('.mark-btn.solved').classList.toggle('on', st === 'solved');
+      card.querySelector('.mark-btn.revise').classList.toggle('on', st === 'revise');
+    });
+    progressPill.textContent = `Solved: ${solved}/50 | Revise: ${revise}`;
+    applyFilters();
+  }
+
+  content.addEventListener('click', e => {
+    const btn = e.target.closest('.mark-btn');
+    if(!btn) return;
+    const pid = btn.dataset.pid, act = btn.dataset.act;
+    state[pid] = (state[pid] === act) ? '' : act;
+    if(!state[pid]) delete state[pid];
+    lsS('bhel_appA_state', state);
+    syncUI();
+  });
+
+  // Try-First Mode & Solution Toggles
+  function setTryFirst(on){
+    tryFirst = on;
+    document.querySelectorAll('details.sol-box').forEach(d => d.open = !on);
+    tryFirstTop.classList.toggle('active-mode', on);
+    tryFirstHero.classList.toggle('active-mode', on);
+    tryFirstTop.textContent = on ? 'Try-First: ON' : 'Try-First Mode';
+    tryFirstHero.textContent = on ? '🎯 Try-First Mode: ON (Solutions Hidden)' : '🎯 Enable Try-First Mode';
+  }
+  tryFirstTop.addEventListener('click', () => setTryFirst(!tryFirst));
+  tryFirstHero.addEventListener('click', () => setTryFirst(!tryFirst));
+  revealAllSol.addEventListener('click', () => { setTryFirst(false); document.querySelectorAll('details.sol-box').forEach(d => d.open = true); });
+  hideAllSol.addEventListener('click', () => { setTryFirst(true); });
+
+  // Filtering & Search
+  function applyFilters(){
+    const q = search.value.trim().toLowerCase();
+    searchClear.style.display = q ? 'block' : 'none';
+    let totalShown = 0;
+    document.querySelectorAll('#content > details.chapter').forEach(domEl => {
+      const domId = domEl.dataset.domain;
+      let domShown = 0;
+      domEl.querySelectorAll('.prob-card').forEach(card => {
+        const pid = card.dataset.id, st = state[pid] || '';
+        const okDomain = activeDF === 'ALL' || domId === activeDF;
+        const okStatus = activeSF === 'all' || (activeSF === 'unsolved' && st !== 'solved') || (activeSF === 'revise' && st === 'revise') || (activeSF === 'solved' && st === 'solved');
+        const okSearch = !q || card.dataset.search.includes(q);
+        const show = okDomain && okStatus && okSearch;
+        card.style.display = show ? '' : 'none';
+        if(show){ domShown++; totalShown++; }
+      });
+      domEl.style.display = domShown > 0 ? '' : 'none';
+      if(q && domShown > 0) domEl.open = true;
+    });
+    noResults.style.display = totalShown ? 'none' : 'block';
+  }
+
+  document.querySelectorAll('#statusFilters .chip').forEach(c => c.addEventListener('click', () => {
+    activeSF = c.dataset.sf;
+    document.querySelectorAll('#statusFilters .chip').forEach(x => x.classList.toggle('active', x === c));
+    applyFilters();
+  }));
+  document.querySelectorAll('#domainFilters .chip').forEach(c => c.addEventListener('click', () => {
+    activeDF = c.dataset.df;
+    document.querySelectorAll('#domainFilters .chip').forEach(x => x.classList.toggle('active', x === c));
+    applyFilters();
+  }));
+  search.addEventListener('input', applyFilters);
+  searchClear.addEventListener('click', () => { search.value = ''; applyFilters(); search.focus(); });
+
+  expandAll.addEventListener('click', () => document.querySelectorAll('details.chapter').forEach(d => d.open = true));
+  collapseAll.addEventListener('click', () => document.querySelectorAll('details.chapter').forEach(d => d.open = false));
+  printBtn.addEventListener('click', () => {
+    document.querySelectorAll('details.chapter, details.sol-box').forEach(d => d.open = true);
+    window.print();
+  });
+
+  // Reading Progress
+  function updP(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
+    progressBar.style.width = pct + '%';
+    readPct.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', updP, {passive:true});
+  window.addEventListener('resize', updP);
+  syncUI();
+  updP();
+})();
+</script>
+</body>
+</html>

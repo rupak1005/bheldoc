@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Database and Information Systems — Chapter 5 Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match to BHEL Master Shell & Chapters 1–4
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;--panel:#ffffff;--panel2:#f8faff;--ink:#17233c;--muted:#66728a;
+  --line:#dfe5f0;--navy:#101a33;--navy2:#182748;--blue:#4263eb;--cyan:#25a6b8;
+  --coral:#e76f51;--green:#23856d;--gold:#a86b16;--shadow:0 12px 32px rgba(21,37,71,.08);
+  --code:#111b31;--codeink:#e5efff;--quote:#eef4ff;--tablehead:#eaf0ff;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;--panel:#151f34;--panel2:#1a2740;--ink:#edf2ff;--muted:#a7b3ca;
+  --line:#2c3a56;--navy:#080f1e;--navy2:#121e35;--blue:#91a6ff;--cyan:#62d1dc;
+  --coral:#ff9a7d;--green:#67c8a9;--gold:#f1bd68;--shadow:0 12px 32px rgba(0,0,0,.22);
+  --code:#080f1e;--codeink:#e5efff;--quote:#1b2a46;--tablehead:#202f4e;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em;
+  background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:1px 6px;color:var(--blue);
+}
+pre{
+  position:relative;background:var(--code);color:var(--codeink);
+  border:1px solid var(--line);border-radius:12px;padding:15px 18px;
+  overflow-x:auto;font:12.5px/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;
+  margin:12px 0 16px;white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:8px;right:8px;background:#223354;color:#e5efff;
+  border:1px solid #3c5482;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+.kw{color:#7da6ff;font-weight:700}
+.st{color:#8ce99a}
+.cm{color:#8fa4c8;font-style:italic}
+.nu{color:#ffd8a8}
+
+/* Progress Bar & Sticky Topbar */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:40px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:14px;display:grid;place-items:center;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:8px 54px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* Layout & Sidebar */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:272px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:5.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:30px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1040px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(125deg,#101a33 0%,#182748 52%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"DB";position:absolute;right:24px;bottom:-44px;font-size:185px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.1;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);border-radius:999px;color:#edf6ff;
+}
+
+/* Chapter Cards */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:15px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:16px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:10px 24px 24px}
+.chapter-body h3{font-size:17.5px;margin:20px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:5px}
+.chapter-body h3:first-child{margin-top:8px}
+.chapter-body h4{font-size:14.5px;margin:14px 0 6px;color:var(--blue)}
+.chapter-body p{margin:8px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* Semantic Callout Boxes */
+.box-def,.box-analogy,.box-formula,.box-trap,.box-example{
+  margin:13px 0;padding:12px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.box-analogy{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.box-formula{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.box-trap{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.box-example{
+  border-left-color:var(--blue);background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] .box-analogy{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .box-formula{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .box-trap{background:rgba(255,154,125,.11)}
+.box-lbl{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:5px;color:#fff;background:var(--blue);
+}
+.box-analogy .box-lbl{background:var(--gold)}
+.box-formula .box-lbl{background:var(--green)}
+.box-trap .box-lbl{background:var(--coral)}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* Tables & SVGs */
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:10px 0}
+.table-wrap{overflow-x:auto;margin:11px 0 16px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.svg-wrap{
+  margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);text-align:center;
+}
+.svg-wrap svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* Calculators */
+.calc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.calc-tab{
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+.calc-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.calc-panel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.calc-panel.active{display:block}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.calc-field input,.calc-field select{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;overflow-x:auto;
+}
+
+/* Practice Lab (50 MCQs) */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;margin:8px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard span.hl{color:var(--blue)}.quiz-scoreboard span.ok{color:var(--green)}.quiz-scoreboard span.bad{color:var(--coral)}
+.quiz-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-sel{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.q-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel);margin-bottom:11px}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;color:#fff;background:var(--blue)}
+.q-id.bonus{background:var(--gold)}
+.q-topic{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.q-text{font-weight:700;font-size:14px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.q-toggle{
+  margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--blue);
+  border-radius:7px;padding:4px 10px;font-size:11.8px;font-weight:700;
+}
+.explanation{
+  display:none;margin-top:9px;padding:11px 14px;border-radius:10px;
+  background:rgba(35,133,109,.08);border-left:4px solid var(--green);font-size:13px;line-height:1.58;
+}
+.explanation.show{display:block}
+.exp-wrong{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink);font-size:12.5px}
+
+/* Checklist */
+.chk-bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.chk-track{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.chk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:232px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}.hero::after{font-size:115px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}.chapter-body{padding:8px 14px 20px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:9.8pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.calc-tabs,.calc-grid,.quiz-controls,.q-toggle,.footer,.hero-tags{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 10px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:5px 0}
+  .box-def,.box-analogy,.box-formula,.box-trap,.box-example,.svg-wrap,.table-wrap,pre,.q-card{break-inside:avoid}
+  .explanation{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">DB</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 5 · Database &amp; Information Systems</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search BCNF, SQL, B+-tree, 2PL, ACID…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand all</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Chapter Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete beginner-friendly notes · Hinglish + English</div>
+      <h1>Database &amp; Information Systems</h1>
+      <p>Complete BHEL Chapter 5 study companion — ER &amp; UML design, relational algebra &amp; SQL, FDs &amp; normalisation up to BCNF/4NF, B+-trees &amp; indexing, transactions, 2PL, recovery, OLAP/data mining, IR metrics, and 50 MCQs with detailed step-by-step &amp; distractor explanations.</p>
+      <div class="hero-tags">
+        <span>22 sections</span>
+        <span>18 worked examples</span>
+        <span>10 SVG diagrams</span>
+        <span>4 live tools</span>
+        <span>50 MCQs w/ full explanations</span>
+        <span>Print-friendly</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Chapter Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ol>
+            <li>Explain why database systems are used &amp; describe the three-schema architecture.</li>
+            <li>Design a DB using ER diagrams &amp; UML class diagrams and convert to tables.</li>
+            <li>Write relational algebra, relational calculus &amp; SQL queries.</li>
+            <li>Find keys using functional dependencies &amp; normalise up to BCNF and 4NF.</li>
+            <li>Describe file organisation, indexing, B+-trees &amp; hashing, and solve numericals.</li>
+            <li>Explain query processing, transactions, serialisability, concurrency control &amp; recovery.</li>
+            <li>Describe data warehousing, data mining, information retrieval &amp; DBMS architecture.</li>
+          </ol>
+          <div class="box-trap">
+            <span class="box-lbl">OCR Symbols Restored in These Notes</span>
+            <p>Printed PDF scan mein jo symbols miss hue the, unhe correct kar diya gaya hai: UML private = <strong><code>-</code></strong> · SQL <code>LIKE</code> single-character wildcard = <strong><code>_</code></strong> · Relational Algebra rename = <strong><code>ρ</code></strong> &amp; natural join = <strong><code>⋈</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.1 INTRODUCTION -->
+      <details class="chapter" id="sec-5-1" data-num="5.1" open>
+        <summary><span class="ch-badge">5.1</span> Introduction &amp; Three-Schema Architecture</summary>
+        <div class="chapter-body">
+          <h3>5.1.1 Data, Information, Databases &amp; File-System Problems</h3>
+          <div class="box-def">
+            <span class="box-lbl">Simple Definition</span>
+            <p><strong>Data</strong> raw facts hain (jaise <code>"Asha"</code>, <code>"CSE"</code>, <code>"85"</code>). <strong>Information</strong> organised aur meaningful data hai (<code>"Asha of CSE scored 85 in DBMS"</code>). <strong>Database</strong> related data ka organised collection hai, aur <strong>DBMS</strong> woh software hai jo ise define, store, retrieve, update aur protect karta hai (MySQL, Oracle, PostgreSQL, SQL Server).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Old File-System Problem</th><th>Simple Hinglish Matlab</th><th>DBMS Solution</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Redundancy</strong></td><td>Same data alag-alag files mein baar-baar store</td><td>Centralised storage + normalisation</td></tr>
+                <tr><td><strong>Inconsistency</strong></td><td>Ek copy update hui, dusri purani reh gayi</td><td>Single source of truth</td></tr>
+                <tr><td><strong>New program per query</strong></td><td>Har naye sawaal ke liye naya code likhna</td><td>Declarative query language (SQL)</td></tr>
+                <tr><td><strong>Unsafe concurrent updates</strong></td><td>Do users ek saath edit karein toh data corrupt</td><td>Concurrency control &amp; locking</td></tr>
+                <tr><td><strong>Crash data loss</strong></td><td>Beech mein power gayi toh data gayab</td><td>Log-based recovery &amp; ACID</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-analogy">
+            <span class="box-lbl">Real-Life Analogy — College Office Registers</span>
+            <p><strong>Students, Courses, Marks</strong> registers = <strong>Tables</strong> · Ek student ki line = <strong>Row (Tuple)</strong> · Column heading (RollNo, Name, Branch) = <strong>Attribute</strong> · Unique <code>RollNo</code> = <strong>Primary Key</strong> · Marks register mein <code>RollNo</code> jo Students ko refer kare = <strong>Foreign Key</strong>.</p>
+          </div>
+
+          <h3>5.1.2 Three-Schema Architecture (ANSI/SPARC)</h3>
+          <p><strong>Schema</strong> = database ka structure (rarely changes). <strong>Instance</strong> = kisi ek moment par stored actual data (constantly changes).</p>
+          <!-- SVG Diagram 1: Three-Schema -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANSI SPARC Three-Schema Architecture">
+              <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--blue)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <rect x="60" y="14" width="160" height="36" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="140" y="36" fill="var(--blue)">View 1 (Student)</text>
+                <rect x="270" y="14" width="160" height="36" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="350" y="36" fill="var(--blue)">View 2 (Faculty)</text>
+                <rect x="480" y="14" width="160" height="36" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="560" y="36" fill="var(--blue)">External Level</text>
+
+                <line x1="350" y1="52" x2="350" y2="74" stroke="var(--coral)" stroke-width="2" marker-start="url(#ar1)" marker-end="url(#ar1)"/>
+                <text x="500" y="67" fill="var(--coral)" font-size="10.5">Logical Data Independence (Harder!)</text>
+
+                <rect x="110" y="76" width="480" height="38" rx="9" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.8"/><text x="350" y="99" fill="var(--cyan)">Conceptual Level — Logical DB structure, entities &amp; constraints</text>
+
+                <line x1="350" y1="116" x2="350" y2="138" stroke="var(--green)" stroke-width="2" marker-start="url(#ar1)" marker-end="url(#ar1)"/>
+                <text x="490" y="131" fill="var(--green)" font-size="10.5">Physical Data Independence (Easier)</text>
+
+                <rect x="110" y="140" width="480" height="36" rx="9" fill="var(--panel2)" stroke="var(--green)" stroke-width="1.8"/><text x="350" y="162" fill="var(--green)">Internal Level — Physical files, indexes &amp; storage structures</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 1 — ANSI/SPARC Three-Schema Architecture &amp; Data Independence.</div>
+          </div>
+
+          <h3>5.1.3 Database Languages &amp; DBA</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Language</th><th>Full Form</th><th>Commands</th></tr></thead>
+              <tbody>
+                <tr><td><strong>DDL</strong></td><td>Data Definition Language</td><td><code>CREATE, ALTER, DROP, TRUNCATE</code></td></tr>
+                <tr><td><strong>DML</strong></td><td>Data Manipulation Language</td><td><code>SELECT, INSERT, UPDATE, DELETE</code></td></tr>
+                <tr><td><strong>DCL</strong></td><td>Data Control Language</td><td><code>GRANT, REVOKE</code></td></tr>
+                <tr><td><strong>TCL</strong></td><td>Transaction Control Language</td><td><code>COMMIT, ROLLBACK, SAVEPOINT</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>DBA (Database Administrator):</strong> Schema design, security, backup aur performance tuning ki zimmedari.</p>
+        </div>
+      </details>
+
+      <!-- 5.2 DATA MODELS -->
+      <details class="chapter" id="sec-5-2" data-num="5.2" open>
+        <summary><span class="ch-badge">5.2</span> Data Models</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data Model</th><th>Structure</th><th>Key Fact / Example</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Hierarchical</strong></td><td>Tree (1 parent per child)</td><td>IBM IMS</td></tr>
+                <tr><td><strong>Network</strong></td><td>Graph (multiple parents allowed)</td><td>CODASYL</td></tr>
+                <tr><td><strong>Relational</strong></td><td>Tables (rows &amp; columns)</td><td><strong>E. F. Codd (1970)</strong> — modern standard</td></tr>
+                <tr><td><strong>OO / Object-Relational</strong></td><td>Objects + classes + inheritance</td><td>Complex engineering/media apps</td></tr>
+                <tr><td><strong>NoSQL</strong></td><td>Document, key-value, column-family, graph</td><td>Flexible / massive-scale web data</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.3 ER MODEL -->
+      <details class="chapter" id="sec-5-3" data-num="5.3" open>
+        <summary><span class="ch-badge">5.3</span> The Entity-Relationship (ER) Model</summary>
+        <div class="chapter-body">
+          <p><strong>Peter Chen (1976)</strong> ne ER model diya. Attributes: <strong>Simple vs Composite</strong> (Name → First, Last), <strong>Single vs Multivalued</strong> (multiple phone numbers), <strong>Stored vs Derived</strong> (Age from DOB), aur <strong>Key attribute</strong> (unique).</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ER Element</th><th>Symbol</th><th>ER Element</th><th>Symbol</th></tr></thead>
+              <tbody>
+                <tr><td>Strong entity set</td><td><strong>Rectangle</strong></td><td>Derived attribute</td><td><strong>Dashed ellipse</strong></td></tr>
+                <tr><td>Weak entity set</td><td><strong>Double rectangle</strong></td><td>Relationship set</td><td><strong>Diamond</strong></td></tr>
+                <tr><td>Attribute / Key</td><td>Ellipse / <u>Underlined</u></td><td>Identifying relationship</td><td><strong>Double diamond</strong></td></tr>
+                <tr><td>Multivalued attribute</td><td><strong>Double ellipse</strong></td><td>Total participation</td><td><strong>Double line</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG Diagram 2: ER Diagram -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ER Diagram STUDENT Enrols COURSE">
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <!-- Attributes -->
+                <line x1="100" y1="44" x2="135" y2="90" stroke="var(--ink)" stroke-width="1.4"/>
+                <ellipse cx="90" cy="36" rx="44" ry="18" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="90" y="40" fill="var(--blue)" text-decoration="underline">RollNo</text>
+
+                <line x1="190" y1="44" x2="165" y2="90" stroke="var(--ink)" stroke-width="1.4"/>
+                <ellipse cx="195" cy="36" rx="38" ry="18" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="195" y="40" fill="var(--ink)">Name</text>
+
+                <line x1="370" y1="44" x2="370" y2="74" stroke="var(--ink)" stroke-width="1.4"/>
+                <ellipse cx="370" cy="32" rx="38" ry="16" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.5"/>
+                <text x="370" y="36" fill="var(--coral)">Grade</text>
+
+                <line x1="550" y1="44" x2="575" y2="90" stroke="var(--ink)" stroke-width="1.4"/>
+                <ellipse cx="545" cy="36" rx="46" ry="18" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="545" y="40" fill="var(--blue)" text-decoration="underline">CourseID</text>
+
+                <line x1="650" y1="44" x2="615" y2="90" stroke="var(--ink)" stroke-width="1.4"/>
+                <ellipse cx="655" cy="36" rx="36" ry="18" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="655" y="40" fill="var(--ink)">Title</text>
+
+                <!-- Links -->
+                <line x1="210" y1="108" x2="318" y2="108" stroke="var(--ink)" stroke-width="1.8"/><text x="262" y="99" fill="var(--blue)">M</text>
+                <line x1="422" y1="108" x2="530" y2="108" stroke="var(--ink)" stroke-width="1.8"/><text x="478" y="99" fill="var(--blue)">N</text>
+
+                <!-- Entities & Diamond -->
+                <rect x="82" y="88" width="128" height="40" rx="5" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="146" y="112" fill="var(--blue)">STUDENT</text>
+
+                <polygon points="370,74 426,108 370,142 314,108" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.8"/>
+                <text x="370" y="112" fill="var(--coral)">Enrols</text>
+
+                <rect x="530" y="88" width="128" height="40" rx="5" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="594" y="112" fill="var(--blue)">COURSE</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 2 — Figure 5.1: Many-to-many ER diagram converting into 3 tables: STUDENT, COURSE, ENROLS(RollNo, CourseID, Grade).</div>
+          </div>
+
+          <p><strong>Cardinality:</strong> <code>1:1, 1:N, M:N</code> · <strong>Degree:</strong> unary/recursive, binary, ternary. <strong>Weak entity:</strong> apni key nahi hoti; owner key + <em>partial key (discriminator)</em> se identify hoti hai (e.g., <code>DEPENDENT</code>); always total participation in identifying relationship. <strong>Extended ER:</strong> <em>Generalisation</em> (bottom-up), <em>Specialisation</em> (top-down), <em>Aggregation</em> (relationship treated as entity).</p>
+          <p><strong>5.3.2 ER → Tables Rules:</strong> Strong entity → table · <code>1:N</code> → "1" side ka PK, "N" side mein FK · <code>M:N</code> → nayi table with dono PKs + relationship attrs · Multivalued attr → separate table.</p>
+        </div>
+      </details>
+
+      <!-- 5.4 UML CLASS DIAGRAMS -->
+      <details class="chapter" id="sec-5-4" data-num="5.4" open>
+        <summary><span class="ch-badge">5.4</span> UML Class Diagrams</summary>
+        <div class="chapter-body">
+          <p>Class box ke 3 compartments: <strong>Name | Attributes | Operations</strong>. Visibility: <strong><code>+</code> public</strong>, <strong><code>-</code> private</strong> (OCR dash restored), <strong><code>#</code> protected</strong>, <strong><code>~</code> package</strong>. Multiplicities: <code>1</code>, <code>0..1</code>, <code>*</code>, <code>1..*</code>.</p>
+          <!-- SVG Diagram 3: UML Connectors -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML Connectors">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <line x1="25" y1="45" x2="150" y2="45" stroke="var(--ink)" stroke-width="2"/>
+                <text x="88" y="70" fill="var(--ink)">Association</text><text x="88" y="86" font-size="9.5" fill="var(--muted)">plain line</text>
+
+                <polygon points="200,45 214,37 228,45 214,53" fill="var(--panel)" stroke="var(--blue)" stroke-width="2"/>
+                <line x1="228" y1="45" x2="325" y2="45" stroke="var(--blue)" stroke-width="2"/>
+                <text x="262" y="70" fill="var(--blue)">Aggregation</text><text x="262" y="86" font-size="9.5" fill="var(--muted)">hollow diamond (weak)</text>
+
+                <polygon points="375,45 389,37 403,45 389,53" fill="var(--coral)" stroke="var(--coral)" stroke-width="2"/>
+                <line x1="403" y1="45" x2="500" y2="45" stroke="var(--coral)" stroke-width="2"/>
+                <text x="438" y="70" fill="var(--coral)">Composition</text><text x="438" y="86" font-size="9.5" fill="var(--muted)">filled diamond (strong)</text>
+
+                <polygon points="555,45 572,35 572,55" fill="var(--panel)" stroke="var(--green)" stroke-width="2"/>
+                <line x1="572" y1="45" x2="680" y2="45" stroke="var(--green)" stroke-width="2"/>
+                <text x="618" y="70" fill="var(--green)">Generalisation</text><text x="618" y="86" font-size="9.5" fill="var(--muted)">hollow triangle (inherit)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 3 — UML class diagram relationship connectors.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.5 RELATIONAL MODEL -->
+      <details class="chapter" id="sec-5-5" data-num="5.5" open>
+        <summary><span class="ch-badge">5.5</span> The Relational Model &amp; Keys</summary>
+        <div class="chapter-body">
+          <p><strong>Relation</strong> = table · <strong>Tuple</strong> = row · <strong>Attribute</strong> = column · <strong>Domain</strong> = allowed values · <strong>Degree</strong> = # columns · <strong>Cardinality</strong> = # rows.</p>
+          <div class="two-col">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th colspan="4">STUDENT (Degree 4, Cardinality 3)</th></tr><tr><th>RollNo (PK)</th><th>Name</th><th>Branch</th><th>City</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td>Asha</td><td>CSE</td><td>Pune</td></tr>
+                  <tr><td>102</td><td>Ravi</td><td>IT</td><td>Nagpur</td></tr>
+                  <tr><td>103</td><td>Neha</td><td>CSE</td><td>Amravati</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th colspan="3">MARKS (Composite PK: RollNo, Subject)</th></tr><tr><th>RollNo (FK)</th><th>Subject</th><th class="num">Score</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td>DBMS</td><td class="num">85</td></tr>
+                  <tr><td>101</td><td>OS</td><td class="num">78</td></tr>
+                  <tr><td>102</td><td>DBMS</td><td class="num">91</td></tr>
+                  <tr><td>103</td><td>OS</td><td class="num">66</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="box-formula">
+            <span class="box-lbl">Key Formula — Counting Super Keys (n attributes)</span>
+            <p>Single CK of <code>k</code> attributes ⇒ <strong><code>2<sup>n−k</sup></code></strong> super keys · Two CKs <code>A, B</code> ⇒ <strong><code>|S<sub>A</sub>| + |S<sub>B</sub>| − |S<sub>A∪B</sub>|</code></strong>.</p>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 5.1 — R(A,B,C,D,E), CKs = A and BC</span>
+            <p><code>|S<sub>A</sub>| = 2<sup>4</sup> = 16</code> · <code>|S<sub>BC</sub>| = 2<sup>3</sup> = 8</code> · <code>|S<sub>ABC</sub>| = 2<sup>2</sup> = 4</code> ⇒ Total = <code>16 + 8 − 4 = </code><strong><code>20</code></strong>.</p>
+          </div>
+          <p><strong>Integrity Constraints:</strong> <em>Domain</em> · <em>Entity Integrity</em> (PK never NULL) · <em>Referential Integrity</em> (FK matches PK or NULL; <code>ON DELETE CASCADE / SET NULL / RESTRICT</code>) · <em>Key Constraints</em> (unique).</p>
+        </div>
+      </details>
+
+      <!-- 5.6 RELATIONAL ALGEBRA & CALCULUS -->
+      <details class="chapter" id="sec-5-6" data-num="5.6" open>
+        <summary><span class="ch-badge">5.6</span> Relational Algebra and Calculus</summary>
+        <div class="chapter-body">
+          <p><strong>RA (Procedural):</strong> 6 Basic ops: <code>σ<sub>c</sub>(R)</code> Selection (horizontal), <code>π<sub>A</sub>(R)</code> Projection (vertical, removes duplicates), <code>∪</code>, <code>−</code>, <code>×</code> Cartesian product, <code>ρ</code> Rename. Derived ops: <code>∩ = R−(R−S)</code>, Theta join <code>R ⋈<sub>θ</sub> S = σ<sub>θ</sub>(R×S)</code>, Natural join <code>R ⋈ S</code>, Division <code>R ÷ S</code> ("for all" queries). Outer joins: Left, Right, Full (pad unmatched w/ NULL).</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Operation (R: m×p, S: n×q)</th><th>Result Tuples</th><th>Attributes</th></tr></thead>
+              <tbody>
+                <tr><td><code>R × S</code></td><td><code>m · n</code></td><td><code>p + q</code></td></tr>
+                <tr><td><code>R ∪ S</code></td><td><code>max(m, n)</code> to <code>m + n</code></td><td><code>p</code></td></tr>
+                <tr><td><code>R ∩ S</code></td><td><code>0</code> to <code>min(m, n)</code></td><td><code>p</code></td></tr>
+                <tr><td><code>R ⋈ S</code></td><td><code>0</code> to <code>m·n</code> (<code>m·n</code> if no common attr)</td><td><code>p + q − |common|</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Examples 5.2 &amp; 5.3</span>
+            <p><strong>Ex 5.2:</strong> (a) <code>π<sub>Name</sub>(σ<sub>Branch='CSE'</sub>(STUDENT))</code> = <strong><code>{Asha, Neha}</code></strong> · (b) <code>π<sub>Name</sub>(STUDENT ⋈ σ<sub>Score&gt;80</sub>(MARKS))</code> = <strong><code>{Asha, Ravi}</code></strong>.<br>
+            <strong>Ex 5.3 (Division):</strong> <code>π<sub>RollNo,Subject</sub>(MARKS) ÷ π<sub>Subject</sub>(MARKS)</code> → Subjects = <code>{DBMS, OS}</code>; sirf <code>101</code> ne dono liye hain ⇒ <strong><code>{101}</code></strong>.</p>
+          </div>
+          <p><strong>Relational Calculus (Non-procedural):</strong> TRC <code>{t | P(t)}</code> (e.g., <code>{t.Name | t ∈ STUDENT ∧ t.City='Pune'}</code>), DRC (basis of QBE). <strong>Codd's Theorem:</strong> Safe RC ≡ RA (<em>Relationally complete</em>; SQL is relationally complete).</p>
+        </div>
+      </details>
+
+      <!-- 5.7 SQL -->
+      <details class="chapter" id="sec-5-7" data-num="5.7" open>
+        <summary><span class="ch-badge">5.7</span> SQL — Queries, NULL Logic &amp; Commands</summary>
+        <div class="chapter-body">
+<pre><code><span class="kw">CREATE TABLE</span> EMP(
+  eid <span class="kw">INT PRIMARY KEY</span>, name <span class="kw">VARCHAR</span>(<span class="nu">30</span>) <span class="kw">NOT NULL</span>,
+  dept <span class="kw">INT REFERENCES</span> DEPT(dept),
+  salary <span class="kw">DECIMAL</span>(<span class="nu">10</span>,<span class="nu">2</span>) <span class="kw">CHECK</span> (salary &gt; <span class="nu">0</span>), mgr <span class="kw">INT</span>
+);
+<span class="kw">SELECT</span> dept, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> n, <span class="kw">AVG</span>(salary)
+<span class="kw">FROM</span> EMP
+<span class="kw">WHERE</span> salary &gt; <span class="nu">20000</span>       <span class="cm">-- filters rows BEFORE grouping</span>
+<span class="kw">GROUP BY</span> dept
+<span class="kw">HAVING COUNT</span>(*) &gt; <span class="nu">5</span>        <span class="cm">-- filters groups AFTER grouping</span>
+<span class="kw">ORDER BY</span> n <span class="kw">DESC</span>;
+
+<span class="cm">-- Second highest salary</span>
+<span class="kw">SELECT MAX</span>(salary) <span class="kw">FROM</span> EMP <span class="kw">WHERE</span> salary &lt; (<span class="kw">SELECT MAX</span>(salary) <span class="kw">FROM</span> EMP);
+<span class="cm">-- Employees earning &gt; dept avg (correlated subquery)</span>
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> EMP E <span class="kw">WHERE</span> salary &gt; (<span class="kw">SELECT AVG</span>(salary) <span class="kw">FROM</span> EMP <span class="kw">WHERE</span> dept = E.dept);
+<span class="cm">-- Employee with manager name (self join)</span>
+<span class="kw">SELECT</span> e.name, m.name <span class="kw">FROM</span> EMP e <span class="kw">LEFT JOIN</span> EMP m <span class="kw">ON</span> e.mgr = m.eid;</code></pre>
+
+          <!-- SVG Diagram 4: SQL Evaluation Order -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SQL Logical Evaluation Order">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="10" y="20" width="84" height="34" rx="7" fill="var(--blue)"/><text x="52" y="41" fill="#fff">1. FROM</text>
+                <rect x="112" y="20" width="90" height="34" rx="7" fill="var(--cyan)"/><text x="157" y="41" fill="#061a24">2. WHERE</text>
+                <rect x="220" y="20" width="104" height="34" rx="7" fill="var(--blue)"/><text x="272" y="41" fill="#fff">3. GROUP BY</text>
+                <rect x="342" y="20" width="94" height="34" rx="7" fill="var(--coral)"/><text x="389" y="41" fill="#fff">4. HAVING</text>
+                <rect x="454" y="20" width="88" height="34" rx="7" fill="var(--green)"/><text x="498" y="41" fill="#fff">5. SELECT</text>
+                <rect x="560" y="20" width="84" height="34" rx="7" fill="var(--gold)"/><text x="602" y="41" fill="#fff">6. DISTINCT</text>
+                <rect x="660" y="20" width="72" height="34" rx="7" fill="var(--navy2)"/><text x="696" y="41" fill="#fff">7. ORDER</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 4 — Logical evaluation order of an SQL query (different from written order!).</div>
+          </div>
+
+          <div class="box-example">
+            <span class="box-lbl">Worked Examples 5.4 &amp; 5.5</span>
+            <p><strong>Ex 5.4:</strong> <code>T(x) = {10, 20, NULL, 30}</code> → <code>COUNT(*)=4</code>, <code>COUNT(x)=3</code>, <code>AVG(x)=60/3=</code><strong><code>20</code></strong>.<br>
+            <strong>Ex 5.5:</strong> <code>R={1,2,2,3}, S={2,3,3,4}</code> → <code>UNION</code> = <strong>4</strong> (<code>{1,2,3,4}</code>) · <code>UNION ALL</code> = <strong>8</strong> · <code>INTERSECT</code> = <strong>2</strong> (<code>{2,3}</code>).</p>
+          </div>
+          <p><strong>3-Valued Logic (NULL):</strong> <code>TRUE AND UNKNOWN = UNKNOWN</code> · <code>FALSE AND UNKNOWN = FALSE</code> · <code>TRUE OR UNKNOWN = TRUE</code>. <code>WHERE</code> sirf <code>TRUE</code> rows rakhta hai. <code>LIKE</code>: <code>%</code> any string, <code>_</code> exactly 1 char. <code>DELETE</code> (DML, rollback ok) vs <code>TRUNCATE</code> (DDL, all rows, auto-commit) vs <code>DROP</code> (DDL, deletes table).</p>
+        </div>
+      </details>
+
+      <!-- 5.8 INTEGRITY & SECURITY -->
+      <details class="chapter" id="sec-5-8" data-num="5.8" open>
+        <summary><span class="ch-badge">5.8</span> Integrity and Security</summary>
+        <div class="chapter-body">
+          <p><strong><code>GRANT</code> / <code>REVOKE</code></strong> (DCL); <code>WITH GRANT OPTION</code> lets a user pass privileges onward. Access models: <strong>DAC</strong>, <strong>MAC</strong>, <strong>RBAC</strong>. Views hide sensitive columns. <strong>SQL Injection</strong> attack is prevented by <strong>parameterised queries (prepared statements)</strong>.</p>
+        </div>
+      </details>
+
+      <!-- 5.9 FDs & NORMALISATION -->
+      <details class="chapter" id="sec-5-9" data-num="5.9" open>
+        <summary><span class="ch-badge">5.9</span> Functional Dependencies &amp; Normalisation</summary>
+        <div class="chapter-body">
+          <p><strong>Anomalies</strong> (in <code>STUDENT_COURSE</code>): <em>Update</em> (partial edit inconsistency), <em>Insertion</em> (new course can't exist without student), <em>Deletion</em> (deleting last student deletes course title).</p>
+          <p><strong>Armstrong's Axioms</strong> (sound &amp; complete): Reflexivity, Augmentation, Transitivity (+ derived Union, Decomposition, Pseudo-transitivity).</p>
+          <div class="box-example">
+            <span class="box-lbl">Worked Examples 5.6 – 5.10</span>
+            <p><strong>Ex 5.6 (Candidate Key):</strong> <code>R(A,B,C,D,E)</code>, <code>A→B, B→C, CD→E</code>. <code>A,D</code> never on RHS; <code>(AD)+ = ABCDE</code> ⇒ CK = <strong><code>AD</code></strong>.<br>
+            <strong>Ex 5.7 (All CKs):</strong> <code>R(A,B,C,D)</code>, <code>AB→C, C→D, D→A</code>. <code>B</code> never on RHS; <code>B+=B</code>, <code>AB+=ABCD, BC+=BCDA, BD+=BDAC</code> ⇒ CKs = <strong><code>AB, BC, BD</code></strong>.<br>
+            <strong>Ex 5.8 (Highest NF):</strong> <code>R(A,B,C)</code>, key <code>A</code>, <code>A→B, B→C</code>. Transitive dep <code>B→C</code> ⇒ <strong><code>2NF</code></strong>.<br>
+            <strong>Ex 5.9 (Highest NF):</strong> <code>R(A,B,C)</code>, <code>AB→C, C→B</code> (CKs <code>AB, AC</code>). <code>C→B</code> fails BCNF, holds 3NF (<code>B</code> is prime) ⇒ <strong><code>3NF</code></strong>.<br>
+            <strong>Ex 5.10 (Lossless Test):</strong> <code>R(A,B,C), A→B</code>. <code>R1(A,B), R2(A,C)</code> → common <code>A</code> is key of <code>R1</code> ⇒ <strong>Lossless</strong>. <code>R1(A,B), R2(B,C)</code> → <code>B</code> key of neither ⇒ <strong>Lossy</strong>.</p>
+          </div>
+          <!-- SVG Diagram 5: Normalisation Ladder -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalisation Ladder">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="10" y="16" width="110" height="50" rx="8" fill="var(--panel)" stroke="var(--blue)"/><text x="65" y="36" fill="var(--blue)">1NF</text><text x="65" y="53" font-size="9" fill="var(--muted)">Atomic values</text>
+                <rect x="132" y="16" width="112" height="50" rx="8" fill="var(--quote)" stroke="var(--cyan)"/><text x="188" y="36" fill="var(--cyan)">2NF</text><text x="188" y="53" font-size="9" fill="var(--muted)">No partial dep</text>
+                <rect x="256" y="16" width="116" height="50" rx="8" fill="var(--quote)" stroke="var(--green)"/><text x="314" y="36" fill="var(--green)">3NF</text><text x="314" y="53" font-size="9" fill="var(--muted)">No transitive dep</text>
+                <rect x="384" y="16" width="114" height="50" rx="8" fill="var(--panel)" stroke="var(--gold)"/><text x="441" y="36" fill="var(--gold)">BCNF</text><text x="441" y="53" font-size="9" fill="var(--muted)">Every X is SK</text>
+                <rect x="510" y="16" width="108" height="50" rx="8" fill="var(--panel)" stroke="var(--coral)"/><text x="564" y="36" fill="var(--coral)">4NF</text><text x="564" y="53" font-size="9" fill="var(--muted)">No MVD</text>
+                <rect x="630" y="16" width="100" height="50" rx="8" fill="var(--panel)" stroke="var(--navy2)"/><text x="680" y="36" fill="var(--ink)">5NF</text><text x="680" y="53" font-size="9" fill="var(--muted)">No join dep</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 5 — Normalisation Ladder. 2-attribute relations are always BCNF. 3NF = always lossless + dep-preserving.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.10 XML & XQUERY -->
+      <details class="chapter" id="sec-5-10" data-num="5.10" open>
+        <summary><span class="ch-badge">5.10</span> XML and XQuery</summary>
+        <div class="chapter-body">
+          <p><strong>Well-formed</strong> (1 root, properly nested closed tags) vs <strong>Valid</strong> (follows DTD / XML Schema). <strong>XPath:</strong> <code>/bookstore/book[price&gt;30]/title</code>. <strong>XQuery FLWOR:</strong> <em>For, Let, Where, Order by, Return</em>. Parsers: <strong>DOM</strong> (full tree in RAM) vs <strong>SAX</strong> (streaming events).</p>
+        </div>
+      </details>
+
+      <!-- 5.11 STORAGE & 5.12 INDEXING -->
+      <details class="chapter" id="sec-5-11" data-num="5.11–5.12" open>
+        <summary><span class="ch-badge">5.11–5.12</span> Storage, Indexing, B-Trees &amp; B+-Trees</summary>
+        <div class="chapter-body">
+          <div class="box-formula">
+            <span class="box-lbl">Storage &amp; B+-Tree Order Formulas</span>
+            <p><code>bfr = ⌊B / R⌋</code> · <code>Blocks = ⌈r / bfr⌉</code> · Internal node: <code>pP + (p−1)K ≤ B</code> · Leaf node: <code>p<sub>leaf</sub>(K + P<sub>r</sub>) + P ≤ B</code></p>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Examples 5.11, 5.12, 5.13 &amp; 5.14</span>
+            <p><strong>Ex 5.11:</strong> 10,000 × 100 B in 1024 B blocks → <code>bfr=10</code>, blocks = <strong><code>1000</code></strong>.<br>
+            <strong>Ex 5.12:</strong> 30,000 × 100 B in 1024 B blocks (3000 data blocks); key 9 B + ptr 6 B = 15 B → <code>⌊1024/15⌋=68</code>/block → <code>⌈3000/68⌉=45</code> index blocks → <code>⌈log₂ 45⌉ + 1 = 6 + 1 = </code><strong><code>7</code></strong> accesses (vs <code>12</code> unindexed).<br>
+            <strong>Ex 5.13:</strong> <code>B=512, K=9, P=6</code> → <code>6p + 9(p−1) ≤ 512 ⇒ 15p ≤ 521 ⇒ </code><strong><code>p = 34</code></strong>.<br>
+            <strong>Ex 5.14:</strong> Insert <code>10, 20, 30, 40, 50</code> into B-tree order 3 → final root <strong><code>[20, 40]</code></strong>, leaves <strong><code>[10], [30], [50]</code></strong>.</p>
+          </div>
+          <!-- SVG Diagram 6: B-tree Ex 5.14 + B+-tree linked leaves -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="B-Tree Example 5.14 and B+-Tree linked leaves">
+              <defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--green)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="175" y="16" fill="var(--blue)">Ex 5.14: B-Tree (Order 3)</text>
+                <rect x="135" y="26" width="80" height="28" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="175" y="44" fill="var(--blue)">20 | 40</text>
+                <line x1="145" y1="54" x2="80" y2="82" stroke="var(--ink)"/><line x1="175" y1="54" x2="175" y2="82" stroke="var(--ink)"/><line x1="205" y1="54" x2="270" y2="82" stroke="var(--ink)"/>
+                <rect x="52" y="82" width="56" height="26" rx="5" fill="var(--panel)" stroke="var(--cyan)"/><text x="80" y="99" fill="var(--ink)">10</text>
+                <rect x="147" y="82" width="56" height="26" rx="5" fill="var(--panel)" stroke="var(--cyan)"/><text x="175" y="99" fill="var(--ink)">30</text>
+                <rect x="242" y="82" width="56" height="26" rx="5" fill="var(--panel)" stroke="var(--cyan)"/><text x="270" y="99" fill="var(--ink)">50</text>
+
+                <text x="530" y="16" fill="var(--green)">B+-Tree (Linked Leaves for Range Queries)</text>
+                <rect x="490" y="26" width="80" height="28" rx="6" fill="var(--quote)" stroke="var(--green)"/><text x="530" y="44" fill="var(--green)">Keys only</text>
+                <rect x="405" y="82" width="70" height="26" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="440" y="99" fill="var(--ink)">Data ptrs</text>
+                <rect x="495" y="82" width="70" height="26" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="530" y="99" fill="var(--ink)">Data ptrs</text>
+                <rect x="585" y="82" width="70" height="26" rx="5" fill="var(--panel)" stroke="var(--green)"/><text x="620" y="99" fill="var(--ink)">Data ptrs</text>
+                <line x1="475" y1="95" x2="493" y2="95" stroke="var(--green)" stroke-width="2" marker-end="url(#ar6)"/>
+                <line x1="565" y1="95" x2="583" y2="95" stroke="var(--green)" stroke-width="2" marker-end="url(#ar6)"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 6 — Example 5.14 B-tree result &amp; B+-tree linked leaf anatomy.</div>
+          </div>
+          <p><strong>Hashing:</strong> Static (fixed buckets + overflow) vs Dynamic: <em>Extendible</em> (directory doubles, global/local depth) &amp; <em>Linear</em> (1 bucket splits at a time).</p>
+        </div>
+      </details>
+
+      <!-- 5.13 QUERY PROCESSING -->
+      <details class="chapter" id="sec-5-13" data-num="5.13" open>
+        <summary><span class="ch-badge">5.13</span> Query Processing and Optimisation</summary>
+        <div class="chapter-body">
+          <p>3 steps: <strong>Parse &amp; translate → Optimise → Evaluate</strong>. Joins: Nested-loop (<code>n<sub>r</sub>·b<sub>s</sub> + b<sub>r</sub></code>), Block nested-loop (<code>b<sub>r</sub>·b<sub>s</sub> + b<sub>r</sub></code>; best case <code>b<sub>r</sub> + b<sub>s</sub></code>), Indexed NLJ, Sort-merge, Hash join.</p>
+        </div>
+      </details>
+
+      <!-- 5.14 TRANSACTIONS -->
+      <details class="chapter" id="sec-5-14" data-num="5.14" open>
+        <summary><span class="ch-badge">5.14</span> Transactions, Serialisability &amp; Recoverability</summary>
+        <div class="chapter-body">
+          <p><strong>ACID:</strong> <strong>A</strong>tomicity &amp; <strong>D</strong>urability (<em>Recovery Manager</em>) · <strong>I</strong>solation (<em>Concurrency Control Manager</em>) · <strong>C</strong>onsistency (<em>Programmer + constraints</em>).</p>
+          <!-- SVG Diagrams 7, 8, 9 combined cleanly -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transaction states, Example 5.15 precedence cycle, Recoverability Venn">
+              <defs><marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--coral)"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+                <text x="145" y="16" fill="var(--blue)">Txn States (5.14.1)</text>
+                <rect x="14" y="28" width="66" height="28" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="47" y="46" fill="var(--blue)">Active</text>
+                <rect x="92" y="28" width="84" height="28" rx="6" fill="var(--quote)" stroke="var(--cyan)"/><text x="134" y="46" fill="var(--cyan)">Part. Comm.</text>
+                <rect x="188" y="28" width="76" height="28" rx="6" fill="var(--panel)" stroke="var(--green)"/><text x="226" y="46" fill="var(--green)">Committed</text>
+                <rect x="92" y="74" width="66" height="28" rx="6" fill="var(--panel)" stroke="var(--coral)"/><text x="125" y="92" fill="var(--coral)">Failed</text>
+                <rect x="176" y="74" width="68" height="28" rx="6" fill="var(--panel)" stroke="var(--coral)"/><text x="210" y="92" fill="var(--coral)">Aborted</text>
+
+                <text x="380" y="16" fill="var(--coral)">Ex 5.15 Cycle (NOT CS)</text>
+                <circle cx="330" cy="64" r="20" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.8"/><text x="330" y="68" fill="var(--coral)">T1</text>
+                <circle cx="430" cy="64" r="20" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.8"/><text x="430" y="68" fill="var(--coral)">T2</text>
+                <path d="M348 54 Q380 30 412 54" fill="none" stroke="var(--coral)" stroke-width="1.8" marker-end="url(#ar7)"/><text x="380" y="34" font-size="9" fill="var(--muted)">A: R1→W2</text>
+                <path d="M412 74 Q380 98 348 74" fill="none" stroke="var(--coral)" stroke-width="1.8" marker-end="url(#ar7)"/><text x="380" y="102" font-size="9" fill="var(--muted)">B: R2→W1</text>
+
+                <text x="615" y="16" fill="var(--green)">Recoverability Venn</text>
+                <ellipse cx="615" cy="68" rx="108" ry="42" fill="var(--panel)" stroke="var(--blue)"/><text x="615" y="40" font-size="9" fill="var(--blue)">Recoverable</text>
+                <ellipse cx="615" cy="74" rx="80" ry="30" fill="var(--quote)" stroke="var(--cyan)"/><text x="615" y="57" font-size="9" fill="var(--cyan)">Cascadeless</text>
+                <ellipse cx="615" cy="80" rx="46" ry="18" fill="var(--green)"/><text x="615" y="84" font-size="9" fill="#fff">Strict</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagrams 7, 8 &amp; 9 — Transaction States, Example 5.15 Precedence Graph Cycle, and Strict ⊂ Cascadeless ⊂ Recoverable.</div>
+          </div>
+          <p><strong>Schedule Count Formula:</strong> Serial = <code>k!</code> · Total interleaved = <code>(n₁ + … + nₖ)! / (n₁! … nₖ!)</code>.</p>
+        </div>
+      </details>
+
+      <!-- 5.15 CONCURRENCY & 5.16 RECOVERY -->
+      <details class="chapter" id="sec-5-15" data-num="5.15–5.16" open>
+        <summary><span class="ch-badge">5.15–5.16</span> Concurrency Control, Isolation Levels &amp; Recovery</summary>
+        <div class="chapter-body">
+          <p><strong>2PL:</strong> Growing + Shrinking → guarantees <strong>conflict serialisability</strong> (NOT deadlock-free). <strong>Strict 2PL</strong> (holds X locks until commit → cascadeless). <strong>Rigorous 2PL</strong> (holds all locks until commit). <strong>Wait-Die</strong> (non-preemptive: older waits, younger dies) vs <strong>Wound-Wait</strong> (preemptive: older aborts younger, younger waits). <strong>Thomas Write Rule:</strong> ignores obsolete writes.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SQL Isolation Level</th><th>Dirty Read</th><th>Unrepeatable Read</th><th>Phantom Read</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Read Uncommitted</strong></td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
+                <tr><td><strong>Read Committed</strong></td><td><strong>Prevented</strong></td><td>Allowed</td><td>Allowed</td></tr>
+                <tr><td><strong>Repeatable Read</strong></td><td><strong>Prevented</strong></td><td><strong>Prevented</strong></td><td>Allowed</td></tr>
+                <tr><td><strong>Serializable</strong></td><td><strong>Prevented</strong></td><td><strong>Prevented</strong></td><td><strong>Prevented</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Example 5.16 — Immediate Update Recovery</span>
+            <p>Log: <code>&lt;T1 start&gt;, &lt;T1,A,100,200&gt;, &lt;T2 start&gt;, &lt;T2,B,50,80&gt;, &lt;T1 commit&gt;, &lt;T3 start&gt;, &lt;T3,C,10,20&gt;</code>.</p>
+            <p><code>T1</code> committed ⇒ <strong>REDO</strong> (<code>A = 200</code>). <code>T2, T3</code> uncommitted ⇒ <strong>UNDO</strong> (<code>B = 50, C = 10</code>).</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.17 DW/DM & 5.18 IR -->
+      <details class="chapter" id="sec-5-17" data-num="5.17–5.18" open>
+        <summary><span class="ch-badge">5.17–5.18</span> Data Warehousing, Mining &amp; Information Retrieval</summary>
+        <div class="chapter-body">
+          <p><strong>Inmon's 4 traits:</strong> Subject-oriented, Integrated, Time-variant, Non-volatile. <strong>OLAP ops:</strong> Roll-up, Drill-down, Slice, Dice, Pivot.</p>
+          <!-- SVG Diagram 10: Star vs Snowflake -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Star vs Snowflake Schema">
+              <g font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+                <text x="170" y="16" fill="var(--blue)">Star Schema (Denormalised)</text>
+                <rect x="130" y="42" width="80" height="32" rx="6" fill="var(--blue)"/><text x="170" y="62" fill="#fff">Fact Sales</text>
+                <rect x="28" y="44" width="66" height="28" rx="5" fill="var(--panel)" stroke="var(--cyan)"/><text x="61" y="62" fill="var(--ink)">Time</text>
+                <rect x="246" y="44" width="68" height="28" rx="5" fill="var(--panel)" stroke="var(--cyan)"/><text x="280" y="62" fill="var(--ink)">Product</text>
+                <line x1="94" y1="58" x2="130" y2="58" stroke="var(--ink)"/><line x1="210" y1="58" x2="246" y2="58" stroke="var(--ink)"/>
+
+                <text x="520" y="16" fill="var(--green)">Snowflake Schema (Normalised Dims)</text>
+                <rect x="470" y="42" width="76" height="32" rx="6" fill="var(--green)"/><text x="508" y="62" fill="#fff">Fact Sales</text>
+                <rect x="572" y="44" width="58" height="28" rx="5" fill="var(--panel)" stroke="var(--cyan)"/><text x="601" y="62" fill="var(--ink)">Prod</text>
+                <rect x="646" y="44" width="46" height="28" rx="5" fill="var(--quote)" stroke="var(--gold)"/><text x="669" y="62" fill="var(--gold)">Cat</text>
+                <line x1="546" y1="58" x2="572" y2="58" stroke="var(--ink)"/><line x1="630" y1="58" x2="646" y2="58" stroke="var(--ink)"/>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG Diagram 10 — Star Schema vs. Snowflake Schema (normalised dimensions).</div>
+          </div>
+          <div class="box-example">
+            <span class="box-lbl">Worked Examples 5.17 &amp; 5.18</span>
+            <p><strong>Ex 5.17 (Association Rules):</strong> 100 txns, 20 bread, 10 bread+butter → <code>Support = 10%</code>, <code>Confidence = 10/20 = </code><strong><code>50%</code></strong>.<br>
+            <strong>Ex 5.18 (IR Metrics):</strong> Retrieved=20, RelRet=15, TotalRel=30 → <code>P=0.75</code>, <code>R=0.50</code>, <code>F₁ = 2(0.375)/1.25 = </code><strong><code>0.60</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.19 DBMS ARCHITECTURE & RAID 0-6 -->
+      <details class="chapter" id="sec-5-19" data-num="5.19" open>
+        <summary><span class="ch-badge">5.19</span> DBMS Architecture, RAID 0–6 &amp; External Merge Sort</summary>
+        <div class="chapter-body">
+          <p><strong>Query Processor</strong> (DDL interp, DML compiler, optimiser, eval engine) + <strong>Storage Manager</strong> (auth/integrity, txn, file, buffer mgr) + <strong>Data Dictionary</strong> (metadata). <strong>External Merge Sort:</strong> <code>⌈b/M⌉</code> initial runs, <code>⌈log<sub>M−1</sub>(b/M)⌉</code> merge passes.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>RAID</th><th>Technique</th><th>Key Feature</th></tr></thead>
+              <tbody>
+                <tr><td><strong>0</strong></td><td>Striping only</td><td>No redundancy (fastest, risky)</td></tr>
+                <tr><td><strong>1</strong></td><td>Mirroring</td><td>Exact copy on 2 disks</td></tr>
+                <tr><td><strong>2</strong></td><td>Bit-level striping</td><td>Hamming error-correcting codes</td></tr>
+                <tr><td><strong>3</strong></td><td>Byte-level striping</td><td>Dedicated parity disk</td></tr>
+                <tr><td><strong>4</strong></td><td>Block-level striping</td><td>Dedicated parity disk</td></tr>
+                <tr><td><strong>5</strong></td><td>Block-level striping</td><td><strong>Distributed parity</strong> (usable <code>n−1</code>)</td></tr>
+                <tr><td><strong>6</strong></td><td>Block-level striping</td><td><strong>Dual distributed parity</strong> (usable <code>n−2</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE LAB (4 LIVE TOOLS) -->
+      <details class="chapter" id="sec-lab" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> Interactive Lab — 4 Live Offline Calculators</summary>
+        <div class="chapter-body">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-ct="fd" type="button">1. FD Closure &amp; Keys</button>
+            <button class="calc-tab" data-ct="bt" type="button">2. Blocking &amp; B+-Tree</button>
+            <button class="calc-tab" data-ct="dm" type="button">3. Schedules / Rules / IR</button>
+            <button class="calc-tab" data-ct="sql" type="button">4. 3VL &amp; Isolation</button>
+          </div>
+          <div class="calc-panel active" id="cp-fd">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Attributes</label><input id="fdAttrs" type="text" value="A,B,C,D"></div>
+              <div class="calc-field" style="grid-column:span 2"><label>FDs (comma-sep)</label><input id="fdRules" type="text" value="AB->C, C->D, D->A"></div>
+              <div class="calc-field"><label>Test Subset</label><input id="fdSub" type="text" value="AB"></div>
+            </div>
+            <div class="calc-out" id="outFD"></div>
+          </div>
+          <div class="calc-panel" id="cp-bt">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Block B (B)</label><input id="btB" type="number" value="512"></div>
+              <div class="calc-field"><label>Rec R (B)</label><input id="btR" type="number" value="100"></div>
+              <div class="calc-field"><label>Records r</label><input id="btN" type="number" value="30000"></div>
+              <div class="calc-field"><label>Key K (B)</label><input id="btK" type="number" value="9"></div>
+              <div class="calc-field"><label>Blk Ptr P (B)</label><input id="btP" type="number" value="6"></div>
+              <div class="calc-field"><label>Rec Ptr Pr (B)</label><input id="btPr" type="number" value="8"></div>
+            </div>
+            <div class="calc-out" id="outBT"></div>
+          </div>
+          <div class="calc-panel" id="cp-dm">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Txn Ops (e.g. 3,2)</label><input id="scOps" type="text" value="3,2"></div>
+              <div class="calc-field"><label>Total Txns</label><input id="dmT" type="number" value="100"></div>
+              <div class="calc-field"><label>A / B / A∩B</label><input id="dmABC" type="text" value="20,40,10"></div>
+              <div class="calc-field"><label>Ret / RelRet / Rel</label><input id="irXYZ" type="text" value="20,15,30"></div>
+            </div>
+            <div class="calc-out" id="outDM"></div>
+          </div>
+          <div class="calc-panel" id="cp-sql">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Val 1</label><select id="v1"><option>TRUE</option><option>FALSE</option><option selected>UNKNOWN</option></select></div>
+              <div class="calc-field"><label>Operator</label><select id="vop"><option>AND</option><option>OR</option><option>NOT</option></select></div>
+              <div class="calc-field"><label>Val 2</label><select id="v2"><option>TRUE</option><option selected>FALSE</option><option>UNKNOWN</option></select></div>
+              <div class="calc-field"><label>Isolation Level</label><select id="isoL"><option value="ru">Read Uncommitted</option><option value="rc">Read Committed</option><option value="rr">Repeatable Read</option><option value="ser">Serializable</option></select></div>
+            </div>
+            <div class="calc-out" id="outSQL"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5.20 SUMMARY (ALL 44 POINTS) -->
+      <details class="chapter" id="sec-5-20" data-num="5.20" open>
+        <summary><span class="ch-badge">5.20</span> Complete 44-Point Rapid Summary</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="sum44"><thead><tr><th>#</th><th>Key Fact</th><th>#</th><th>Key Fact</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 5.21 PRACTICE LAB (50 MCQs WITH DETAILED EXPLANATIONS) -->
+      <details class="chapter" id="sec-5-21" data-num="5.21" open>
+        <summary><span class="ch-badge">5.21</span> Interactive 50-Question Practice Lab (32 Book + 18 Bonus)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div>Answered: <span class="hl" id="qAtt">0</span>/50 &nbsp;|&nbsp; Correct: <span class="ok" id="qOk">0</span> &nbsp;|&nbsp; Wrong: <span class="bad" id="qBad">0</span> &nbsp;|&nbsp; Accuracy: <span class="hl" id="qAcc">0%</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="quiz-btn" id="qShowAll" type="button">Show All Explanations</button>
+              <button class="quiz-btn" id="qReset" type="button">Reset Quiz</button>
+            </div>
+          </div>
+          <div class="quiz-controls">
+            <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+            <button class="quiz-chip" data-qf="book" type="button">Book MCQs (32)</button>
+            <button class="quiz-chip" data-qf="bonus" type="button">Bonus BHEL (18)</button>
+            <button class="quiz-chip" data-qf="unanswered" type="button">Unanswered</button>
+            <button class="quiz-chip" data-qf="wrong" type="button">Wrong Only</button>
+            <select class="quiz-sel" id="qTopic" aria-label="Filter by topic">
+              <option value="all">All Topics</option>
+              <option>Basics/ER/UML</option>
+              <option>Relational/SQL</option>
+              <option>FDs &amp; Normalisation</option>
+              <option>Indexing &amp; Storage</option>
+              <option>Transactions/CC/Recovery</option>
+              <option>DW/DM/XML/IR</option>
+            </select>
+          </div>
+          <div id="quizGrid"></div>
+        </div>
+      </details>
+
+      <!-- 5.22 EXAM HOTSPOTS & SELF-CHECK -->
+      <details class="chapter" id="sec-5-22" data-num="5.22" open>
+        <summary><span class="ch-badge">5.22</span> Exam Hotspots (14 Topics) &amp; Final Self-Check</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>DBMS basics</td><td>Three-schema arch; logical &amp; physical data independence; DDL, DML, DCL.</td></tr>
+                <tr><td>2</td><td>ER model</td><td>Entities, attributes (key, composite, multivalued, derived), cardinality; weak entity.</td></tr>
+                <tr><td>3</td><td>Keys</td><td>Super, candidate, primary, foreign, alternate key.</td></tr>
+                <tr><td>4</td><td>Relational algebra</td><td>Basic: σ, π, ∪, −, ×, ρ; Derived: joins, division.</td></tr>
+                <tr><td>5</td><td>SQL</td><td>SELECT, WHERE, GROUP BY, HAVING, ORDER BY; aggregates; DELETE vs TRUNCATE vs DROP.</td></tr>
+                <tr><td>6</td><td>Integrity</td><td>Entity (no NULL PK), referential, domain; triggers; GRANT &amp; REVOKE.</td></tr>
+                <tr><td>7</td><td>Normalisation</td><td>1NF atomic; 2NF no partial dep; 3NF no transitive; BCNF X is SK; 4NF MVD.</td></tr>
+                <tr><td>8</td><td>FD closure</td><td>Armstrong's axioms; attribute closure; lossless &amp; dep-preserving decomposition.</td></tr>
+                <tr><td>9</td><td>Indexing</td><td>Primary/clustering/secondary; dense vs sparse; B &amp; B+-trees; hashing.</td></tr>
+                <tr><td>10</td><td>Transactions</td><td>ACID; conflict serialisability (acyclic precedence graph); recoverable/cascadeless.</td></tr>
+                <tr><td>11</td><td>Concurrency control</td><td>2PL (growing/shrinking), strict 2PL; timestamp ordering; Wait-Die/Wound-Wait.</td></tr>
+                <tr><td>12</td><td>Recovery</td><td>Log-based, undo/redo, checkpoints, WAL, shadow paging.</td></tr>
+                <tr><td>13</td><td>Warehousing &amp; mining</td><td>OLTP vs OLAP; star/snowflake; support, confidence, Apriori; clustering.</td></tr>
+                <tr><td>14</td><td>XML &amp; IR</td><td>XPath, XQuery (FLWOR); Precision, Recall, F1.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Final Self-Check (14 Auto-Saved Items)</h4>
+          <div class="chk-bar-row"><strong id="chkCount">0 / 14 mastered</strong><div class="chk-track"><div class="chk-fill" id="chkFill"></div></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+    </div>
+    <div class="no-results" id="noResults">No matching section or question found.</div>
+    <div class="footer">BHEL Technical Exam · CS/IT · Chapter 5: Database &amp; Information Systems · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+  // Theme
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('bhel_ch5_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  themeToggle.addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_ch5_theme',n)}catch(e){}
+  });
+
+  // Summary 44
+  const s44=[
+    'Relational model proposed by: E. F. Codd.','ER model: Peter Chen.','Columns count: degree.','Rows count: cardinality.',
+    'Minimal super key: candidate key.','PK cannot be: NULL.','Key referring to another table: foreign key.','Weak entity symbol: double rectangle.',
+    'Multivalued attribute symbol: double ellipse.','Derived attribute symbol: dashed ellipse.','Composition in UML: filled diamond.','GRANT and REVOKE: DCL.',
+    'TRUNCATE: DDL.','COMMIT and ROLLBACK: TCL.','Clause filtering groups: HAVING.','Relational algebra: procedural.',
+    'Relational calculus: non-procedural.','Removes duplicate columns: natural join (π removes rows).','Division operator: "for all" queries.','Armstrong\'s axioms: sound & complete.',
+    'Removes partial dependency: 2NF.','Removes transitive dependency: 3NF.','Every determinant is super key: BCNF.','4NF deals with: multivalued dependency.',
+    '5NF deals with: join dependency.','Always lossless & dep-preserving: 3NF.','XQuery uses: FLWOR.','Entry per record index: dense index.',
+    'Index used by most DBMS: B+-tree.','Linked leaves for range queries: B+-tree.','ACID: Atomicity, Consistency, Isolation, Durability.','Conflict serializability test: precedence graph (no cycle).',
+    '2PL guarantees: conflict serializability.','2PL does not prevent: deadlock.','Wait-Die: non-preemptive.','WAL used for: recovery.',
+    'Deferred update needs: only REDO.','OLAP used for: analysis & decision support.','Star schema: 1 fact table & many dim tables.','Apriori algorithm: association rule mining.',
+    'Data about data: metadata (data dictionary).','Block-level distributed parity RAID: RAID 5.','Low-cardinality column index: bitmap index.','Spatial data index: R-tree.'
+  ];
+  const tb44=document.querySelector('#sum44 tbody');
+  for(let i=0;i<22;i++){
+    tb44.innerHTML+=`<tr><td class="num"><strong>${i+1}</strong></td><td>${s44[i]}</td><td class="num"><strong>${i+23}</strong></td><td>${s44[i+22]}</td></tr>`;
+  }
+
+  // Calc Tabs
+  document.querySelectorAll('.calc-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.calc-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.toggle('active',p.id==='cp-'+b.dataset.ct));
+  }));
+
+  // Tool 1: FD Closure, CKs & Super Keys
+  function closure(set, fds){
+    const c=new Set(set); let ch=true;
+    while(ch){ch=false; for(const [l,r] of fds){ if([...l].every(a=>c.has(a))){ for(const b of r){ if(!c.has(b)){c.add(b);ch=true;} } } }}
+    return c;
+  }
+  function runFD(){
+    const attrs=fdAttrs.value.split(/[,\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);
+    const fds=fdRules.value.split(',').map(s=>s.split('->')).filter(p=>p.length===2).map(([l,r])=>[l.replace(/\s+/g,'').toUpperCase(),r.replace(/\s+/g,'').toUpperCase()]);
+    const sub=fdSub.value.replace(/\s+/g,'').toUpperCase();
+    const subC=[...closure(sub,fds)].sort().join('');
+    const n=attrs.length, cks=[], sks=new Set();
+    for(let mask=1;mask<(1<<n);mask++){
+      let s=''; for(let i=0;i<n;i++) if(mask&(1<<i)) s+=attrs[i];
+      if(closure(s,fds).size===n){
+        sks.add(s);
+        if(!cks.some(ck=>[...ck].every(ch=>s.includes(ch)))) cks.push(s);
+      }
+    }
+    const prime=new Set(cks.join('').split(''));
+    const nonPrime=attrs.filter(a=>!prime.has(a));
+    outFD.innerHTML=`<strong>(${sub})+</strong> = <code>{${subC}}</code><br>`+
+      `<strong>Candidate Keys:</strong> ${cks.map(k=>`<code>${k}</code>`).join(', ')||'None'} · <strong>Total Super Keys:</strong> <strong>${sks.size}</strong><br>`+
+      `<strong>Prime:</strong> {${[...prime].join(', ')}} · <strong>Non-Prime:</strong> {${nonPrime.join(', ')||'∅'}}`;
+  }
+  ['fdAttrs','fdRules','fdSub'].forEach(id=>document.getElementById(id).addEventListener('input',runFD));
+  runFD();
+
+  // Tool 2: Blocking & B+-Tree Order
+  function runBT(){
+    const B=Math.max(16,+btB.value||512), R=Math.max(1,+btR.value||100), r=Math.max(1,+btN.value||30000);
+    const K=+btK.value||9, P=+btP.value||6, Pr=+btPr.value||8;
+    const bfr=Math.floor(B/R), dataBlks=Math.ceil(r/bfr);
+    const idxEntry=K+P, idxBfr=Math.floor(B/idxEntry), idxBlks=Math.ceil(dataBlks/idxBfr);
+    const unIdx=Math.ceil(Math.log2(dataBlks)), wIdx=Math.ceil(Math.log2(idxBlks))+1;
+    const pInt=Math.floor((B+K)/(P+K)), pLeaf=Math.floor((B-P)/(K+Pr));
+    outBT.innerHTML=`<strong>File Blocking:</strong> bfr = ⌊${B}/${R}⌋ = <strong>${bfr}</strong> · Data blocks = <strong>${dataBlks}</strong><br>`+
+      `<strong>Sparse Primary Index:</strong> entry=${idxEntry}B, bfr=${idxBfr}, blocks=${idxBlks} → Accesses: <strong>${wIdx}</strong> (vs <strong>${unIdx}</strong> unindexed)<br>`+
+      `<strong>B+-Tree Internal Order p:</strong> <code>${P}p+${K}(p−1)≤${B}</code> ⇒ <strong>p = ${pInt}</strong> · <strong>Leaf Order p<sub>leaf</sub>:</strong> <strong>${pLeaf}</strong>`;
+  }
+  ['btB','btR','btN','btK','btP','btPr'].forEach(id=>document.getElementById(id).addEventListener('input',runBT));
+  runBT();
+
+  // Tool 3: Schedules / Assoc Rules / IR
+  function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+  function runDM(){
+    const ops=scOps.value.split(',').map(Number).filter(x=>x>0);
+    const totOps=ops.reduce((a,b)=>a+b,0);
+    const serial=fact(ops.length), inter=Math.round(fact(totOps)/ops.reduce((a,b)=>a*fact(b),1));
+    const T=Math.max(1,+dmT.value||100);
+    const [ca,cb,cab]=dmABC.value.split(',').map(Number);
+    const sup=cab/T, conf=cab/Math.max(1,ca), lift=conf/(cb/T);
+    const [ret,rr,rel]=irXYZ.value.split(',').map(Number);
+    const Pr=rr/Math.max(1,ret), Rc=rr/Math.max(1,rel), F1=(2*Pr*Rc)/Math.max(1e-9,Pr+Rc);
+    outDM.innerHTML=`<strong>Schedules:</strong> Serial k! = <strong>${serial}</strong> · Total interleaved = <strong>${inter}</strong><br>`+
+      `<strong>Association (A⇒B):</strong> Support = <strong>${(sup*100).toFixed(1)}%</strong> · Conf = <strong>${(conf*100).toFixed(1)}%</strong> · Lift = <strong>${lift.toFixed(2)}</strong><br>`+
+      `<strong>IR Metrics:</strong> P = <strong>${Pr.toFixed(3)}</strong> · R = <strong>${Rc.toFixed(3)}</strong> · F₁ = <strong>${F1.toFixed(3)}</strong>`;
+  }
+  ['scOps','dmT','dmABC','irXYZ'].forEach(id=>document.getElementById(id).addEventListener('input',runDM));
+  runDM();
+
+  // Tool 4: SQL 3VL & Isolation
+  function runSQL(){
+    const a=v1.value, b=v2.value, op=vop.value;
+    let res='UNKNOWN';
+    if(op==='NOT') res=a==='TRUE'?'FALSE':a==='FALSE'?'TRUE':'UNKNOWN';
+    else if(op==='AND') res=(a==='FALSE'||b==='FALSE')?'FALSE':(a==='TRUE'&&b==='TRUE')?'TRUE':'UNKNOWN';
+    else res=(a==='TRUE'||b==='TRUE')?'TRUE':(a==='FALSE'&&b==='FALSE')?'FALSE':'UNKNOWN';
+    const keep=res==='TRUE'?'✅ Row KEPT by WHERE':'❌ Row DROPPED by WHERE';
+    const isoMap={ru:'Dirty: Allowed · Unrep: Allowed · Phantom: Allowed',rc:'Dirty: Prevented · Unrep: Allowed · Phantom: Allowed',rr:'Dirty: Prevented · Unrep: Prevented · Phantom: Allowed',ser:'Dirty: Prevented · Unrep: Prevented · Phantom: Prevented'};
+    outSQL.innerHTML=`<strong>3VL Result:</strong> <code>${op==='NOT'?'NOT '+a:a+' '+op+' '+b}</code> = <strong>${res}</strong> (${keep})<br><strong>Isolation:</strong> ${isoMap[isoL.value]}`;
+  }
+  ['v1','vop','v2','isoL'].forEach(id=>document.getElementById(id).addEventListener('change',runSQL));
+  runSQL();
+
+  // 50 MCQs WITH DETAILED EXPLANATIONS & WRONG-OPTION BREAKDOWNS
+  const quiz=[
+    {id:1,g:'book',t:'Basics/ER/UML',q:'The number of attributes in a relation is called its',o:['Cardinality','Degree','Domain','Arity of keys'],a:1,e:'Table ke columns (attributes) ki count ko <strong>Degree</strong> kehte hain.',w:'(a) Cardinality = rows ki count; (c) Domain = allowed values ka set; (d) distractor.'},
+    {id:2,g:'book',t:'Basics/ER/UML',q:'A minimal super key is a',o:['Primary key','Candidate key','Foreign key','Composite key'],a:1,e:'Jis super key ka koi proper subset super key na ho, woh <strong>Candidate Key</strong> hai.',w:'(a) PK ek chosen CK hai; (c) FK dusre table ko refer karti hai; (d) Composite = multi-column key.'},
+    {id:3,g:'book',t:'Relational/SQL',q:'Which is a DDL command?',o:['SELECT','UPDATE','ALTER','GRANT'],a:2,e:'<strong>ALTER</strong> table ka structure (schema) modify karta hai, isliye yeh DDL hai.',w:'(a) SELECT & (b) UPDATE DML hain; (d) GRANT DCL hai.'},
+    {id:4,g:'book',t:'Relational/SQL',q:'Which command cannot be rolled back (in most DBMS)?',o:['DELETE','UPDATE','TRUNCATE','INSERT'],a:2,e:'<strong>TRUNCATE</strong> DDL command hai jo auto-commit hoti hai aur saare rows ek saath drop/reset karti hai.',w:'(a) DELETE, (b) UPDATE, (d) INSERT DML commands hain jo transaction mein rollback ho sakti hain.'},
+    {id:5,g:'book',t:'Relational/SQL',q:'Clause used to filter groups',o:['WHERE','ORDER BY','HAVING','DISTINCT'],a:2,e:'<strong>HAVING</strong> <code>GROUP BY</code> ke baad groups ko aggregate condition se filter karta hai.',w:'(a) WHERE rows grouping se pehle filter karta hai; (b) ORDER BY sort; (d) DISTINCT duplicates hatata hai.'},
+    {id:6,g:'book',t:'Relational/SQL',q:'Result of SELECT 10 + NULL',o:['10','0','NULL','Error'],a:2,e:'SQL mein NULL unknown value hai, isliye koi bhi arithmetic operation NULL ke saath <strong>NULL</strong> return karta hai.',w:'(a) 10 aur (b) 0 galat kyunki NULL = 0 nahi hota; (d) Error nahi aata.'},
+    {id:7,g:'book',t:'Relational/SQL',q:'R with 3 attributes & 4 tuples, S with 2 attributes & 5 tuples. R × S has',o:['5 attributes, 20 tuples','6 attributes, 9 tuples','5 attributes, 9 tuples','6 attributes, 20 tuples'],a:0,e:'Cartesian product mein attributes <strong>add</strong> hote hain (<code>3+2=5</code>) aur tuples <strong>multiply</strong> (<code>4×5=20</code>).',w:'Baaki options add/multiply ko ulta-seedha karte hain.'},
+    {id:8,g:'book',t:'Relational/SQL',q:'Which relational algebra operator is NOT basic?',o:['Select','Union','Join','Set difference'],a:2,e:'<strong>Join</strong> ek derived operator hai jo <code>σ</code> (Select) aur <code>×</code> (Cartesian product) se banta hai.',w:'(a) Select, (b) Union, (d) Set difference 6 fundamental ops mein shamil hain.'},
+    {id:9,g:'book',t:'Basics/ER/UML',q:'Weak entity is represented by',o:['Double ellipse','Double rectangle','Dashed ellipse','Diamond'],a:1,e:'Weak entity set ka ER symbol <strong>Double rectangle</strong> hai.',w:'(a) Double ellipse = multivalued attr; (c) Dashed ellipse = derived attr; (d) Diamond = relationship.'},
+    {id:10,g:'book',t:'Basics/ER/UML',q:'An M:N relationship needs how many tables minimum?',o:['1','2','3','4'],a:2,e:'1 table Entity A ke liye + 1 Entity B ke liye + 1 relationship table dono PKs ke saath = <strong>3 tables</strong>.',w:'1 ya 2 tables M:N data bina redundancy/multivalued columns ke store nahi kar sakte.'},
+    {id:11,g:'book',t:'FDs & Normalisation',q:'Closure of A with A→B, B→C, C→D',o:['AB','ABC','ABCD','A'],a:2,e:'Transitive chain: <code>A → B → C → D</code> ⇒ <strong><code>ABCD</code></strong>.',w:'Baaki subsets chain ko beech mein rok dete hain.'},
+    {id:12,g:'book',t:'FDs & Normalisation',q:'Partial dependency is removed in',o:['1NF','2NF','3NF','BCNF'],a:1,e:'<strong>2NF</strong> mein non-prime attribute sirf candidate key ke ek part par depend nahi kar sakta.',w:'(a) 1NF atomicity; (c) 3NF transitive dep; (d) BCNF every determinant SK.'},
+    {id:13,g:'book',t:'FDs & Normalisation',q:'A relation with two attributes is always in',o:['2NF only','3NF only','BCNF','1NF only'],a:2,e:'<code>R(A,B)</code> mein sirf 4 FD shapes possible hain: trivial, <code>A→B</code> (A SK), <code>B→A</code> (B SK), ya koi FD nahi — sab mein LHS super key hai ⇒ <strong>BCNF</strong>!',w:'2NF/3NF bhi true hain, par highest guaranteed form BCNF hai.'},
+    {id:14,g:'book',t:'FDs & Normalisation',q:'Decomposition guaranteed lossless and dependency preserving',o:['BCNF','3NF','4NF','5NF'],a:1,e:'<strong>3NF synthesis</strong> hamesha lossless AND dependency-preserving hoti hai.',w:'(a) BCNF lossless hai par kabhi FDs lose kar sakti hai; (c,d) aur stricter hain.'},
+    {id:15,g:'book',t:'FDs & Normalisation',q:'Multivalued dependency is handled by',o:['3NF','BCNF','4NF','5NF'],a:2,e:'<strong>4NF</strong> non-trivial multivalued dependencies (MVDs) ko remove karta hai.',w:'(a,b) sirf FDs handle karte hain; (d) 5NF join dependencies handle karta hai.'},
+    {id:16,g:'book',t:'Basics/ER/UML',q:'Number of super keys of R(A,B,C,D,E) with only candidate key AB',o:['4','8','16','32'],a:1,e:'Formula: <code>2^(n−k) = 2^(5−2) = 2³ = </code><strong><code>8</code></strong>.',w:'Remaining 3 attributes (C,D,E) ke 2³ subsets AB ke saath lag sakte hain.'},
+    {id:17,g:'book',t:'Indexing & Storage',q:'Index with one entry per data block',o:['Dense','Sparse','Secondary','Bitmap'],a:1,e:'Primary/clustering index <strong>sparse</strong> hota hai — har block ki 1 entry.',w:'(a) Dense mein har record ki entry hoti hai; (c) Secondary dense hota hai.'},
+    {id:18,g:'book',t:'Indexing & Storage',q:'Best structure for range queries',o:['Hash index','B+-tree','Heap file','Bitmap'],a:1,e:'<strong>B+-tree</strong> ke leaf nodes linked list mein jude hote hain → fast range scan!',w:'(a) Hashing sirf equality (=) ke liye best hai; (c) Heap unsorted scan O(n).'},
+    {id:19,g:'book',t:'Indexing & Storage',q:'Order of B+-tree internal node: block 512 B, key 8 B, pointer 8 B',o:['32','31','64','16'],a:0,e:'<code>8p + 8(p−1) ≤ 512 ⇒ 16p ≤ 520 ⇒ p ≤ 32.5 ⇒ </code><strong><code>32</code></strong>.',w:'33 gives 520? Wait: 16×33 − 8 = 520 > 512, so max is 32.'},
+    {id:20,g:'book',t:'Transactions/CC/Recovery',q:'Property ensured by the recovery manager',o:['Isolation','Consistency','Atomicity and durability','Only isolation'],a:2,e:'Undo/Redo logs se Recovery Manager <strong>Atomicity &amp; Durability</strong> ensure karta hai.',w:'(a) Isolation concurrency control se aati hai; (b) Consistency constraints/programmer se.'},
+    {id:21,g:'book',t:'Transactions/CC/Recovery',q:'Precedence graph with a cycle means the schedule is',o:['Serial','Conflict serializable','Not conflict serializable','Recoverable'],a:2,e:'Cycle ka matlab koi equivalent serial order possible nahi — <strong>not conflict serializable</strong>.',w:'Acyclic graph hi conflict serializable hota hai.'},
+    {id:22,g:'book',t:'Transactions/CC/Recovery',q:'Total schedules of T1 (3 ops) and T2 (2 ops)',o:['10','5','20','6'],a:0,e:'<code>(3+2)! / (3! × 2!) = 120 / (6 × 2) = </code><strong><code>10</code></strong>.',w:'Serial schedules sirf 2! = 2 hote hain; total interleaved 10.'},
+    {id:23,g:'book',t:'Transactions/CC/Recovery',q:'Two-phase locking ensures',o:['Deadlock freedom','Conflict serializability','Cascadeless schedules','No starvation'],a:1,e:'Basic 2PL <strong>conflict serializability</strong> guarantee karta hai.',w:'(a) Deadlock aa sakta hai; (c) Cascadeless ke liye Strict 2PL chahiye.'},
+    {id:24,g:'book',t:'Transactions/CC/Recovery',q:'Reading uncommitted data is called',o:['Lost update','Dirty read','Phantom read','Unrepeatable read'],a:1,e:'Uncommitted write ko dusre transaction dwara read karna <strong>Dirty Read</strong> (W-R conflict) hai.',w:'(a) Lost update = W-W overwrite; (c) Phantom = new rows; (d) Unrepeatable = value changed.'},
+    {id:25,g:'book',t:'Transactions/CC/Recovery',q:'Isolation level that prevents phantoms',o:['Read committed','Repeatable read','Serializable','Read uncommitted'],a:2,e:'Highest SQL isolation level <strong>Serializable</strong> saare 3 anomalies (including phantoms) rokta hai.',w:'Repeatable Read phantoms allow kar sakta hai.'},
+    {id:26,g:'book',t:'Transactions/CC/Recovery',q:'In deferred update recovery, we need',o:['Only UNDO','Only REDO','Both','Neither'],a:1,e:'Commit se pehle disk par kuch write nahi hota, isliye crash ke baad sirf committed txns ko <strong>REDO</strong> karna padta hai.',w:'Immediate update ko UNDO + REDO dono chahiye.'},
+    {id:27,g:'book',t:'DW/DM/XML/IR',q:'OLAP operation that moves from detailed to summary data',o:['Drill-down','Roll-up','Slice','Pivot'],a:1,e:'<strong>Roll-up</strong> hierarchy mein upar aggregate karta hai (e.g., day → month).',w:'(a) Drill-down reverse hai; (c) Slice 1 dimension fix karta hai; (d) Pivot view rotate karta hai.'},
+    {id:28,g:'book',t:'DW/DM/XML/IR',q:'Schema with a fact table and normalized dimension tables',o:['Star','Snowflake','Galaxy','Flat'],a:1,e:'<strong>Snowflake schema</strong> dimensions ko normalise karke sub-tables mein todta hai.',w:'(a) Star schema denormalised hai; (c) Galaxy = multiple fact tables.'},
+    {id:29,g:'book',t:'DW/DM/XML/IR',q:'Confidence of A⇒B if support(A)=40% and support(A,B)=20%',o:['20%','40%','50%','80%'],a:2,e:'<code>Confidence = support(A∪B)/support(A) = 20% / 40% = </code><strong><code>50%</code></strong>.',w:'20% toh sirf support(A,B) hai.'},
+    {id:30,g:'book',t:'DW/DM/XML/IR',q:'Query language for XML',o:['SQL','XQuery','QBE','Datalog'],a:1,e:'<strong>XQuery</strong> FLWOR expressions use karke XML query karta hai.',w:'(a) SQL relational; (c) QBE DRC-based; (d) Datalog logic.'},
+    {id:31,g:'book',t:'Basics/ER/UML',q:'Data dictionary stores',o:['User data','Metadata','Log records','Indexes only'],a:1,e:'Data dictionary <strong>metadata</strong> (data about data — schemas, types, constraints) store karti hai.',w:'(a) User data data files mein hota hai; (c) Logs recovery file mein.'},
+    {id:32,g:'book',t:'Basics/ER/UML',q:'Which key can be NULL?',o:['Primary key','Candidate key used as PK','Foreign key','Super key'],a:2,e:'Referential integrity ke hisab se <strong>Foreign key</strong> matching PK ya <code>NULL</code> ho sakti hai.',w:'Entity integrity PK/CK/SK ko NULL hone se rokti hai.'},
+    // 18 BONUS BHEL QUESTIONS
+    {id:33,g:'bonus',t:'Basics/ER/UML',q:'Which data independence is harder to achieve in DBMS?',o:['Physical','Logical','Internal','Storage'],a:1,e:'<strong>Logical data independence</strong> (conceptual schema change without affecting external views) harder hota hai.',w:'Physical independence sirf internal files/indexes badalti hai.'},
+    {id:34,g:'bonus',t:'Basics/ER/UML',q:'R(A,B,C,D,E) has candidate keys A and BD. Total super keys:',o:['16','20','24','12'],a:1,e:'<code>|S_A|=2⁴=16</code>, <code>|S_BD|=2³=8</code>, <code>|S_ABD|=2²=4</code> ⇒ <code>16+8−4 = </code><strong><code>20</code></strong>.',w:'Overlap (ABD) subtract karna na bhulein!'},
+    {id:35,g:'bonus',t:'Relational/SQL',q:'Column x has {5, NULL, 15, NULL}. COUNT(*), COUNT(x), AVG(x)?',o:['4, 2, 10','4, 2, 5','2, 2, 10','4, 4, 5'],a:0,e:'<code>COUNT(*)</code> saare rows (4); <code>COUNT(x)</code> non-NULL (2); <code>AVG(x)=(5+15)/2 = </code><strong><code>10</code></strong>.',w:'Aggregates NULL ko 0 treat nahi karte — ignore karte hain.'},
+    {id:36,g:'bonus',t:'Relational/SQL',q:'In SQL 3-valued logic, (FALSE AND UNKNOWN) and (TRUE OR UNKNOWN) are:',o:['UNKNOWN, UNKNOWN','FALSE, TRUE','FALSE, UNKNOWN','UNKNOWN, TRUE'],a:1,e:'<code>FALSE AND anything = FALSE</code>; <code>TRUE OR anything = TRUE</code>.',w:'Short-circuit dominance rule apply hota hai.'},
+    {id:37,g:'bonus',t:'Relational/SQL',q:'Which string matches SQL pattern LIKE \'_a%\'?',o:['"abc"','"cat"','"a"','"bca"'],a:1,e:'<code>_</code> exactly 1 char match karta hai, phir <code>a</code>, phir <code>%</code> kuch bhi → <strong>"cat"</strong>.',w:'"abc" mein a position 1 par hai; "a" mein prefix missing; "bca" mein a position 3 par hai.'},
+    {id:38,g:'bonus',t:'Relational/SQL',q:'Correct query for 2nd highest salary:',o:['SELECT MAX(sal) FROM EMP','SELECT MAX(sal) FROM EMP WHERE sal < (SELECT MAX(sal) FROM EMP)','SELECT MIN(sal) FROM EMP','SELECT sal FROM EMP LIMIT 1'],a:1,e:'Max salary se strictly choti salaries ka MAX = <strong>2nd highest salary</strong>.',w:'(a) highest deta hai; (c) lowest; (d) arbitrary 1 row.'},
+    {id:39,g:'bonus',t:'FDs & Normalisation',q:'R(A,B,C,D) with AB→C, C→B (CKs AB, AC). Highest NF?',o:['1NF','2NF','3NF','BCNF'],a:2,e:'<code>C→B</code> fails BCNF (C not SK), par B prime hai (belongs to AB), so <strong>3NF</strong> holds!',w:'Agar B non-prime hota toh 2NF hota.'},
+    {id:40,g:'bonus',t:'FDs & Normalisation',q:'R(A,B,C), A→B decomposed into R1(A,B) and R2(B,C) is:',o:['Lossless','Lossy','In BCNF','Dep-preserving only?'],a:1,e:'Common attribute <code>B</code> na <code>R1</code> ki key hai na <code>R2</code> ki → <strong>Lossy</strong> join!',w:'Lossless ke liye <code>R1∩R2</code> ko kam se kam ek relation ki key hona chahiye.'},
+    {id:41,g:'bonus',t:'FDs & Normalisation',q:'Which is NOT one of the 3 primary Armstrong\'s axioms?',o:['Reflexivity','Augmentation','Transitivity','Union'],a:3,e:'<strong>Union</strong> ek <em>derived</em> rule hai; primary axioms sirf Reflexivity, Augmentation, Transitivity hain.',w:'Decomposition aur Pseudo-transitivity bhi derived hain.'},
+    {id:42,g:'bonus',t:'Indexing & Storage',q:'Max number of secondary indexes a file can have:',o:['0','1','Many (multiple)','2'],a:2,e:'Primary/clustering index max <strong>1</strong> ho sakta hai, par <strong>secondary indexes</strong> multiple ho sakte hain.',w:'Physical sort order ek hi field par ho sakta hai.'},
+    {id:43,g:'bonus',t:'Indexing & Storage',q:'B+-tree leaf order: B=512, K=9, P=6, Pr=7:',o:['31','32','34','64'],a:0,e:'<code>p(9+7)+6 ≤ 512 ⇒ 16p ≤ 506 ⇒ p = </code><strong><code>31</code></strong>.',w:'32 gives 518 > 512.'},
+    {id:44,g:'bonus',t:'Indexing & Storage',q:'External merge sort with b=64 blocks & M=4 buffers: initial runs & merge passes?',o:['16 runs, 3 passes','16 runs, 4 passes','8 runs, 2 passes','32 runs, 3 passes'],a:0,e:'Runs = <code>⌈64/4⌉=16</code>; Passes = <code>⌈log₃(16)⌉=</code><strong><code>3</code></strong> (since 3²=9 &lt; 16 ≤ 27=3³).',w:'Merge fan-in M−1 = 3 hota hai, M=4 nahi!'},
+    {id:45,g:'bonus',t:'Transactions/CC/Recovery',q:'Correct recoverability hierarchy (strictest first):',o:['Recoverable ⊂ Cascadeless ⊂ Strict','Strict ⊂ Cascadeless ⊂ Recoverable','Cascadeless ⊂ Strict ⊂ Recoverable','All equal'],a:1,e:'<strong>Strict ⊂ Cascadeless ⊂ Recoverable</strong>.',w:'Har strict schedule cascadeless aur recoverable hota hai.'},
+    {id:46,g:'bonus',t:'Transactions/CC/Recovery',q:'In Wound-Wait deadlock prevention, when an older txn requests a lock held by a younger txn:',o:['Older waits','Older dies','Younger is aborted (wounded)','Both abort'],a:2,e:'<strong>Wound-Wait preemptive</strong> hai: older younger ko abort (wound) kar deta hai.',w:'Wait-Die non-preemptive hai (older waits, younger dies).'},
+    {id:47,g:'bonus',t:'Transactions/CC/Recovery',q:'What does the Thomas Write Rule do?',o:['Aborts older txn','Ignores obsolete writes','Forces strict 2PL','Adds checkpoints'],a:1,e:'Timestamp ordering mein agar obsolete write aaye toh use safely <strong>ignore</strong> kar diya jaata hai.',w:'Locks ya checkpoints se iska direct relation nahi.'},
+    {id:48,g:'bonus',t:'Indexing & Storage',q:'Usable capacity of RAID 5 with 5 disks of 2 TB each:',o:['10 TB','8 TB','6 TB','4 TB'],a:1,e:'RAID 5 usable = <code>(n−1) × disk = (5−1)×2 = </code><strong><code>8 TB</code></strong>.',w:'RAID 6 mein (n−2) = 6 TB hota hai.'},
+    {id:49,g:'bonus',t:'DW/DM/XML/IR',q:'Search retrieves 10 docs, 8 relevant; collection has 16 relevant. Precision, Recall, F1:',o:['0.8, 0.5, 0.615','0.5, 0.8, 0.615','0.8, 0.8, 0.8','0.5, 0.5, 0.5'],a:0,e:'<code>P=8/10=0.8</code>, <code>R=8/16=0.5</code>, <code>F₁=2(0.8×0.5)/(0.8+0.5)=0.8/1.3≈</code><strong><code>0.615</code></strong>.',w:'Denominator P mein retrieved (10) aur R mein total relevant (16) hota hai.'},
+    {id:50,g:'bonus',t:'Basics/ER/UML',q:'Best defense against SQL injection & best index for spatial data:',o:['Views & Bitmap','Prepared statements & R-tree','GRANT & Hash','TRUNCATE & B-tree'],a:1,e:'<strong>Parameterised queries (prepared statements)</strong> SQL injection rokte hain; <strong>R-tree</strong> spatial data ke liye best hai.',w:'Bitmap low-cardinality columns ke liye hota hai.'}
+  ];
+
+  let qState=lsG('bhel_ch5_quiz',{}), activeF='all', activeT='all';
+  const qGrid=document.getElementById('quizGrid');
+  function updScore(){
+    const keys=Object.keys(qState), ok=keys.filter(k=>qState[k]===quiz.find(x=>x.id===+k)?.a).length;
+    qAtt.textContent=keys.length; qOk.textContent=ok; qBad.textContent=keys.length-ok;
+    qAcc.textContent=keys.length?Math.round(ok/keys.length*100)+'%':'0%';
+  }
+  function renderQ(){
+    qGrid.innerHTML='';
+    quiz.filter(q=>{
+      const okF=activeF==='all'||q.g===activeF||(activeF==='unanswered'&&!(q.id in qState))||(activeF==='wrong'&&(q.id in qState)&&qState[q.id]!==q.a);
+      const okT=activeT==='all'||q.t===activeT;
+      return okF&&okT;
+    }).forEach(q=>{
+      const c=document.createElement('div'); c.className='q-card';
+      c.innerHTML=`<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+q.id:'Q'+q.id}</span><span class="q-topic">${q.t}</span></div><div class="q-text">${q.q}</div>`;
+      const opts=document.createElement('div'); opts.className='q-opts';
+      const exp=document.createElement('div'); exp.className='explanation'+((q.id in qState)?' show':'');
+      exp.innerHTML=`<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}<div class="exp-wrong"><strong>Why others are wrong:</strong> ${q.w}</div>`;
+      q.o.forEach((txt,idx)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='q-opt'; b.textContent=`${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){b.disabled=true;if(idx===q.a)b.classList.add('correct');else if(idx===qState[q.id])b.classList.add('wrong');}
+        b.addEventListener('click',()=>{
+          if(q.id in qState)return; qState[q.id]=idx; lsS('bhel_ch5_quiz',qState);
+          Array.from(opts.children).forEach((el,i)=>{el.disabled=true;if(i===q.a)el.classList.add('correct');else if(i===idx)el.classList.add('wrong');});
+          exp.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      const tg=document.createElement('button'); tg.type='button'; tg.className='q-toggle';
+      tg.textContent=exp.classList.contains('show')?'Hide Explanation':'Show Detailed Explanation';
+      tg.addEventListener('click',()=>{const s=exp.classList.toggle('show');tg.textContent=s?'Hide Explanation':'Show Detailed Explanation';});
+      c.appendChild(opts); c.appendChild(tg); c.appendChild(exp); qGrid.appendChild(c);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(ch=>ch.addEventListener('click',()=>{
+    activeF=ch.dataset.qf; document.querySelectorAll('.quiz-chip').forEach(x=>x.classList.toggle('active',x===ch)); renderQ();
+  }));
+  qTopic.addEventListener('change',()=>{activeT=qTopic.value;renderQ();});
+  qShowAll.addEventListener('click',()=>qGrid.querySelectorAll('.explanation').forEach(e=>e.classList.add('show')));
+  qReset.addEventListener('click',()=>{qState={};lsS('bhel_ch5_quiz',{});renderQ()});
+  renderQ();
+
+  // Checklist (14 items)
+  const chkItems=[
+    'Three-schema architecture & data independence','DDL/DML/DCL/TCL & data models',
+    'ER symbols, weak entity & ER-to-tables rules','UML visibility & 4 connectors',
+    'Super/Candidate/Primary/Foreign key counting','Relational algebra basic vs derived & division',
+    'SQL eval order, NULL 3VL & DELETE/TRUNCATE/DROP','GRANT/REVOKE & SQL injection prevention',
+    'Armstrong axioms, FD closure & candidate keys','1NF/2NF/3NF/BCNF/4NF/5NF & lossless test',
+    'XML, XPath, XQuery (FLWOR) & DOM vs SAX','bfr, sparse/dense index, B/B+-tree orders',
+    'ACID, precedence graph, 2PL, Wait-Die/Wound-Wait & WAL','Star/Snowflake, Apriori, Precision/Recall/F1 & RAID 0–6'
+  ];
+  let chkS=lsG('bhel_ch5_checks',[]);
+  const chkUl=document.getElementById('checklist');
+  function updChk(){const d=chkS.filter(Boolean).length;chkCount.textContent=`${d} / ${chkItems.length} mastered`;chkFill.style.width=(d/chkItems.length*100)+'%';}
+  chkItems.forEach((t,i)=>{
+    const li=document.createElement('li'); if(chkS[i])li.classList.add('done');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c5'+i; cb.checked=!!chkS[i];
+    const lb=document.createElement('label'); lb.htmlFor='c5'+i; lb.textContent=t;
+    cb.addEventListener('change',()=>{chkS[i]=cb.checked;li.classList.toggle('done',cb.checked);lsS('bhel_ch5_checks',chkS);updChk()});
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+  updChk();
+
+  // TOC, Search, Copy, Progress
+  const chapters=Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks=[];
+  function fillToc(el){
+    chapters.forEach(ch=>{
+      const a=document.createElement('a'); a.href='#'+ch.id;
+      const num=ch.dataset.num, title=ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML=`<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click',()=>{ch.open=true;const m=document.querySelector('.mobile-toc details');if(m&&window.innerWidth<=780)m.open=false;});
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(tocDesktop); fillToc(tocMobile);
+
+  document.querySelectorAll('pre').forEach(pre=>{
+    const code=pre.querySelector('code'); if(!code)return;
+    const b=document.createElement('button'); b.className='copy-btn'; b.type='button'; b.textContent='Copy';
+    b.addEventListener('click',()=>{
+      const ta=document.createElement('textarea'); ta.value=code.textContent; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');b.textContent='Copied!'}catch(e){b.textContent='Select'}
+      document.body.removeChild(ta); setTimeout(()=>b.textContent='Copy',1200);
+    });
+    pre.appendChild(b);
+  });
+
+  chapters.forEach(c=>c.dataset.search=c.textContent.toLowerCase());
+  function runSearch(){
+    const q=search.value.trim().toLowerCase();
+    searchClear.style.display=q?'block':'none'; let shown=0;
+    chapters.forEach(c=>{const m=!q||c.dataset.search.includes(q);c.style.display=m?'':'none';if(m){shown++;if(q)c.open=true;}});
+    searchMeta.style.display=q?'inline':'none'; searchMeta.textContent=`${shown}/${chapters.length}`;
+    noResults.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',runSearch);
+  searchClear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+  expandAll.addEventListener('click',()=>chapters.forEach(c=>c.open=true));
+  collapseAll.addEventListener('click',()=>chapters.forEach(c=>c.open=false));
+  printBtn.addEventListener('click',()=>{chapters.forEach(c=>c.open=true);window.print()});
+
+  function updP(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%'; readPct.textContent=pct+'%';
+  }
+  window.addEventListener('scroll',updP,{passive:true}); window.addEventListener('resize',updP); updP();
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=chapters.indexOf(e.target);tocLinks.forEach((a,j)=>a.classList.toggle('active',j===i||j===i+chapters.length));}
+  }),{rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

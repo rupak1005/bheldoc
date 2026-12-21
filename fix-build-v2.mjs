@@ -1,0 +1,10 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const file = 'build-v2.mjs';
+let source = await readFile(file, 'utf8');
+source = source.replace("/[.*+?^${}()|[\\\\]\\\\]/g", "/[.*+?^()|[\\\\]\\\\]/g");
+source = source.replace("function mark(s,q){const safe=esc(s),needle=esc(q).replace(/[.*+?^()|[\\\\]\\\\]/g,'\\\\$&');return safe.replace(new RegExp('('+needle+')','ig'),'<mark>$1</mark>')}", "function mark(s,q){return esc(s)}");
+source = source.replace("function syncTheme(){const d=$('.frame')?.contentDocument;if(d)d.documentElement.dataset.theme=state.theme}", "function syncTheme(){const d=$('.frame')?.contentDocument;if(d)d.documentElement.dataset.theme=state.theme}function bridgeToc(f){const d=f.contentDocument;if(!d)return;d.querySelectorAll('.toc a[href^=\\\"#\\\"]').forEach(a=>a.addEventListener('click',e=>{const t=d.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();const y=f.getBoundingClientRect().top+window.scrollY+t.getBoundingClientRect().top-22;window.scrollTo({top:y,behavior:'smooth'});},true))}");
+source = source.replace("syncTheme();fit(f);try{new ResizeObserver", "syncTheme();bridgeToc(f);fit(f);try{new ResizeObserver");
+source = source.replace('<div class="app"><aside', '<div class="app" data-master-shell="true"><aside');
+source = source.replace("f.addEventListener('load',()=>{syncTheme();fit(f);", "f.addEventListener('load',()=>{if(f.contentDocument?.querySelector('[data-master-shell]')){f.srcdoc=decode(m.b64);return}syncTheme();fit(f);");
+await writeFile(file, source);

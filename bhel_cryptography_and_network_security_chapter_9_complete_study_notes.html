@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Cryptography and Network Security — Chapter 9 Complete Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL Master Notes Shell
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#f8faff;
+  --ink:#17233c;
+  --muted:#66728a;
+  --line:#dfe5f0;
+  --navy:#101a33;
+  --blue:#4263eb;
+  --cyan:#25a6b8;
+  --coral:#e76f51;
+  --green:#23856d;
+  --gold:#a86b16;
+  --code:#111b31;
+  --codeink:#e5efff;
+  --quote:#eef4ff;
+  --tablehead:#eaf0ff;
+  --shadow:0 12px 32px rgba(21,37,71,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;
+  --panel:#151f34;
+  --panel2:#1a2740;
+  --ink:#edf2ff;
+  --muted:#a7b3ca;
+  --line:#2c3a56;
+  --navy:#080f1e;
+  --blue:#91a6ff;
+  --cyan:#62d1dc;
+  --coral:#ff9a7d;
+  --green:#67c8a9;
+  --gold:#f1bd68;
+  --code:#080f1e;
+  --codeink:#e5efff;
+  --quote:#1b2a46;
+  --tablehead:#202f4e;
+  --shadow:0 12px 32px rgba(0,0,0,.24);
+}
+
+/* =====================================================================
+   BASE & TYPOGRAPHY
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.89em;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+  color:var(--blue);
+}
+pre{
+  position:relative;
+  background:var(--code);
+  color:var(--codeink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px 18px;
+  overflow-x:auto;
+  font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  margin:12px 0 16px;
+  white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:8px;right:8px;
+  background:#223354;color:#e5efff;border:1px solid #3c5482;
+  border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+
+/* =====================================================================
+   PROGRESS BAR & STICKY TOPBAR
+   ===================================================================== */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;
+  background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:42px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:13px;
+  display:grid;place-items:center;letter-spacing:-.02em;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:340px;min-width:140px}
+.search-wrap input{
+  width:100%;padding:8px 54px 8px 32px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-wrap input:focus{border-color:#62d1dc;box-shadow:0 0 0 3px rgba(98,209,220,.2)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);display:none;
+  background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* =====================================================================
+   2-COLUMN LAYOUT & SIDEBAR
+   ===================================================================== */
+.layout{
+  max-width:1520px;margin:0 auto;display:grid;
+  grid-template-columns:272px minmax(0,1fr);gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{font-size:11px;font-weight:800;color:var(--blue);background:var(--quote);padding:2px 8px;border-radius:999px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;color:var(--muted);text-decoration:none;
+  padding:5.5px 9px;border-radius:8px;font-size:12px;line-height:1.35;border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:30px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1000px}
+
+/* =====================================================================
+   HERO BANNER
+   ===================================================================== */
+.hero{
+  background:linear-gradient(125deg,#101a33 0%,#1d3461 54%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"CNS";position:absolute;right:20px;bottom:-44px;font-size:165px;
+  font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.1;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:760px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);border-radius:999px;color:#edf6ff;
+}
+
+/* =====================================================================
+   CHAPTER CARDS
+   ===================================================================== */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  margin:15px 0;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:16px 22px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:17px;font-weight:800;
+  line-height:1.3;border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;
+  background:var(--tablehead);color:var(--blue);font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);background:var(--panel2);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;flex-shrink:0;
+}
+.chapter-body{padding:10px 24px 24px}
+.chapter-body h3{font-size:17.5px;margin:20px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:5px}
+.chapter-body h3:first-child{margin-top:8px}
+.chapter-body h4{font-size:14.5px;margin:14px 0 6px;color:var(--blue)}
+.chapter-body p{margin:8px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* =====================================================================
+   SEMANTIC CALLOUT BOXES
+   ===================================================================== */
+.def-box,.analogy-box,.formula-box,.example-box,.trap-box{
+  margin:13px 0;padding:12px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.analogy-box{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula-box{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.example-box{
+  border-left-color:#5f3dc4;background:var(--panel2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.trap-box{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+:root[data-theme="dark"] .analogy-box{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .example-box{border-left-color:#b197fc}
+:root[data-theme="dark"] .trap-box{background:rgba(255,154,125,.11)}
+
+.box-lbl{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:5px;color:#fff;background:var(--blue);
+}
+.analogy-box .box-lbl{background:var(--gold)}
+.formula-box .box-lbl{background:var(--green)}
+.example-box .box-lbl{background:#5f3dc4}
+:root[data-theme="dark"] .example-box .box-lbl{background:#7950f2}
+.trap-box .box-lbl{background:var(--coral)}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* =====================================================================
+   TABLES & SVGs
+   ===================================================================== */
+.table-wrap{overflow-x:auto;margin:11px 0 16px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.svg-wrap{
+  margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);text-align:center;
+}
+.svg-wrap svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* =====================================================================
+   CALCULATORS
+   ===================================================================== */
+.calc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.calc-tab{
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+.calc-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.calc-panel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.calc-panel.active{display:block}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:10px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.calc-field input{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;overflow-x:auto;
+}
+
+/* =====================================================================
+   PRACTICE LAB (50 MCQs)
+   ===================================================================== */
+.quiz-scoreboard{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--quote);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;margin:8px 0 12px;font-size:13px;font-weight:800;
+}
+.quiz-scoreboard span.hl{color:var(--blue)}.quiz-scoreboard span.ok{color:var(--green)}.quiz-scoreboard span.bad{color:var(--coral)}
+.quiz-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.q-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel);margin-bottom:11px}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;color:#fff;background:var(--blue)}
+.q-id.bonus{background:var(--gold)}
+.q-topic{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.q-text{font-weight:700;font-size:14px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover:not(:disabled){border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.15);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.q-toggle{
+  margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--blue);
+  border-radius:7px;padding:4px 10px;font-size:11.8px;font-weight:700;
+}
+.explanation{
+  display:none;margin-top:9px;padding:11px 14px;border-radius:10px;
+  background:rgba(35,133,109,.08);border-left:4px solid var(--green);font-size:13px;line-height:1.58;
+}
+.explanation.show{display:block}
+.exp-wrong{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink);font-size:12.5px}
+
+/* Checklist */
+.chk-bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.chk-track{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.chk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;
+}
+.checklist li.done{background:rgba(35,133,109,.1);border-color:var(--green)}
+.checklist input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.checklist label{cursor:pointer;flex:1}
+
+.no-results{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 10px}
+
+@media(max-width:1040px){.layout{grid-template-columns:232px minmax(0,1fr);gap:16px}}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}.toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}.sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}.hero::after{font-size:108px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}.chapter-body{padding:8px 14px 20px}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:9.8pt;line-height:1.42}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.calc-tabs,.calc-grid,.quiz-controls,.q-toggle,.footer,.hero-tags,#sec-calcs{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}.hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 10px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:13pt;break-after:avoid}
+  .chapter>summary::before{display:none}.chapter-body{padding:5px 0}
+  .def-box,.analogy-box,.formula-box,.example-box,.trap-box,.svg-wrap,.table-wrap,pre,.q-card{break-inside:avoid}
+  .explanation{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">CNS</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 9 · Cryptography &amp; Network Security</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search RSA, DES, AES, HMAC, Kerberos, X.509…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand All</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse All</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐ Theme</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Chapter Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete Beginner-Friendly Hinglish Notes · Chapter 9</div>
+      <h1>Cryptography &amp; Network Security</h1>
+      <p>CIA triad &amp; attacks, modular arithmetic, classical ciphers, DES/AES &amp; modes, RSA/ECC/Diffie-Hellman, cryptanalysis &amp; Pollard's rho, SHA/HMAC/Digital Signatures, PKI/Kerberos/TLS/IPsec, 3 live calculators, and 50 detailed MCQs.</p>
+      <div class="hero-tags">
+        <span>14 sections</span>
+        <span>8 worked examples</span>
+        <span>6 SVG diagrams</span>
+        <span>3 live calculators</span>
+        <span>50 MCQs</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Chapter Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ol>
+            <li>Distinguish threats, vulnerabilities and attacks, and explain the security services;</li>
+            <li>Use the modular arithmetic needed for cryptography;</li>
+            <li>Explain classical ciphers, stream ciphers and block ciphers such as DES and AES, and their modes of operation;</li>
+            <li>Perform RSA and Diffie-Hellman calculations and explain elliptic curve cryptography;</li>
+            <li>Describe linear, differential and side-channel cryptanalysis and attacks on factoring and discrete logarithms;</li>
+            <li>Explain hash functions, MACs, digital signatures, certificates and PKI.</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- 9.1 INTRODUCTION -->
+      <details class="chapter" id="sec-9-1" data-num="9.1" open>
+        <summary><span class="ch-badge">9.1</span> Introduction to Cryptography &amp; Network Security</summary>
+        <div class="chapter-body">
+          <div class="def-box">
+            <span class="box-lbl">Simple Definition</span>
+            <p>Internet par aapka message anjaan routers se guzarta hai — koi bhi use padh, badal ya fake kar sakta hai. <strong>Cryptography</strong> information ko transform karke safe rakhne ka science hai, aur <strong>Network Security</strong> bada umbrella hai jismein protocols, firewalls aur policies aati hain.</p>
+          </div>
+          <div class="analogy-box">
+            <span class="box-lbl">Real-Life Analogy — 5 Core Security Tools</span>
+            <ul>
+              <li><strong>Symmetric Encryption</strong> = Ek chaabi wala locker (dono ke paas same key chahiye — asli problem: key safely deliver kaise karein?).</li>
+              <li><strong>Public-Key Encryption</strong> = Post box jismein letter daalne ka slot sabke liye open (public key), par kholne ki chaabi sirf owner ke paas (private key).</li>
+              <li><strong>Hash</strong> = Document ka fingerprint (ek comma bhi badla toh poora fingerprint alag!).</li>
+              <li><strong>Digital Signature</strong> = Personal seal jo sirf aap bana sakte ho, par koi bhi check kar sakta hai.</li>
+              <li><strong>Certificate</strong> = Trusted authority dwara issue kiya gaya ID card.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.2 THREATS, VULNERABILITIES & ATTACKS -->
+      <details class="chapter" id="sec-9-2" data-num="9.2" open>
+        <summary><span class="ch-badge">9.2</span> Threats, Vulnerabilities, CIA Triad &amp; Attacks</summary>
+        <div class="chapter-body">
+          <p><strong>Vulnerability</strong> = system ki kamzori (bug, weak password) · <strong>Threat</strong> = potential danger jo us kamzori ka fayda utha sakta hai · <strong>Attack</strong> = asli koshish (actual attempt).</p>
+          <h3>9.2.1 Security Services (CIA Triad + 3)</h3>
+          <ul>
+            <li><strong>Confidentiality:</strong> Sirf authorised log padh sakein (achieved by <em>encryption</em>).</li>
+            <li><strong>Integrity:</strong> Bina pata chale data change na ho (achieved by <em>hashes &amp; MACs</em>).</li>
+            <li><strong>Availability:</strong> Zaroorat ke time service/data mil sake.</li>
+            <li><strong>Authentication</strong> (identity check), <strong>Non-repudiation</strong> (sender baad mein mana nahi kar sakta — <em>digital signatures</em>), <strong>Access Control</strong>.</li>
+          </ul>
+          <!-- SVG 1: CIA Triad + 4 Attack Categories -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CIA Triad and 4 Attack Categories">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <polygon points="155,20 265,136 45,136" fill="var(--quote)" stroke="var(--blue)" stroke-width="2"/>
+                <text x="155" y="14" fill="var(--blue)">Confidentiality</text>
+                <text x="46" y="152" fill="var(--green)">Integrity</text>
+                <text x="264" y="152" fill="var(--coral)">Availability</text>
+                <text x="155" y="102" fill="var(--ink)" font-size="12">CIA Triad</text>
+
+                <rect x="330" y="16" width="370" height="28" rx="6" fill="var(--panel)" stroke="var(--blue)"/><text x="515" y="34" fill="var(--blue)">Interception (Passive) → threatens Confidentiality</text>
+                <rect x="330" y="52" width="370" height="28" rx="6" fill="var(--panel)" stroke="var(--green)"/><text x="515" y="70" fill="var(--green)">Modification (Active) → threatens Integrity</text>
+                <rect x="330" y="88" width="370" height="28" rx="6" fill="var(--panel)" stroke="var(--coral)"/><text x="515" y="106" fill="var(--coral)">Interruption (Active / DoS) → threatens Availability</text>
+                <rect x="330" y="124" width="370" height="28" rx="6" fill="var(--panel)" stroke="var(--gold)"/><text x="515" y="142" fill="var(--gold)">Fabrication (Active) → threatens Authenticity</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 1 — CIA Triad &amp; the 4 attack categories mapped to security goals.</div>
+          </div>
+          <h3>9.2.2 Passive vs. Active Attacks, Malware &amp; Defences</h3>
+          <p><strong>Passive attacks:</strong> Sirf observe karte hain (eavesdropping, traffic analysis) — detect karna mushkil, <strong>encryption</strong> se prevent hote hain. <strong>Active attacks:</strong> Data modify karte hain — <em>Masquerade</em> (pretending to be someone else), <em>Replay</em> (re-sending captured packets), <em>Modification</em>, <em>DoS / DDoS</em> (botnet flood).</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Malware Type</th><th>Simple Hinglish Behaviour</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Virus</strong></td><td>Host program se chipak kar spread hota hai.</td></tr>
+                <tr><td><strong>Worm</strong></td><td>Bina host ke network par khud-ba-khud spread hota hai.</td></tr>
+                <tr><td><strong>Trojan Horse</strong></td><td>Useful software bankar andar malicious code chhupata hai.</td></tr>
+                <tr><td><strong>Ransomware</strong></td><td>Files encrypt karke ransom (paisa) maangta hai.</td></tr>
+                <tr><td><strong>Spyware / Rootkit / Logic Bomb</strong></td><td>Chुपके se data churana / OS level hide / specific event par trigger.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Other Attacks:</strong> Phishing, spoofing, MITM, SQL injection, XSS, buffer overflow, brute-force/dictionary, social engineering. <strong>Defences:</strong> Firewalls (packet filter L3/L4, stateful, application gateway/proxy L7), IDS/IPS, antivirus, patching, user awareness.</p>
+        </div>
+      </details>
+
+      <!-- 9.3 MATHEMATICAL BACKGROUND -->
+      <details class="chapter" id="sec-9-3" data-num="9.3" open>
+        <summary><span class="ch-badge">9.3</span> Mathematical Background (Modular Arithmetic)</summary>
+        <div class="chapter-body">
+          <p><strong>Modular Arithmetic (Clock Analogy):</strong> <code>a mod n</code> = remainder (<code>15 mod 12 = 3</code>). Addition/multiplication mein har step par <code>mod n</code> le sakte hain.</p>
+          <div class="formula-box">
+            <span class="box-lbl">Core Number-Theory Formulas</span>
+            <ul>
+              <li><strong>Euclid's GCD:</strong> <code>gcd(a, b) = gcd(b, a mod b)</code></li>
+              <li><strong>Modular Inverse:</strong> <code>a·x ≡ 1 (mod n)</code> exists iff <code>gcd(a, n) = 1</code> (Extended Euclidean Algorithm)</li>
+              <li><strong>Euler's Totient:</strong> <code>φ(p) = p − 1</code> (prime) · <code>φ(pq) = (p − 1)(q − 1)</code> (distinct primes)</li>
+              <li><strong>Fermat's Little Theorem:</strong> <code>a<sup>p−1</sup> ≡ 1 (mod p)</code> (prime <code>p ∤ a</code>) · <strong>Euler's Theorem:</strong> <code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code></li>
+              <li><strong>XOR Self-Inverse:</strong> <code>A ⊕ K ⊕ K = A</code></li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 9.1 — Find 7⁻¹ mod 26 (Extended Euclid)</span>
+            <p>1. <code>26 = 3×7 + 5</code> → <code>5 = 26 − 3×7</code><br>
+            2. <code>7 = 1×5 + 2</code> → <code>2 = 7 − 1×5</code><br>
+            3. <code>5 = 2×2 + 1</code> → <code>1 = 5 − 2×2 = 5 − 2(7 − 5) = 3×5 − 2×7 = 3(26 − 3×7) − 2×7 = 3×26 − 11×7</code><br>
+            So <code>7⁻¹ ≡ −11 ≡ 26 − 11 = 15 (mod 26)</code>. Verify: <code>7 × 15 = 105 = 4×26 + 1</code> ✓</p>
+            <div class="ans-pill">✓ 7⁻¹ mod 26 = 15</div>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 9.2 — Compute 7¹³ mod 11 (Repeated Squaring)</span>
+            <p><code>7¹ ≡ 7</code> · <code>7² = 49 ≡ 5</code> · <code>7⁴ ≡ 25 ≡ 3</code> · <code>7⁸ ≡ 9</code> (mod 11).<br>
+            Since <code>13 = 8 + 4 + 1</code>: <code>7¹³ ≡ 9 × 3 × 7 = 189 = 17×11 + 2 ≡ 2 (mod 11)</code>.</p>
+            <div class="ans-pill">✓ 7¹³ mod 11 = 2</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.4 BASIC CONCEPTS & CLASSICAL CIPHERS -->
+      <details class="chapter" id="sec-9-4" data-num="9.4" open>
+        <summary><span class="ch-badge">9.4</span> Basic Concepts of Cryptography &amp; Classical Ciphers</summary>
+        <div class="chapter-body">
+          <p><strong>Kerckhoffs's Principle:</strong> Cipher tab bhi safe rehna chahiye jab algorithm public ho — security <strong>sirf key ki secrecy</strong> par depend kare! <strong>Hybrid Encryption:</strong> Asymmetric se symmetric session key exchange hoti hai, phir symmetric fast bulk data encrypt karta hai.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>Symmetric (Secret-Key)</th><th>Asymmetric (Public-Key)</th></tr></thead>
+              <tbody>
+                <tr><td>Keys for <code>n</code> users</td><td><strong><code>n(n−1)/2</code></strong></td><td><strong><code>2n</code></strong></td></tr>
+                <tr><td>Speed</td><td>Very fast (bulk data)</td><td>Slower (math heavy)</td></tr>
+                <tr><td>Key distribution &amp; Signatures</td><td>Hard to share; no digital signatures</td><td>Solves distribution; enables digital signatures</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- SVG 2: Symmetric vs Asymmetric / Hybrid -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Symmetric vs Asymmetric Flow">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="18" fill="var(--blue)">Symmetric (Same Key K)</text>
+                <rect x="20" y="34" width="76" height="32" rx="6" fill="var(--panel)" stroke="var(--blue)"/><text x="58" y="54" fill="var(--ink)">Plaintext</text>
+                <rect x="130" y="34" width="90" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="175" y="54" fill="var(--blue)">Encrypt (K)</text>
+                <rect x="254" y="34" width="82" height="32" rx="6" fill="var(--panel)" stroke="var(--green)"/><text x="295" y="54" fill="var(--green)">Decrypt (K)</text>
+                <line x1="96" y1="50" x2="130" y2="50" stroke="var(--blue)" stroke-width="1.8"/><line x1="220" y1="50" x2="254" y2="50" stroke="var(--blue)" stroke-width="1.8"/>
+
+                <text x="540" y="18" fill="var(--coral)">Asymmetric (Pub Key / Priv Key)</text>
+                <rect x="382" y="34" width="76" height="32" rx="6" fill="var(--panel)" stroke="var(--coral)"/><text x="420" y="54" fill="var(--ink)">Plaintext</text>
+                <rect x="492" y="34" width="94" height="32" rx="6" fill="var(--quote)" stroke="var(--coral)"/><text x="539" y="54" fill="var(--coral)">Enc (Bob Pub)</text>
+                <rect x="616" y="34" width="92" height="32" rx="6" fill="var(--panel)" stroke="var(--green)"/><text x="662" y="54" fill="var(--green)">Dec (Bob Priv)</text>
+                <line x1="458" y1="50" x2="492" y2="50" stroke="var(--coral)" stroke-width="1.8"/><line x1="586" y1="50" x2="616" y2="50" stroke="var(--coral)" stroke-width="1.8"/>
+
+                <rect x="110" y="84" width="500" height="30" rx="8" fill="var(--quote)" stroke="var(--cyan)"/>
+                <text x="360" y="103" fill="var(--cyan)">Hybrid (TLS/HTTPS): Asymmetric exchanges Session Key → Symmetric (AES) encrypts data</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 2 — Symmetric, Asymmetric, and Hybrid Encryption in practice.</div>
+          </div>
+
+          <h3>9.4.1 Classical Ciphers &amp; Shannon's Properties</h3>
+          <ul>
+            <li><strong>Caesar:</strong> <code>C = (P + k) mod 26</code> (25 useful keys; <code>HELLO + 3 → KHOOR</code>).</li>
+            <li><strong>Monoalphabetic:</strong> <code>26!</code> keys, broken by <strong>frequency analysis</strong> (<code>E</code> most common).</li>
+            <li><strong>Vigenère (Polyalphabetic):</strong> <code>ATTACK</code> + <code>LEMON</code> → <code>A(0)+L(11)=L</code>, <code>T(19)+E(4)=X</code>, <code>T(19)+M(12)=5(F)</code>, <code>A(0)+O(14)=O</code>, <code>C(2)+N(13)=P</code>, <code>K(10)+L(11)=V</code> ⇒ <strong><code>LXFOPV</code></strong>.</li>
+            <li><strong>Playfair:</strong> <code>5×5</code> key square, encrypts letter pairs · <strong>Hill:</strong> matrix multiplication mod 26 · <strong>Rail fence:</strong> transposition.</li>
+            <li><strong>One-Time Pad (OTP):</strong> Truly random, key ≥ message, never reused ⇒ <strong>Shannon's perfect secrecy</strong>.</li>
+            <li><strong>Confusion</strong> (hides key–ciphertext link via <em>substitution</em>) &amp; <strong>Diffusion</strong> (spreads plaintext bit across ciphertext via <em>permutation</em>).</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 9.5 STREAM & BLOCK CIPHERS -->
+      <details class="chapter" id="sec-9-5" data-num="9.5" open>
+        <summary><span class="ch-badge">9.5</span> Stream Ciphers, DES, AES &amp; Modes of Operation</summary>
+        <div class="chapter-body">
+          <p><strong>Stream Ciphers:</strong> Plaintext XOR keystream. <strong>RC4</strong> (Rivest, SSL/WEP — broken due to weak key scheduling + 24-bit IV reuse). Modern: <strong>Salsa20, ChaCha20</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cipher</th><th>Block (bits)</th><th>Key (bits)</th><th>Rounds</th><th>Structure / Key Notes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>DES</strong> (IBM, 1977)</td><td>64</td><td><strong>56</strong> (64 w/ 8 parity)</td><td>16</td><td><strong>Feistel</strong>; 8 S-boxes (6→4b, only non-linear part)</td></tr>
+                <tr><td><strong>Triple DES</strong></td><td>64</td><td>112 or 168</td><td>48</td><td>EDE; Double DES broken by <strong>meet-in-the-middle</strong></td></tr>
+                <tr><td><strong>AES</strong> (Rijndael, 2001)</td><td><strong>128</strong></td><td>128 / 192 / 256</td><td><strong>10 / 12 / 14</strong></td><td><strong>SPN</strong> (NOT Feistel), 4×4 bytes: SubBytes, ShiftRows, MixColumns (omitted last round), AddRoundKey</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- SVG 3: Feistel Round + ECB vs CBC -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Feistel Round Figure 9.1 and ECB vs CBC">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="155" y="16" fill="var(--blue)">Fig 9.1: One Feistel Round (DES)</text>
+                <rect x="40" y="26" width="84" height="28" rx="6" fill="var(--quote)" stroke="var(--blue)"/><text x="82" y="44" fill="var(--blue)">L_(i−1)</text>
+                <rect x="186" y="26" width="84" height="28" rx="6" fill="var(--quote)" stroke="var(--cyan)"/><text x="228" y="44" fill="var(--cyan)">R_(i−1)</text>
+                <circle cx="82" cy="84" r="13" fill="var(--panel)" stroke="var(--coral)" stroke-width="1.8"/><text x="82" y="88" fill="var(--coral)">⊕</text>
+                <circle cx="228" cy="84" r="15" fill="var(--quote)" stroke="var(--green)" stroke-width="1.8"/><text x="228" y="88" fill="var(--green)">F</text>
+                <text x="275" y="88" fill="var(--gold)">← K_i</text>
+                <line x1="82" y1="54" x2="82" y2="71" stroke="var(--ink)" stroke-width="1.6"/>
+                <line x1="228" y1="54" x2="228" y2="69" stroke="var(--ink)" stroke-width="1.6"/>
+                <line x1="213" y1="84" x2="95" y2="84" stroke="var(--green)" stroke-width="1.8"/>
+                <line x1="82" y1="97" x2="228" y2="124" stroke="var(--coral)" stroke-width="1.8"/>
+                <line x1="228" y1="54" x2="82" y2="124" stroke="var(--cyan)" stroke-width="1.8"/>
+                <rect x="40" y="124" width="84" height="28" rx="6" fill="var(--panel)" stroke="var(--cyan)"/><text x="82" y="142" fill="var(--cyan)">L_i = R_(i−1)</text>
+                <rect x="186" y="124" width="84" height="28" rx="6" fill="var(--panel)" stroke="var(--coral)"/><text x="228" y="142" fill="var(--coral)">R_i</text>
+
+                <!-- ECB vs CBC -->
+                <text x="530" y="16" fill="var(--coral)">ECB (Leaks Patterns) vs CBC (Chained + IV)</text>
+                <rect x="358" y="34" width="150" height="44" rx="8" fill="var(--panel)" stroke="var(--coral)"/>
+                <text x="433" y="52" fill="var(--coral)">ECB: C_i = E_K(P_i)</text>
+                <text x="433" y="68" font-size="9.5" fill="var(--muted)">P1=P2 ⇒ C1=C2 (unsafe!)</text>
+                <rect x="528" y="34" width="190" height="44" rx="8" fill="var(--quote)" stroke="var(--green)"/>
+                <text x="623" y="52" fill="var(--green)">CBC: C_i = E_K(P_i ⊕ C_(i−1))</text>
+                <text x="623" y="68" font-size="9.5" fill="var(--muted)">Random IV hides equal blocks</text>
+                <rect x="358" y="96" width="360" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/>
+                <text x="538" y="116" fill="var(--blue)">Other Modes: CFB / OFB (stream-like)</text>
+                <text x="538" y="136" fill="var(--green)">CTR (parallel + random access) · GCM (CTR + Auth, TLS 1.3)</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 3 — Feistel Round (Figure 9.1) &amp; Block Cipher Modes comparison.</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 9.3 — ECB vs CBC on E(x) = x ⊕ 1111</span>
+            <p><code>P₁ = P₂ = 1100</code>, <code>IV = 0101</code>.<br>
+            <strong>ECB:</strong> <code>C₁ = 1100⊕1111 = 0011</code>, <code>C₂ = 0011</code> (leaks that <code>P₁ = P₂</code>!).<br>
+            <strong>CBC:</strong> <code>C₁ = E(1100⊕0101) = E(1001) = </code><strong><code>0110</code></strong> · <code>C₂ = E(1100⊕0110) = E(1010) = </code><strong><code>0101</code></strong> (different ciphertexts!).</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.6 PUBLIC-KEY CRYPTOGRAPHY -->
+      <details class="chapter" id="sec-9-6" data-num="9.6" open>
+        <summary><span class="ch-badge">9.6</span> Public-Key Cryptography — RSA, ECC &amp; Diffie-Hellman</summary>
+        <div class="chapter-body">
+          <h3>9.6.1 RSA (Rivest, Shamir, Adleman — 1977)</h3>
+          <div class="formula-box">
+            <span class="box-lbl">6-Step RSA Algorithm</span>
+            <ol>
+              <li>Pick primes <code>p, q</code>; compute <code>n = pq</code> and <code>φ(n) = (p−1)(q−1)</code>.</li>
+              <li>Choose <code>e</code> with <code>1 &lt; e &lt; φ(n)</code> and <code>gcd(e, φ(n)) = 1</code> (in practice <code>e = 65537 = 2¹⁶+1</code>).</li>
+              <li>Compute <code>d = e⁻¹ mod φ(n)</code>.</li>
+              <li><strong>Public key:</strong> <code>(e, n)</code> · <strong>Private key:</strong> <code>(d, n)</code>.</li>
+              <li><strong>Encrypt:</strong> <code>C = M<sup>e</sup> mod n</code> · <strong>Decrypt:</strong> <code>M = C<sup>d</sup> mod n</code>.</li>
+              <li><strong>Sign:</strong> <code>S = M<sup>d</sup> mod n</code> · <strong>Verify:</strong> <code>M = S<sup>e</sup> mod n</code>.</li>
+            </ol>
+          </div>
+          <div class="example-box">
+            <span class="box-lbl">Worked Examples 9.4 &amp; 9.5 — RSA</span>
+            <p><strong>Ex 9.4:</strong> <code>p=3, q=11, e=7, M=5</code> ⇒ <code>n=33, φ=20</code>; <code>7×3=21≡1 ⇒ d=3</code>.<br>
+            <code>5²=25, 5⁴=625≡31</code> ⇒ <code>5⁷ ≡ 31×25×5 = 3875 ≡ </code><strong><code>14</code></strong>. Check: <code>14³ = 2744 ≡ 5 (mod 33)</code> ✓.<br>
+            <strong>Ex 9.5:</strong> <code>p=17, q=11, e=7, M=88</code> ⇒ <code>n=187, φ=160</code>; <code>7×23=161≡1 ⇒ d=23</code>.<br>
+            <code>88²=7744≡77</code>, <code>88⁴≡5929≡132</code> ⇒ <code>88⁷ ≡ 132×77×88 mod 187 = </code><strong><code>11</code></strong>.</p>
+          </div>
+
+          <h3>9.6.2 Elliptic Curve Cryptography (ECC)</h3>
+          <p>Curve <code>y² = x³ + ax + b</code> with <code>4a³ + 27b² ≠ 0</code> over <code>GF(p)</code> or <code>GF(2<sup>m</sup>)</code>. Security: <strong>ECDLP</strong> (given <code>P</code> and <code>Q=kP</code>, find <code>k</code>). <strong>256-bit ECC ≈ 3072-bit RSA</strong> (smaller keys → mobile/IoT). Uses: <strong>ECDH, ECDSA</strong>.</p>
+          <div class="example-box"><span class="box-lbl">Worked Example 9.6</span><p>Point <code>(3,6)</code> on <code>y² = x³ + 2x + 3 mod 97</code>: LHS = <code>6² = 36</code>, RHS = <code>27+6+3 = 36</code> ⇒ <strong>Yes!</strong></p></div>
+
+          <h3>9.6.3 Diffie-Hellman Key Exchange (1976) &amp; MITM</h3>
+          <div class="example-box"><span class="box-lbl">Worked Example 9.7 — p=23, g=5, a=6, b=15</span><p>Alice: <code>A = 5⁶ mod 23 = 8</code> · Bob: <code>B = 5¹⁵ mod 23 = 19</code> · Shared key: <code>K = 19⁶ mod 23 = 8¹⁵ mod 23 = </code><strong><code>2</code></strong>.</p></div>
+          <!-- SVG 4: DH + MITM -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diffie-Hellman and Man-in-the-Middle Attack">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="16" fill="var(--green)">Normal Diffie-Hellman (p=23, g=5)</text>
+                <rect x="20" y="32" width="84" height="62" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="62" y="54" fill="var(--blue)">Alice</text><text x="62" y="72" font-size="9.5" fill="var(--muted)">a=6, K=2</text>
+                <rect x="246" y="32" width="84" height="62" rx="8" fill="var(--quote)" stroke="var(--cyan)"/><text x="288" y="54" fill="var(--cyan)">Bob</text><text x="288" y="72" font-size="9.5" fill="var(--muted)">b=15, K=2</text>
+                <line x1="104" y1="50" x2="246" y2="50" stroke="var(--blue)" stroke-width="1.8"/><text x="175" y="44" font-size="9.5" fill="var(--blue)">A = gᵃ mod p = 8 →</text>
+                <line x1="246" y1="74" x2="104" y2="74" stroke="var(--cyan)" stroke-width="1.8"/><text x="175" y="90" font-size="9.5" fill="var(--cyan)">← B = gᵇ mod p = 19</text>
+
+                <text x="530" y="16" fill="var(--coral)">MITM Attack (No Authentication!)</text>
+                <rect x="378" y="38" width="66" height="44" rx="7" fill="var(--panel)" stroke="var(--blue)"/><text x="411" y="64" fill="var(--blue)">Alice</text>
+                <rect x="492" y="32" width="76" height="56" rx="7" fill="rgba(231,111,81,.16)" stroke="var(--coral)"/><text x="530" y="56" fill="var(--coral)">Mallory</text><text x="530" y="72" font-size="9" fill="var(--coral)">K1 &amp; K2</text>
+                <rect x="616" y="38" width="66" height="44" rx="7" fill="var(--panel)" stroke="var(--cyan)"/><text x="649" y="64" fill="var(--cyan)">Bob</text>
+                <line x1="444" y1="60" x2="492" y2="60" stroke="var(--coral)" stroke-width="2"/><line x1="568" y1="60" x2="616" y2="60" stroke="var(--coral)" stroke-width="2"/>
+                <text x="530" y="112" font-size="9.5" fill="var(--green)">Fix: Authenticate A &amp; B with digital signatures / certificates</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 4 — Diffie-Hellman key exchange vs. Man-in-the-Middle (MITM) attack.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.7 CRYPTANALYSIS & ATTACKS -->
+      <details class="chapter" id="sec-9-7" data-num="9.7" open>
+        <summary><span class="ch-badge">9.7</span> Cryptanalysis, Side-Channel &amp; Pollard's Rho</summary>
+        <div class="chapter-body">
+          <p><strong>4 Attack Models:</strong> Ciphertext-only · Known-plaintext · Chosen-plaintext · Chosen-ciphertext.</p>
+          <ul>
+            <li><strong>Linear Cryptanalysis (Matsui, 1993):</strong> <em>Known-plaintext</em>; breaks DES in <code>~2⁴³</code> plaintexts.</li>
+            <li><strong>Differential Cryptanalysis (Biham &amp; Shamir, 1990):</strong> <em>Chosen-plaintext</em>; studies input/output differences. AES resists both.</li>
+            <li><strong>Side-Channel Attacks:</strong> Timing, power, EM, sound, cache — fixed by <strong>constant-time code &amp; masking</strong>.</li>
+            <li><strong>Factoring &amp; DLP:</strong> Pollard's rho (<code>O(√p)</code>), Baby-step Giant-step, Pohlig-Hellman (small prime factors), Index calculus, <strong>GNFS</strong> (fastest classical factoring), <strong>Shor's algorithm</strong> (quantum breaks RSA/DH/ECC → <strong>Post-Quantum Cryptography</strong>).</li>
+          </ul>
+          <div class="example-box">
+            <span class="box-lbl">Worked Example 9.8 — Factor n = 8051 (Pollard's Rho, f(x)=x²+1, x₀=2)</span>
+            <p>Sequence: <code>x₁=5, x₂=26, x₃=677, x₄=7474, x₅=2839, x₆=871</code>.<br>
+            Tortoise/Hare pairs: <code>gcd(|26−5|, 8051) = 1</code> · <code>gcd(|7474−26|, 8051) = 1</code> · <code>gcd(|871−677|, 8051) = gcd(194, 8051) = </code><strong><code>97</code></strong> ⇒ <strong><code>8051 = 97 × 83</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.8 HASH, 9.9 MAC & 9.10 DIGITAL SIGNATURES -->
+      <details class="chapter" id="sec-9-8" data-num="9.8–9.10" open>
+        <summary><span class="ch-badge">9.8–9.10</span> Hash Functions, MACs &amp; Digital Signatures</summary>
+        <div class="chapter-body">
+          <p><strong>Hash Properties:</strong> Pre-image resistance (one-way), Second pre-image resistance, Collision resistance + <strong>Avalanche effect</strong> (1-bit change flips ~50% bits). <strong>Birthday attack:</strong> collision in <code>n</code>-bit hash takes <strong><code>~2<sup>n/2</sup></code></strong> attempts (23 people for 50% birthday match). Password storage uses a <strong>random salt</strong> to defeat rainbow tables.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Hash</th><th>Digest Size</th><th>Construction</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>MD5</strong></td><td>128 bits</td><td>Merkle–Damgård</td><td>Broken</td></tr>
+                <tr><td><strong>SHA-1</strong></td><td>160 bits</td><td>Merkle–Damgård</td><td>Broken</td></tr>
+                <tr><td><strong>SHA-256 / 512</strong></td><td>256 / 512 bits</td><td>Merkle–Damgård</td><td>Secure (SHA-2)</td></tr>
+                <tr><td><strong>SHA-3 (Keccak)</strong></td><td>224–512 bits</td><td><strong>Sponge</strong></td><td>Secure</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>HMAC:</strong> <code>HMAC_K(M) = H((K ⊕ opad) || H((K ⊕ ipad) || M))</code> · <strong>CMAC</strong> (block-cipher). <strong>Digital Signatures:</strong> RSA, DSA (NIST, DLP), ECDSA, EdDSA.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Service</th><th>Hash</th><th>MAC / HMAC</th><th>Digital Signature</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Integrity</strong></td><td>Only if hash protected</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td><strong>Authentication</strong></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td><strong>Non-repudiation</strong></td><td>No</td><td><strong>No</strong></td><td><strong>Yes</strong></td></tr>
+                <tr><td><strong>Key</strong></td><td>None</td><td>Shared secret</td><td>Private / Public pair</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- SVG 5: Confidentiality vs Signature -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Confidentiality vs Digital Signature Key Flow">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="18" y="16" width="320" height="78" rx="10" fill="var(--quote)" stroke="var(--blue)"/>
+                <text x="178" y="38" fill="var(--blue)">CONFIDENTIALITY (Alice → Bob)</text>
+                <text x="178" y="60" fill="var(--ink)">Alice encrypts with <tspan fill="var(--coral)">Bob's PUBLIC key</tspan></text>
+                <text x="178" y="80" fill="var(--muted)">Only Bob's PRIVATE key can decrypt</text>
+
+                <rect x="362" y="16" width="320" height="78" rx="10" fill="var(--quote)" stroke="var(--green)"/>
+                <text x="522" y="38" fill="var(--green)">DIGITAL SIGNATURE (Alice → Anyone)</text>
+                <text x="522" y="60" fill="var(--ink)">Alice signs with <tspan fill="var(--coral)">Alice's PRIVATE key</tspan></text>
+                <text x="522" y="80" fill="var(--muted)">Anyone verifies with Alice's PUBLIC key</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 5 — Golden Rule: Confidentiality uses Receiver's Public Key; Signature uses Sender's Private Key.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.11 KEY MANAGEMENT, PKI & PROTOCOLS -->
+      <details class="chapter" id="sec-9-11" data-num="9.11" open>
+        <summary><span class="ch-badge">9.11</span> Key Management, Certificates, PKI &amp; Security Protocols</summary>
+        <div class="chapter-body">
+          <p><strong>Kerberos (KDC):</strong> Symmetric tickets via <strong>AS</strong> (Authentication Server → TGT) &amp; <strong>TGS</strong> (Ticket-Granting Server → Service Ticket); passwords never cross the wire. <strong>X.509 Certificate:</strong> binds public key to identity, signed by <strong>CA</strong> (version, serial, issuer, validity, subject, public key, CA signature). Revocation: <strong>CRL</strong> &amp; <strong>OCSP</strong>. <strong>Chain of Trust</strong> (Root CA → Intermediate CA → Site) vs <strong>PGP Web of Trust</strong>.</p>
+          <p><strong>Protocols:</strong> <strong>TLS / HTTPS (port 443)</strong> = cert + (EC)DH + AES-GCM · <strong>IPsec (VPN)</strong> = <strong>AH</strong> (integrity) + <strong>ESP</strong> (encryption) · <strong>SSH (port 22)</strong> = secure remote login.</p>
+          <!-- SVG 6: PKI & Kerberos -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PKI Chain of Trust and Kerberos AS/TGS Flow">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="175" y="18" fill="var(--blue)">PKI Chain of Trust (X.509)</text>
+                <rect x="20" y="34" width="84" height="36" rx="7" fill="var(--blue)"/><text x="62" y="56" fill="#fff">Root CA</text>
+                <rect x="130" y="34" width="90" height="36" rx="7" fill="var(--cyan)"/><text x="175" y="56" fill="#061a24">Interm. CA</text>
+                <rect x="246" y="34" width="84" height="36" rx="7" fill="var(--green)"/><text x="288" y="56" fill="#fff">Website</text>
+                <line x1="104" y1="52" x2="130" y2="52" stroke="var(--ink)" stroke-width="1.8"/><line x1="220" y1="52" x2="246" y2="52" stroke="var(--ink)" stroke-width="1.8"/>
+                <text x="175" y="92" font-size="9.5" fill="var(--muted)">Revocation: CRL / OCSP · PGP uses Web of Trust</text>
+
+                <text x="535" y="18" fill="var(--coral)">Kerberos Ticket Flow (Symmetric KDC)</text>
+                <rect x="378" y="34" width="70" height="36" rx="7" fill="var(--panel)" stroke="var(--blue)"/><text x="413" y="56" fill="var(--blue)">Client</text>
+                <rect x="474" y="34" width="64" height="36" rx="7" fill="var(--quote)" stroke="var(--coral)"/><text x="506" y="56" fill="var(--coral)">AS (TGT)</text>
+                <rect x="562" y="34" width="64" height="36" rx="7" fill="var(--quote)" stroke="var(--gold)"/><text x="594" y="56" fill="var(--gold)">TGS</text>
+                <rect x="650" y="34" width="56" height="36" rx="7" fill="var(--green)"/><text x="678" y="56" fill="#fff">Svc</text>
+                <line x1="448" y1="52" x2="474" y2="52" stroke="var(--ink)"/><line x1="538" y1="52" x2="562" y2="52" stroke="var(--ink)"/><line x1="626" y1="52" x2="650" y2="52" stroke="var(--ink)"/>
+                <text x="540" y="92" font-size="9.5" fill="var(--muted)">Time-stamped tickets · Password never sent on wire</text>
+              </g>
+            </svg>
+            <div class="fig-cap">SVG 6 — PKI Chain of Trust &amp; Kerberos AS/TGS Ticket Flow.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- LIVE CALCULATORS (3 COMPACT LABS) -->
+      <details class="chapter" id="sec-calcs" data-num="LAB" open>
+        <summary><span class="ch-badge">LAB</span> 3 Live Offline Calculators</summary>
+        <div class="chapter-body">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-ct="mod" type="button">1. Mod Math &amp; Caesar</button>
+            <button class="calc-tab" data-ct="rsa" type="button">2. RSA &amp; Diffie-Hellman</button>
+            <button class="calc-tab" data-ct="est" type="button">3. Keys / Birthday / Rho</button>
+          </div>
+          <div class="calc-panel active" id="cp-mod">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Base a</label><input id="mA" type="number" value="7"></div>
+              <div class="calc-field"><label>Exp b</label><input id="mB" type="number" value="13"></div>
+              <div class="calc-field"><label>Mod n</label><input id="mN" type="number" value="11"></div>
+              <div class="calc-field"><label>Caesar Text</label><input id="cTxt" type="text" value="HELLO"></div>
+              <div class="calc-field"><label>Shift k</label><input id="cK" type="number" value="3"></div>
+            </div>
+            <div class="calc-out" id="outMod"></div>
+          </div>
+          <div class="calc-panel" id="cp-rsa">
+            <div class="calc-grid">
+              <div class="calc-field"><label>RSA p</label><input id="rP" type="number" value="3"></div>
+              <div class="calc-field"><label>RSA q</label><input id="rQ" type="number" value="11"></div>
+              <div class="calc-field"><label>RSA e</label><input id="rE" type="number" value="7"></div>
+              <div class="calc-field"><label>Msg M</label><input id="rM" type="number" value="5"></div>
+              <div class="calc-field"><label>DH p,g,a,b</label><input id="dhIn" type="text" value="23,5,6,15"></div>
+            </div>
+            <div class="calc-out" id="outRSA"></div>
+          </div>
+          <div class="calc-panel" id="cp-est">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Users n</label><input id="eU" type="number" value="10"></div>
+              <div class="calc-field"><label>Hash bits b</label><input id="eH" type="number" value="64"></div>
+              <div class="calc-field"><label>Factor p</label><input id="eP" type="number" value="97"></div>
+            </div>
+            <div class="calc-out" id="outEst"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9.12 SUMMARY (41 POINTS) -->
+      <details class="chapter" id="sec-9-12" data-num="9.12" open>
+        <summary><span class="ch-badge">9.12</span> Night-Before 41-Point Rapid Summary</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="sum41"><thead><tr><th>#</th><th>Key Fact</th><th>#</th><th>Key Fact</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 9.14 EXAM HOTSPOTS & CHECKLIST -->
+      <details class="chapter" id="sec-9-14" data-num="9.14" open>
+        <summary><span class="ch-badge">9.14</span> Exam Hotspots (13 Topics) &amp; Mastery Checklist</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Security goals</td><td>Confidentiality, integrity, availability; authentication, non-repudiation.</td></tr>
+                <tr><td>2</td><td>Attacks</td><td>Passive (eavesdropping, traffic analysis) vs active (masquerade, replay, modification, DoS); malware; phishing.</td></tr>
+                <tr><td>3</td><td>Number theory</td><td>GCD (Euclid), modular inverse (ext Euclid), φ(pq)=(p−1)(q−1), Fermat's little theorem.</td></tr>
+                <tr><td>4</td><td>Classical ciphers</td><td>Caesar (shift 3), monoalphabetic, Vigenère, Playfair, transposition; OTP perfectly secure.</td></tr>
+                <tr><td>5</td><td>Symmetric ciphers</td><td>DES (56b key, 64b block, 16 rounds, Feistel); 3DES; AES (128b block, 128/192/256b, 10/12/14 rounds).</td></tr>
+                <tr><td>6</td><td>Block modes</td><td>ECB, CBC, CFB, OFB, CTR.</td></tr>
+                <tr><td>7</td><td>Public-key</td><td>RSA: n=pq, ed≡1 mod φ(n), c=m^e mod n; Diffie-Hellman; ECC smaller keys.</td></tr>
+                <tr><td>8</td><td>Cryptanalysis</td><td>Brute force, ciphertext-only, known/chosen plaintext; MITM on DH.</td></tr>
+                <tr><td>9</td><td>Hash functions</td><td>One-way, collision resistant; MD5 (128b), SHA-1 (160b), SHA-256; birthday 2^(n/2).</td></tr>
+                <tr><td>10</td><td>MACs</td><td>HMAC; integrity + authentication, NOT non-repudiation.</td></tr>
+                <tr><td>11</td><td>Digital signatures</td><td>Sign w/ sender's private key, verify w/ public; DSA; non-repudiation.</td></tr>
+                <tr><td>12</td><td>PKI</td><td>CA, X.509 certificates, key distribution, Kerberos (KDC, tickets).</td></tr>
+                <tr><td>13</td><td>Network security</td><td>Firewalls (packet filter, stateful, proxy), IDS, IPsec (AH, ESP), SSL/TLS, VPN.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Final Mastery Self-Check (13 Auto-Saved Items)</h4>
+          <div class="chk-bar-row"><strong id="chkCount">0 / 13 mastered</strong><div class="chk-track"><div class="chk-fill" id="chkFill"></div></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </details>
+
+      <!-- 9.13 INTERACTIVE 50-QUESTION PRACTICE LAB -->
+      <details class="chapter" id="sec-9-13" data-num="9.13" open>
+        <summary><span class="ch-badge">9.13</span> Interactive 50-Question Practice Lab (32 Book + 18 Bonus BHEL)</summary>
+        <div class="chapter-body">
+          <div class="quiz-scoreboard">
+            <div>Score: <span class="ok" id="qOk">0</span> / <span class="hl" id="qAtt">0</span> attempted &nbsp;|&nbsp; Accuracy: <span class="hl" id="qAcc">0%</span></div>
+            <div style="display:flex;gap:6px"><button class="quiz-btn" id="qShowAll" type="button">Show All Explanations</button><button class="quiz-btn" id="qReset" type="button">Reset Quiz</button></div>
+          </div>
+          <div class="quiz-controls">
+            <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+            <button class="quiz-chip" data-qf="book" type="button">Book MCQs (32)</button>
+            <button class="quiz-chip" data-qf="bonus" type="button">Bonus BHEL (18)</button>
+            <button class="quiz-chip" data-qf="unanswered" type="button">Unanswered</button>
+            <button class="quiz-chip" data-qf="wrong" type="button">Wrong</button>
+          </div>
+          <div id="quizGrid"></div>
+        </div>
+      </details>
+
+    </div>
+    <div class="no-results" id="noResults">No matching section found.</div>
+    <div class="footer">BHEL Technical Exam · Chapter 9: Cryptography &amp; Network Security · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+  // Theme
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('bhel_cns_ch9_theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+  themeToggle.addEventListener('click',()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('bhel_cns_ch9_theme',n)}catch(e){}
+  });
+
+  // Summary 41
+  const s41=[
+    'CIA triad: Confidentiality, Integrity, Availability','DoS threatens: availability','Eavesdropping: passive attack','Masquerade & replay: active attacks',
+    'Spreads without host: worm','Only key secret: Kerckhoffs\'s principle','Perfectly secure cipher: one-time pad','Symmetric keys (n users): n(n−1)/2',
+    'RC4 is a: stream cipher','DES block size: 64 bits','DES effective key: 56 bits','DES rounds: 16',
+    'DES non-linear part: S-box','DES structure: Feistel network','AES block size: 128 bits','AES rounds: 10 (128b), 14 (256b)',
+    'Original AES name: Rijndael','Mode leaking patterns: ECB','Mode needing IV + chain: CBC','RSA security: integer factorisation',
+    'RSA φ(n) = (p−1)(q−1)','DH security: discrete logarithm problem','DH vulnerable to: MITM attack','ECC advantage: smaller keys',
+    'Linear cryptanalysis: known-plaintext','Differential cryptanalysis: chosen-plaintext','Power/timing attack: side-channel','Pollard\'s rho: factoring & DLP',
+    'MD5 output: 128 bits','SHA-1 output: 160 bits','Birthday attack (n-bit): 2^(n/2)','MAC lacks: non-repudiation',
+    'HMAC combines hash + secret key','Digital sig created w/: sender\'s private key','Digital sig gives: non-repudiation','Cert format: X.509',
+    'Cert issuer: Certificate Authority (CA)','Revoked certs list: CRL','Kerberos uses: symmetric tickets','IPsec encryption: ESP','HTTPS port: 443'
+  ];
+  const tb41=document.querySelector('#sum41 tbody');
+  for(let i=0;i<21;i++){
+    const r=s41[i+21];
+    tb41.innerHTML+=`<tr><td class="num"><strong>${i+1}</strong></td><td>${s41[i]}</td>`+(r?`<td class="num"><strong>${i+22}</strong></td><td>${r}</td>`:'<td></td><td></td>')+'</tr>';
+  }
+
+  // Calc Tabs
+  document.querySelectorAll('.calc-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.calc-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.toggle('active',p.id==='cp-'+b.dataset.ct));
+  }));
+
+  // Math helpers
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
+  function modPow(a,b,n){if(n<=1)return 0;let r=1;a=((a%n)+n)%n;while(b>0){if(b&1)r=(r*a)%n;a=(a*a)%n;b>>=1;}return r;}
+  function modInv(a,n){let t=0,nt=1,r=n,nr=((a%n)+n)%n;while(nr){const q=Math.floor(r/nr);[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr];}return r>1?null:(t<0?t+n:t);}
+  function phi(n){let res=n,x=n;for(let p=2;p*p<=x;p++){if(x%p===0){while(x%p===0)x/=p;res-=res/p;}}if(x>1)res-=res/x;return Math.round(res);}
+
+  // Calc 1
+  function runMod(){
+    const a=+mA.value||0, b=Math.max(0,Math.floor(+mB.value||0)), n=Math.max(2,Math.floor(+mN.value||11));
+    const g=gcd(a,n), inv=modInv(a,n), pw=modPow(a,b,n);
+    const k=((Math.floor(+cK.value||0)%26)+26)%26;
+    const txt=(cTxt.value||'').toUpperCase().replace(/[^A-Z]/g,'');
+    const enc=[...txt].map(ch=>String.fromCharCode(((ch.charCodeAt(0)-65+k)%26)+65)).join('');
+    outMod.innerHTML=`<strong>${a}<sup>${b}</sup> mod ${n} = ${pw}</strong> · gcd(${a},${n}) = ${g} · ${a}⁻¹ mod ${n} = <strong>${inv!==null?inv:'None'}</strong> · φ(${n}) = ${phi(n)}<br>`+
+      `<strong>Caesar (+${k}):</strong> <code>${txt||'—'}</code> → <strong><code>${enc||'—'}</code></strong>`;
+  }
+  ['mA','mB','mN','cTxt','cK'].forEach(id=>document.getElementById(id).addEventListener('input',runMod)); runMod();
+
+  // Calc 2
+  function runRSA(){
+    const p=Math.max(2,+rP.value||3), q=Math.max(2,+rQ.value||11), e=Math.max(2,+rE.value||7), M=+rM.value||5;
+    const n=p*q, ph=(p-1)*(q-1), d=modInv(e,ph);
+    const rsaTxt=d!==null?`n=${n}, φ=${ph}, d=<strong>${d}</strong> · C=${modPow(M,e,n)} · Dec=${modPow(modPow(M,e,n),d,n)}`:`Invalid e (gcd(${e},${ph})≠1)`;
+    const [dp,dg,da,db]=dhIn.value.split(',').map(Number);
+    const A=modPow(dg||5,da||6,dp||23), B=modPow(dg||5,db||15,dp||23), K=modPow(B,da||6,dp||23);
+    outRSA.innerHTML=`<strong>RSA:</strong> ${rsaTxt}<br><strong>Diffie-Hellman:</strong> A=${A}, B=${B}, Shared Key K = <strong>${K}</strong>`;
+  }
+  ['rP','rQ','rE','rM','dhIn'].forEach(id=>document.getElementById(id).addEventListener('input',runRSA)); runRSA();
+
+  // Calc 3
+  function runEst(){
+    const u=Math.max(1,+eU.value||10), b=Math.max(2,+eH.value||64), p=Math.max(1,+eP.value||97);
+    outEst.innerHTML=`<strong>Keys (${u} users):</strong> Symmetric = <strong>${u*(u-1)/2}</strong> · Asymmetric = <strong>${2*u}</strong><br>`+
+      `<strong>Birthday (${b}-bit hash):</strong> ~<strong>2<sup>${b/2}</sup></strong> attempts · <strong>Pollard's Rho (p=${p}):</strong> ~<strong>${Math.sqrt(p).toFixed(1)}</strong> steps`;
+  }
+  ['eU','eH','eP'].forEach(id=>document.getElementById(id).addEventListener('input',runEst)); runEst();
+
+  // 50 MCQs (32 Exact Book + 18 Bonus)
+  const quiz=[
+    {id:1,g:'book',q:'Which goal is violated by eavesdropping?',o:['Integrity','Confidentiality','Availability','Non-repudiation'],a:1,e:'Eavesdropping (chupke se data padhna) Confidentiality todta hai.',w:'Integrity data badalne par, Availability DoS par tootti hai.'},
+    {id:2,g:'book',q:'DDoS attacks mainly affect',o:['Confidentiality','Integrity','Availability','Authentication'],a:2,e:'Botnet traffic flood karke service ko unavailable kar deta hai.',w:'Data read/modify nahi hota, sirf service down hoti hai.'},
+    {id:3,g:'book',q:'Malware disguised as useful software',o:['Worm','Trojan horse','Virus','Rootkit'],a:1,e:'Trojan horse useful app bankar andar malicious kaam karta hai.',w:'Worm self-spreads; Virus host se chipakta hai.'},
+    {id:4,g:'book',q:'Caesar cipher with key 4 encrypts \'A\' as',o:['D','E','F','W'],a:1,e:'A=0 → (0 + 4) mod 26 = 4 = E.',w:'D=3, F=5.'},
+    {id:5,g:'book',q:'Symmetric keys needed for 10 users',o:['10','20','45','90'],a:2,e:'n(n−1)/2 = 10×9/2 = 45.',w:'20 asymmetric keys (2n) hain.'},
+    {id:6,g:'book',q:'Which is an asymmetric algorithm?',o:['AES','DES','RSA','RC4'],a:2,e:'RSA public-key (asymmetric) algorithm hai.',w:'AES, DES, RC4 symmetric hain.'},
+    {id:7,g:'book',q:'DES uses how many S-boxes?',o:['4','6','8','16'],a:2,e:'8 S-boxes (har ek 6-bit → 4-bit).',w:'16 rounds hote hain.'},
+    {id:8,g:'book',q:'AES-192 uses how many rounds?',o:['10','12','14','16'],a:1,e:'10/12/14 rounds for 128/192/256-bit keys.',w:'16 DES ke rounds hain.'},
+    {id:9,g:'book',q:'Which mode turns a block cipher into a stream cipher using a counter?',o:['ECB','CBC','CTR','CFB'],a:2,e:'Counter (CTR) mode.',w:'ECB/CBC block modes hain.'},
+    {id:10,g:'book',q:'Weakest mode because identical blocks produce identical ciphertext',o:['CBC','ECB','OFB','GCM'],a:1,e:'ECB mein koi chaining ya IV nahi hota.',w:'CBC/OFB/GCM patterns hide karte hain.'},
+    {id:11,g:'book',q:'RSA with p = 3, q = 7: φ(n)',o:['21','12','20','10'],a:1,e:'(3−1)(7−1) = 2×6 = 12.',w:'21 toh n = pq hai.'},
+    {id:12,g:'book',q:'RSA with n = 33, e = 3, encrypt M = 2',o:['6','8','9','2'],a:1,e:'2³ mod 33 = 8.',w:'Multiply (2×3=6) nahi, exponentiate karte hain.'},
+    {id:13,g:'book',q:'gcd(e, φ(n)) must be',o:['0','1','e','n'],a:1,e:'Modular inverse d tabhi exist karta hai jab gcd = 1.',w:'Coprime hona zaroori hai.'},
+    {id:14,g:'book',q:'Diffie-Hellman with p=23, g=5, a=2: Alice sends',o:['10','2','25','5'],a:1,e:'5² mod 23 = 25 mod 23 = 2.',w:'25 ko mod 23 reduce karna zaroori hai.'},
+    {id:15,g:'book',q:'ECC security is based on',o:['Factoring','ECDLP','Hash collisions','Prime testing'],a:1,e:'Elliptic Curve Discrete Logarithm Problem.',w:'Factoring RSA ka base hai.'},
+    {id:16,g:'book',q:'Attack using timing or power measurements',o:['Brute force','Side-channel','Birthday','Replay'],a:1,e:'Physical implementation leakage = Side-channel.',w:'Math par nahi, hardware leak par attack.'},
+    {id:17,g:'book',q:'Differential cryptanalysis requires',o:['Ciphertext only','Known plaintext','Chosen plaintext','No data'],a:2,e:'Fixed difference wale chosen plaintext pairs.',w:'Linear cryptanalysis known-plaintext hai.'},
+    {id:18,g:'book',q:'Expected steps of Pollard rho to find factor p',o:['O(p)','O(√p)','O(log p)','O(p²)'],a:1,e:'Birthday-paradox cycle detection O(√p).',w:'Trial division O(p) hota hai.'},
+    {id:19,g:'book',q:'SHA-256 output length',o:['128 bits','160 bits','256 bits','512 bits'],a:2,e:'256 bits digest.',w:'128=MD5, 160=SHA-1, 512=SHA-512.'},
+    {id:20,g:'book',q:'Finding any two inputs with the same hash is resisted by',o:['Pre-image resistance','Second pre-image resistance','Collision resistance','Avalanche'],a:2,e:'Strong collision resistance.',w:'Pre-image one-wayness hai.'},
+    {id:21,g:'book',q:'Birthday attack on a 64-bit hash needs about',o:['2^64','2^32','2^16','2^8'],a:1,e:'2^(n/2) = 2^32.',w:'Half exponent.'},
+    {id:22,g:'book',q:'HMAC provides',o:['Confidentiality','Integrity and authentication','Non-repudiation','Key exchange'],a:1,e:'Shared secret key se integrity + auth (no non-repudiation).',w:'Non-repudiation sirf digital signature deta hai.'},
+    {id:23,g:'book',q:'Digital signature is verified using',o:['Sender\'s private key','Sender\'s public key','Receiver\'s private key','Shared key'],a:1,e:'Sender apni private se sign karta hai; koi bhi sender ki public se verify karta hai.',w:'Receiver keys confidentiality ke liye.'},
+    {id:24,g:'book',q:'To send a confidential message to Bob, Alice encrypts with',o:['Her private key','Her public key','Bob\'s public key','Bob\'s private key'],a:2,e:'Sirf Bob apni private key se decrypt kar sakta hai.',w:'Alice ki private key se signing hoti hai.'},
+    {id:25,g:'book',q:'X.509 is a standard for',o:['Hash functions','Digital certificates','Firewalls','Stream ciphers'],a:1,e:'Standard digital certificate format.',w:'CA sign karta hai.'},
+    {id:26,g:'book',q:'Certificate revocation is checked using',o:['CRL / OCSP','DNS','ARP','DHCP'],a:0,e:'Certificate Revocation List ya Online Certificate Status Protocol.',w:'Baaki network/IP protocols hain.'},
+    {id:27,g:'book',q:'Kerberos issues',o:['Certificates','Tickets','Cookies','Tokens only'],a:1,e:'TGT & service tickets.',w:'Certificates PKI mein hote hain.'},
+    {id:28,g:'book',q:'IPsec protocol that provides encryption',o:['AH','ESP','IKE','SA'],a:1,e:'Encapsulating Security Payload (ESP).',w:'AH sirf integrity/authentication deta hai.'},
+    {id:29,g:'book',q:'Firewall that inspects application data',o:['Packet filter','Application gateway (proxy)','Router ACL','Hub'],a:1,e:'Layer-7 inspection = Application gateway/proxy.',w:'Packet filter sirf L3/L4 headers dekhta hai.'},
+    {id:30,g:'book',q:'3⁻¹ mod 7',o:['2','3','4','5'],a:3,e:'3 × 5 = 15 ≡ 1 (mod 7).',w:'3×2=6, 3×4=12≡5.'},
+    {id:31,g:'book',q:'One-time pad is secure if the key is',o:['Short and reused','Random, as long as message, used once','Public','A prime'],a:1,e:'Shannon\'s perfect secrecy conditions.',w:'Key reuse karte hi OTP break ho jaata hai.'},
+    {id:32,g:'book',q:'WEP was insecure mainly due to weaknesses in',o:['AES','RC4 key scheduling and IV reuse','RSA','SHA-256'],a:1,e:'Short 24-bit IV reuse + RC4 key schedule flaws.',w:'WEP AES use nahi karta tha.'},
+    // 18 BONUS BHEL CBT
+    {id:33,g:'bonus',q:'Kerckhoffs\'s principle states that cipher security must depend ONLY on:',o:['Secrecy of algorithm','Secrecy of the key','Hardware speed','Length of plaintext'],a:1,e:'Algorithm public hone par bhi key secret hone se cipher safe rahe.',w:'Security through obscurity fail hoti hai.'},
+    {id:34,g:'bonus',q:'Double DES offers little extra security over DES due to:',o:['Birthday attack','Meet-in-the-middle attack','Replay attack','SQL injection'],a:1,e:'Effective strength ~2⁵⁷ reh jaati hai.',w:'Isliye Triple DES use hua.'},
+    {id:35,g:'bonus',q:'Which AES operation is omitted in the final round?',o:['SubBytes','ShiftRows','MixColumns','AddRoundKey'],a:2,e:'Last round mein MixColumns nahi hota.',w:'Baaki teeno last round mein chalte hain.'},
+    {id:36,g:'bonus',q:'Shannon\'s Confusion and Diffusion are achieved respectively by:',o:['Permutation & Substitution','Substitution & Permutation','Hashing & Signing','ECB & CBC'],a:1,e:'Confusion = Substitution; Diffusion = Permutation.',w:'Order mat ulto.'},
+    {id:37,g:'bonus',q:'Linear cryptanalysis (Matsui 1993) is a:',o:['Ciphertext-only attack','Known-plaintext attack','Chosen-ciphertext attack','Side-channel attack'],a:1,e:'Known-plaintext; breaks DES in ~2⁴³.',w:'Differential chosen-plaintext hai.'},
+    {id:38,g:'bonus',q:'SHA-3 (Keccak) is built using which construction?',o:['Merkle–Damgård','Sponge construction','Feistel network','Stream cipher'],a:1,e:'SHA-3 Sponge use karta hai; MD5/SHA-2 Merkle–Damgård.',w:'Feistel DES ka structure hai.'},
+    {id:39,g:'bonus',q:'Which classical cipher uses a 5×5 key square on letter pairs?',o:['Caesar','Vigenère','Playfair','Hill'],a:2,e:'Playfair digraph (pair) cipher hai.',w:'Hill matrix multiplication use karta hai.'},
+    {id:40,g:'bonus',q:'Why is a random salt added before hashing passwords?',o:['To compress passwords','To defeat precomputed / rainbow tables','To make hashing reversible','To avoid HTTPS'],a:1,e:'Same password ke bhi alag digests bante hain.',w:'Hashing reversible nahi hoti.'},
+    {id:41,g:'bonus',q:'Commonly chosen RSA public exponent e for fast encryption:',o:['3','17','65537 (2^16 + 1)','1024'],a:2,e:'Low Hamming weight (sirf do 1-bits) → fast modular exp.',w:'1024 even hai, φ(n) se coprime nahi.'},
+    {id:42,g:'bonus',q:'How is a Man-in-the-Middle attack on Diffie-Hellman prevented?',o:['Using smaller p','Authenticating exchanged values with signatures/certificates','Using ECB mode','Increasing IV'],a:1,e:'Authentication se attacker fake A/B inject nahi kar sakta.',w:'Smaller p aur weak kar dega.'},
+    {id:43,g:'bonus',q:'By Fermat\'s Little Theorem, 5¹⁰ mod 11 equals:',o:['0','1','5','10'],a:1,e:'a^(p−1) ≡ 1 (mod p) for prime 11 ∤ 5.',w:'Direct theorem.'},
+    {id:44,g:'bonus',q:'Quantum algorithm that breaks RSA, Diffie-Hellman and ECC:',o:['Pollard\'s rho','Shor\'s algorithm','Dijkstra\'s algorithm','AES-GCM'],a:1,e:'Polynomial-time factoring & DLP on quantum computer.',w:'Post-quantum crypto iska counter hai.'},
+    {id:45,g:'bonus',q:'Authenticated encryption mode widely used in TLS 1.3:',o:['ECB','CBC','GCM (Galois/Counter Mode)','OFB'],a:2,e:'CTR encryption + authentication tag ek saath.',w:'ECB/CBC auth nahi dete.'},
+    {id:46,g:'bonus',q:'PGP uses a decentralised trust model called:',o:['Chain of trust','Web of trust','Kerberos KDC','RADIUS'],a:1,e:'Users ek-dusre ki keys sign karte hain.',w:'PKI hierarchical Chain of Trust use karta hai.'},
+    {id:47,g:'bonus',q:'Key difference between a Worm and a Virus:',o:['Worm needs a host','Worm self-propagates over networks without a host','Virus uses encryption','No difference'],a:1,e:'Virus host program se attach hota hai; Worm standalone.',w:'Ransomware encrypt karta hai.'},
+    {id:48,g:'bonus',q:'Re-sending captured valid messages to gain unauthorised effect is:',o:['Eavesdropping','Replay attack','Traffic analysis','Phishing'],a:1,e:'Active attack — Replay.',w:'Eavesdropping & traffic analysis passive hain.'},
+    {id:49,g:'bonus',q:'CBC mode requires a random ____ for the first plaintext block:',o:['Salt','Initialisation Vector (IV)','Nonce counter only','Private key'],a:1,e:'P₁ ko IV ke saath XOR karke encrypt kiya jaata hai.',w:'Salt passwords ke liye.'},
+    {id:50,g:'bonus',q:'In IPsec, which protocol provides integrity/auth WITHOUT encryption?',o:['ESP','AH (Authentication Header)','TLS','SSH'],a:1,e:'AH integrity + auth; ESP encryption + auth.',w:'ESP encryption deta hai.'}
+  ];
+
+  let qState=lsG('bhel_cns_ch9_quiz',{}), activeF='all';
+  const qGrid=document.getElementById('quizGrid');
+  function updScore(){
+    const keys=Object.keys(qState), ok=keys.filter(k=>qState[k]===quiz.find(x=>x.id===+k)?.a).length;
+    qAtt.textContent=keys.length; qOk.textContent=ok;
+    qAcc.textContent=keys.length?Math.round(ok/keys.length*100)+'%':'0%';
+  }
+  function renderQ(){
+    qGrid.innerHTML='';
+    quiz.filter(q=>activeF==='all'||q.g===activeF||(activeF==='unanswered'&&!(q.id in qState))||(activeF==='wrong'&&(q.id in qState)&&qState[q.id]!==q.a)).forEach(q=>{
+      const c=document.createElement('div'); c.className='q-card';
+      c.innerHTML=`<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.g==='bonus'?'B'+(q.id-32):'Q'+q.id}</span><span class="q-topic">${q.g==='bonus'?'Bonus BHEL':'Book MCQ'}</span></div><div class="q-text">${q.q}</div>`;
+      const opts=document.createElement('div'); opts.className='q-opts';
+      const exp=document.createElement('div'); exp.className='explanation'+((q.id in qState)?' show':'');
+      exp.innerHTML=`<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}<div class="exp-wrong"><strong>Why others fail:</strong> ${q.w}</div>`;
+      q.o.forEach((txt,idx)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='q-opt'; b.textContent=`${['a','b','c','d'][idx]}) ${txt}`;
+        if(q.id in qState){b.disabled=true;if(idx===q.a)b.classList.add('correct');else if(idx===qState[q.id])b.classList.add('wrong');}
+        b.addEventListener('click',()=>{
+          if(q.id in qState)return; qState[q.id]=idx; lsS('bhel_cns_ch9_quiz',qState);
+          Array.from(opts.children).forEach((el,i)=>{el.disabled=true;if(i===q.a)el.classList.add('correct');else if(i===idx)el.classList.add('wrong');});
+          exp.classList.add('show'); updScore();
+        });
+        opts.appendChild(b);
+      });
+      const tg=document.createElement('button'); tg.type='button'; tg.className='q-toggle';
+      tg.textContent=exp.classList.contains('show')?'Hide Explanation':'Show Explanation';
+      tg.addEventListener('click',()=>{const s=exp.classList.toggle('show');tg.textContent=s?'Hide Explanation':'Show Explanation';});
+      c.appendChild(opts); c.appendChild(tg); c.appendChild(exp); qGrid.appendChild(c);
+    });
+    updScore();
+  }
+  document.querySelectorAll('.quiz-chip').forEach(ch=>ch.addEventListener('click',()=>{
+    activeF=ch.dataset.qf; document.querySelectorAll('.quiz-chip').forEach(x=>x.classList.toggle('active',x===ch)); renderQ();
+  }));
+  qShowAll.addEventListener('click',()=>qGrid.querySelectorAll('.explanation').forEach(e=>e.classList.add('show')));
+  qReset.addEventListener('click',()=>{qState={};lsS('bhel_cns_ch9_quiz',{});renderQ()});
+  renderQ();
+
+  // Checklist (13 items)
+  const chkItems=[
+    'CIA Triad, Authentication & Non-repudiation','Passive vs Active attacks & Malware types',
+    'Modular inverse (Ex 9.1) & Repeated squaring (Ex 9.2)','Kerckhoffs, Symmetric vs Asymmetric & Classical ciphers',
+    'DES Feistel (64b/56b/16r) & AES SPN (128b, 10/12/14r)','Block modes: ECB vs CBC (Ex 9.3), CTR & GCM',
+    'RSA 6 steps (Ex 9.4–9.5) & ECC (Ex 9.6)','Diffie-Hellman (Ex 9.7) & MITM defence',
+    'Linear, Differential, Side-channel & Pollard\'s rho (Ex 9.8)','Hash properties, Birthday 2^(n/2), MD5/SHA-1/2/3',
+    'HMAC vs Digital Signature key flow','Kerberos (AS/TGS), X.509, CRL/OCSP & PKI',
+    'TLS/HTTPS (443), IPsec (AH/ESP), SSH & Firewalls'
+  ];
+  let chkS=lsG('bhel_cns_ch9_checks',[]);
+  const chkUl=document.getElementById('checklist');
+  function updChk(){const d=chkS.filter(Boolean).length;chkCount.textContent=`${d} / ${chkItems.length} mastered`;chkFill.style.width=(d/chkItems.length*100)+'%';}
+  chkItems.forEach((t,i)=>{
+    const li=document.createElement('li'); if(chkS[i])li.classList.add('done');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c9'+i; cb.checked=!!chkS[i];
+    const lb=document.createElement('label'); lb.htmlFor='c9'+i; lb.textContent=t;
+    cb.addEventListener('change',()=>{chkS[i]=cb.checked;li.classList.toggle('done',cb.checked);lsS('bhel_cns_ch9_checks',chkS);updChk()});
+    li.appendChild(cb); li.appendChild(lb); chkUl.appendChild(li);
+  });
+  updChk();
+
+  // TOC, Search, Copy, Progress
+  const chapters=Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks=[];
+  function fillToc(el){
+    chapters.forEach(ch=>{
+      const a=document.createElement('a'); a.href='#'+ch.id;
+      const num=ch.dataset.num, title=ch.querySelector('summary').textContent.replace(num,'').trim();
+      a.innerHTML=`<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click',()=>{ch.open=true;const m=document.querySelector('.mobile-toc details');if(m&&window.innerWidth<=780)m.open=false;});
+      el.appendChild(a); tocLinks.push(a);
+    });
+  }
+  fillToc(tocDesktop); fillToc(tocMobile);
+
+  document.querySelectorAll('pre').forEach(pre=>{
+    const code=pre.querySelector('code'); if(!code)return;
+    const b=document.createElement('button'); b.className='copy-btn'; b.type='button'; b.textContent='Copy';
+    b.addEventListener('click',()=>{
+      const ta=document.createElement('textarea'); ta.value=code.textContent; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');b.textContent='Copied!'}catch(e){b.textContent='Select'}
+      document.body.removeChild(ta); setTimeout(()=>b.textContent='Copy',1200);
+    });
+    pre.appendChild(b);
+  });
+
+  chapters.forEach(c=>c.dataset.search=c.textContent.toLowerCase());
+  function runSearch(){
+    const q=search.value.trim().toLowerCase();
+    searchClear.style.display=q?'block':'none'; let shown=0;
+    chapters.forEach(c=>{const m=!q||c.dataset.search.includes(q);c.style.display=m?'':'none';if(m){shown++;if(q)c.open=true;}});
+    searchMeta.style.display=q?'inline':'none'; searchMeta.textContent=`${shown}/${chapters.length}`;
+    noResults.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',runSearch);
+  searchClear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+  expandAll.addEventListener('click',()=>chapters.forEach(c=>c.open=true));
+  collapseAll.addEventListener('click',()=>chapters.forEach(c=>c.open=false));
+  printBtn.addEventListener('click',()=>{chapters.forEach(c=>c.open=true);window.print()});
+
+  function updP(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%'; readPct.textContent=pct+'%';
+  }
+  window.addEventListener('scroll',updP,{passive:true}); window.addEventListener('resize',updP); updP();
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=chapters.indexOf(e.target);tocLinks.forEach((a,j)=>a.classList.toggle('active',j===i||j===i+chapters.length));}
+  }),{rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

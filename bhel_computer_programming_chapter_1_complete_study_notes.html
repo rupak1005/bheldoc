@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>BHEL | Computer Programming — Chapter 1 Complete Study Notes</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Exact Match with BHEL_Master_Notes_All_10_Chapters.html
+   ===================================================================== */
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#f8faff;
+  --ink:#17233c;
+  --muted:#66728a;
+  --line:#dfe5f0;
+  --navy:#101a33;
+  --blue:#4263eb;
+  --cyan:#25a6b8;
+  --coral:#e76f51;
+  --green:#23856d;
+  --gold:#a86b16;
+  --code:#111b31;
+  --codeink:#e5efff;
+  --quote:#eef4ff;
+  --tablehead:#eaf0ff;
+  --shadow:0 12px 32px rgba(16,26,51,.07);
+  --shadow-sm:0 3px 12px rgba(16,26,51,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#0e1526;
+  --panel:#151f34;
+  --panel2:#1a2740;
+  --ink:#edf2ff;
+  --muted:#a7b3ca;
+  --line:#2c3a56;
+  --navy:#080f1e;
+  --blue:#91a6ff;
+  --cyan:#62d1dc;
+  --coral:#ff9a7d;
+  --green:#67c8a9;
+  --gold:#f1bd68;
+  --code:#080f1e;
+  --codeink:#e5efff;
+  --quote:#1b2a46;
+  --tablehead:#202f4e;
+  --shadow:0 12px 32px rgba(0,0,0,.32);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.22);
+}
+
+/* =====================================================================
+   BASE RESET & TYPOGRAPHY
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:750}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.9em;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+  color:var(--blue);
+}
+pre{
+  position:relative;
+  background:var(--code);
+  color:var(--codeink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+  overflow-x:auto;
+  font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  margin:14px 0 18px;
+  white-space:pre;
+}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.copy-btn{
+  position:absolute;top:9px;right:9px;
+  background:#223354;color:#e5efff;border:1px solid #3c5482;
+  border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700;
+}
+.copy-btn:hover{background:#2f4673}
+
+/* Syntax tint helpers */
+.kw{color:#7da6ff;font-weight:700}
+.ty{color:#62d1dc}
+.st{color:#8ce99a}
+.cm{color:#7e92b3;font-style:italic}
+.nu{color:#ffd8a8}
+
+/* =====================================================================
+   PROGRESS BAR & STICKY TOPBAR
+   ===================================================================== */
+.progress-track{position:fixed;inset:0 0 auto;height:4px;z-index:160;background:transparent}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--coral));transition:width .1s linear}
+.topbar{
+  position:sticky;top:4px;z-index:120;
+  background:rgba(16,26,51,.96);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+}
+:root[data-theme="dark"] .topbar{background:rgba(8,15,30,.96)}
+.topbar-inner{
+  max-width:1520px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#25a6b8,#4263eb);
+  color:#081629;font-weight:900;font-size:15px;
+  display:grid;place-items:center;letter-spacing:-.04em;
+}
+.brand-title{font-weight:800;font-size:14.5px;line-height:1.15}
+.brand-sub{font-size:10.5px;color:#b8c7e4;letter-spacing:.11em;text-transform:uppercase;margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:7px;flex:1;justify-content:flex-end;min-width:0}
+.search-wrap{position:relative;flex:1;max-width:360px;min-width:150px}
+.search-wrap input{
+  width:100%;padding:9px 58px 9px 34px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1);color:#fff;outline:none;font-size:13px;
+}
+.search-wrap input::placeholder{color:#bdc8df}
+.search-wrap input:focus{border-color:#62d1dc;box-shadow:0 0 0 3px rgba(98,209,220,.2)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.85;font-size:14px}
+.search-clear{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  display:none;background:rgba(255,255,255,.16);color:#fff;border:0;
+  border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;
+}
+.search-meta{font-size:11px;color:#8de1e2;font-weight:700;white-space:nowrap;display:none}
+.tool-btn{
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.1);color:#fff;
+  padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+
+/* =====================================================================
+   LAYOUT & SIDEBAR
+   ===================================================================== */
+.layout{
+  max-width:1520px;margin:0 auto;
+  display:grid;grid-template-columns:270px minmax(0,1fr);
+  gap:24px;padding:22px 20px 80px;
+}
+.sidebar{
+  position:sticky;top:80px;align-self:start;
+  max-height:calc(100vh - 96px);overflow-y:auto;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 12px;box-shadow:var(--shadow-sm);
+}
+.sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 9px 9px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sidebar-pct{
+  font-size:11px;font-weight:800;color:var(--blue);
+  background:var(--quote);padding:2px 8px;border-radius:999px;
+}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;align-items:flex-start;gap:7px;
+  color:var(--muted);text-decoration:none;
+  padding:7px 9px;border-radius:8px;font-size:12px;line-height:1.35;
+  border-left:2.5px solid transparent;
+}
+.toc a .num{color:var(--cyan);font-weight:800;flex-shrink:0;min-width:28px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.active{background:var(--panel2);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+.sidebar-note{
+  margin:13px 6px 2px;padding:10px 12px;border-radius:10px;
+  background:var(--quote);color:var(--muted);font-size:11.2px;line-height:1.5;
+  border-left:3px solid var(--cyan);
+}
+.mobile-toc{display:none;margin-bottom:14px}
+main{min-width:0;max-width:1020px}
+
+/* =====================================================================
+   HERO BANNER
+   ===================================================================== */
+.hero{
+  background:linear-gradient(128deg,#101a33 0%,#1d3461 58%,#167f8e 140%);
+  color:#fff;border-radius:20px;padding:30px 32px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero::after{
+  content:"C";position:absolute;right:26px;bottom:-54px;
+  font-size:210px;font-weight:950;letter-spacing:-.05em;
+  color:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8de1e2}
+.hero h1{font-size:clamp(27px,3.6vw,41px);line-height:1.12;margin:10px 0;letter-spacing:-.03em}
+.hero p{max-width:740px;margin:0;color:#d6e2f7;font-size:14.5px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.hero-tags span{
+  font-size:11.5px;font-weight:700;padding:5px 11px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);
+  border-radius:999px;color:#edf6ff;
+}
+
+/* =====================================================================
+   CHAPTER CARDS (<details class="chapter">)
+   ===================================================================== */
+.chapter{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;margin:16px 0;box-shadow:var(--shadow-sm);
+  overflow:hidden;scroll-margin-top:90px;
+}
+.chapter>summary{
+  list-style:none;cursor:pointer;padding:17px 22px;
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));
+  font-size:17.5px;font-weight:800;line-height:1.3;
+  border-bottom:1px solid transparent;
+}
+.chapter[open]>summary{border-bottom-color:var(--line)}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{
+  content:"+";display:grid;place-items:center;flex:0 0 26px;height:26px;
+  border-radius:8px;background:var(--tablehead);color:var(--blue);
+  font-weight:800;font-size:17px;
+}
+.chapter[open]>summary::before{content:"−"}
+.chapter>summary:hover{color:var(--blue)}
+.ch-badge{
+  font-size:11px;font-weight:800;color:var(--cyan);
+  background:var(--panel2);border:1px solid var(--line);
+  padding:3px 9px;border-radius:999px;letter-spacing:.04em;
+  flex-shrink:0;font-variant-numeric:tabular-nums;
+}
+.chapter-body{padding:10px 24px 26px}
+.chapter-body h3{font-size:18.5px;letter-spacing:-.015em;margin:24px 0 8px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.chapter-body h3:first-child{margin-top:10px}
+.chapter-body h4{font-size:15px;margin:18px 0 6px;color:var(--blue)}
+.chapter-body p{margin:9px 0}
+.chapter-body ul,.chapter-body ol{padding-left:22px;margin:8px 0 12px}
+.chapter-body li{margin:4px 0}
+
+/* =====================================================================
+   CALLOUT BOXES (Definition, Analogy, Formula, Trap, Example)
+   ===================================================================== */
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box{
+  margin:14px 0;padding:13px 16px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--blue);background:var(--quote);
+}
+.def-box{border-left-color:var(--cyan);background:var(--panel2);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.analogy-box{border-left-color:var(--gold);background:rgba(168,107,22,.08)}
+.formula-box{border-left-color:var(--green);background:rgba(35,133,109,.08)}
+.trap-box{border-left-color:var(--coral);background:rgba(231,111,81,.09)}
+.example-box{border-left-color:var(--blue);background:var(--quote);border-radius:0 12px 12px 0;padding:14px 17px}
+:root[data-theme="dark"] .analogy-box{background:rgba(241,189,104,.10)}
+:root[data-theme="dark"] .formula-box{background:rgba(103,200,169,.10)}
+:root[data-theme="dark"] .trap-box{background:rgba(255,154,125,.11)}
+
+.box-label{
+  display:inline-block;font-size:10px;font-weight:850;letter-spacing:.12em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px;
+  color:#fff;background:var(--blue);
+}
+.def-box .box-label{background:var(--cyan);color:#061a24}
+.analogy-box .box-label{background:var(--gold)}
+.formula-box .box-label{background:var(--green)}
+.trap-box .box-label{background:var(--coral)}
+.example-box .box-label{background:var(--blue)}
+.def-box p,.analogy-box p,.formula-box p,.trap-box p,.example-box p{margin:4px 0}
+.ans-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(35,133,109,.12);border:1px solid var(--green);
+  color:var(--green);font-weight:800;font-size:13px;
+}
+
+/* =====================================================================
+   TABLES & SVG DIAGRAMS
+   ===================================================================== */
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border-radius:12px;border:1px solid var(--line)}
+table{
+  width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;
+  font-variant-numeric:tabular-nums;background:var(--panel);
+}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--tablehead);font-weight:800;color:var(--ink)}
+tbody tr:nth-child(even){background:var(--panel2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+
+.diagram-box{
+  margin:14px 0 18px;padding:14px;border-radius:14px;
+  background:var(--panel2);border:1px solid var(--line);text-align:center;
+}
+.diagram-box svg{width:100%;max-width:780px;height:auto;display:block;margin:0 auto}
+.diagram-caption{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* =====================================================================
+   INTERACTIVE CALCULATORS
+   ===================================================================== */
+.calc-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin:16px 0;
+}
+.calc-title{font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.calc-field input,.calc-field select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums;
+}
+.calc-out{
+  padding:12px 14px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* =====================================================================
+   INTERACTIVE PRACTICE LAB (50 QUESTIONS)
+   ===================================================================== */
+.quiz-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin:10px 0 14px;
+}
+.quiz-filters{display:flex;flex-wrap:wrap;gap:6px}
+.quiz-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.quiz-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quiz-stats{font-size:12.5px;font-weight:800;color:var(--cyan)}
+.quiz-btn{
+  padding:5px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;
+}
+.quiz-btn:hover{border-color:var(--blue);color:var(--blue)}
+.quiz-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.q-card{
+  border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  background:var(--panel);box-shadow:var(--shadow-sm);
+}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-id{
+  font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:6px;
+  color:#fff;background:var(--blue);letter-spacing:.04em;
+}
+.q-id.bonus{background:var(--gold)}
+.q-topic{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+}
+.q-text{font-weight:700;font-size:14.2px;margin:4px 0 9px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px;margin:8px 0}
+.q-opt{
+  text-align:left;padding:8px 11px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:12.8px;
+}
+.q-opt:hover{border-color:var(--blue)}
+.q-opt.correct{background:rgba(35,133,109,.13);border-color:var(--green);color:var(--green);font-weight:800}
+.q-opt.wrong{background:rgba(231,111,81,.13);border-color:var(--coral);color:var(--coral)}
+.q-reveal{
+  margin-top:6px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--blue);font-size:12px;font-weight:700;
+}
+.q-ans{
+  display:none;margin-top:10px;padding:10px 13px;border-radius:10px;
+  background:rgba(35,133,109,.09);border-left:4px solid var(--green);font-size:13px;
+}
+.q-ans.show{display:block}
+
+.no-results{
+  display:none;background:var(--panel);border:1px dashed var(--line);
+  border-radius:14px;padding:28px;text-align:center;color:var(--muted);
+}
+.footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 0 10px}
+
+/* =====================================================================
+   RESPONSIVE (<=780px mobile TOC)
+   ===================================================================== */
+@media(max-width:1040px){
+  .layout{grid-template-columns:230px minmax(0,1fr);gap:16px}
+}
+@media(max-width:780px){
+  .topbar-inner{padding:10px 12px;flex-wrap:wrap}
+  .brand-sub{display:none}
+  .toolbar{width:100%;flex-wrap:wrap}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .layout{display:block;padding:14px 12px 60px}
+  .sidebar{display:none}
+  .mobile-toc{display:block}
+  .mobile-toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .mobile-toc summary{font-weight:800;color:var(--blue);cursor:pointer}
+  .mobile-toc .toc{margin-top:8px;max-height:46vh;overflow-y:auto}
+  .hero{padding:22px 18px}
+  .hero::after{font-size:125px}
+  .chapter>summary{padding:14px 15px;font-size:15.5px}
+  .chapter-body{padding:8px 14px 20px}
+}
+
+/* =====================================================================
+   PRINT / PDF SAFE CSS
+   ===================================================================== */
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--panel2:#f9fafc;--ink:#111;--muted:#444;
+    --line:#d0d7e2;--tablehead:#edf0f6;--code:#f4f6fa;--codeink:#111;--quote:#f2f5fb;
+  }
+  body{background:#fff;color:#111;font-size:10pt;line-height:1.45}
+  .progress-track,.topbar,.sidebar,.mobile-toc,.copy-btn,.quiz-controls,.q-reveal,.footer,.hero-tags{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;padding:14px 18px}
+  .hero p,.hero-kicker{color:#333}
+  .hero::after{display:none}
+  .chapter{box-shadow:none;border:0;border-radius:0;margin:0 0 12px;overflow:visible}
+  .chapter>summary{background:#fff;border-bottom:1.5px solid #333;padding:8px 0;font-size:14pt;break-after:avoid}
+  .chapter>summary::before{display:none}
+  .chapter-body{padding:6px 0}
+  .def-box,.analogy-box,.formula-box,.trap-box,.example-box,.diagram-box,.table-wrap,pre,.q-card{break-inside:avoid}
+  .q-ans{display:block!important}
+}
+
+/* TASTE FRONTEND LAYER — visual-only, source content remains unchanged */
+:root{
+  --bg:#f5f3ed;--panel:#fffdf8;--panel2:#f0eee6;--ink:#242723;--muted:#73766e;
+  --line:#d8d6cc;--navy:#26352f;--blue:#4d765f;--cyan:#d27b46;--coral:#bd4b2d;
+  --green:#39745d;--gold:#a36b28;--quote:#f4ebe1;--tablehead:#ece8dd;
+  --shadow:0 16px 34px rgba(48,48,39,.09);--shadow-sm:0 4px 14px rgba(48,48,39,.07)
+}
+:root[data-theme="dark"]{
+  --bg:#151a18;--panel:#1d2521;--panel2:#27302b;--ink:#eef0e9;--muted:#aeb5ad;
+  --line:#3a4640;--navy:#101713;--blue:#8bc5a6;--cyan:#e7a26b;--coral:#f18463;
+  --green:#71c5a1;--gold:#e5b777;--quote:#332d27;--tablehead:#29352f;
+  --shadow:0 18px 40px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.22)
+}
+html{scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.progress-track{height:5px;background:transparent}
+.progress-bar{background:linear-gradient(90deg,var(--green),var(--cyan),var(--coral))}
+.topbar{top:5px;background:rgba(38,53,47,.96);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 18px rgba(20,28,24,.13)}
+.topbar-inner{max-width:1360px;padding:13px 24px;gap:16px}
+.brand-mark{background:var(--cyan);color:var(--navy);border-radius:50%;box-shadow:none}
+.brand-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#d3ddd4;letter-spacing:.06em}
+.toolbar{gap:8px}.search-wrap{max-width:430px}.search-wrap input{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff;border-radius:8px}.search-wrap input::placeholder{color:#c9d2ca}.tool-btn{border-radius:8px;background:transparent;border-color:rgba(255,255,255,.22);color:#edf3ed}.tool-btn:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
+.layout{max-width:1360px;gap:28px;padding:28px 24px 58px}
+.sidebar{top:96px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 15px;box-shadow:var(--shadow-sm)}
+.sidebar-head{border-bottom-color:var(--line);padding-bottom:12px}.sidebar-label{color:var(--muted);letter-spacing:.02em;text-transform:none}.sidebar-pct{color:var(--green)}
+.toc a{border-left-color:transparent;border-radius:6px;color:var(--muted);padding:8px 9px}.toc a:hover{background:var(--panel2);color:var(--ink)}.toc a.active{background:var(--quote);border-left-color:var(--coral);color:var(--ink)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.hero-kicker{color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:750}.hero h1{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}.hero-tags{gap:7px}.hero-tags span,.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}.chapter summary{padding:16px 18px;font-size:16px}.chapter summary:hover{background:var(--panel2)}.chapter[open] summary{border-bottom:1px solid var(--line)}.ch-badge{background:var(--quote);border:1px solid color-mix(in srgb,var(--coral) 28%,var(--line));color:var(--coral);border-radius:6px;min-width:42px}.chapter-body{padding:22px 24px 26px}
+.def-box,.analogy-box,.formula-box,.trap-box,.example-box,.proc-box{border-radius:10px;box-shadow:none}.def-box{background:color-mix(in srgb,var(--quote) 74%,var(--panel));border-left-color:var(--coral)}.formula-box{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-left-color:var(--green)}.analogy-box{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-left-color:var(--gold)}.trap-box{background:color-mix(in srgb,var(--coral) 10%,var(--panel));border-left-color:var(--coral)}
+.table-wrap{border:1px solid var(--line);border-radius:9px;box-shadow:none}.table-wrap table{font-size:13px}.table-wrap th{background:var(--tablehead);color:var(--ink)}.table-wrap td,.table-wrap th{border-color:var(--line)}
+.diagram-box,.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:10px}.diagram-caption,.fig-cap{color:var(--muted)}
+.calc-panel,.quiz-scoreboard,.q-card,.mini-card,.f-card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm);border-radius:10px}.calc-tab,.quiz-btn,.preset-btn,.hero-btn,.t-btn{border-radius:8px}.quiz-btn,.hero-btn{background:var(--navy);border-color:var(--navy)}.quiz-btn:hover,.hero-btn:hover{background:var(--green)}
+.footer{border-top-color:var(--line);color:var(--muted)}
+@media(max-width:780px){.layout{padding:17px 12px 36px;display:block}.sidebar{position:relative;top:auto;margin-bottom:16px}.hero{padding:24px 20px}.chapter-body{padding:18px 16px 22px}.topbar-inner{padding:10px 12px}.toolbar{gap:5px}.tool-btn{font-size:11px;padding:6px 7px}.search-wrap{min-width:120px}.brand-sub{display:none}}
+@media print{.topbar,.sidebar,.mobile-toc{display:none!important}.layout{display:block;max-width:none;padding:0}.hero,.chapter{box-shadow:none;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">CP</div>
+      <div>
+        <div class="brand-title">BHEL Technical Exam</div>
+        <div class="brand-sub">Chapter 1 · Computer Programming</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search IEEE 754, pointers, lambda, static…" aria-label="Search notes">
+        <button class="search-clear" id="searchClear" type="button">Clear</button>
+      </div>
+      <span class="search-meta" id="searchMeta"></span>
+      <button class="tool-btn" id="expandAll" type="button">Expand All</button>
+      <button class="tool-btn" id="collapseAll" type="button">Collapse All</button>
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐ Theme</button>
+      <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Section Navigator</span>
+      <span class="sidebar-pct" id="readPct">0%</span>
+    </div>
+    <nav class="toc" id="tocDesktop"></nav>
+    <div class="sidebar-note">
+      <strong>Tip:</strong> Concept (Hinglish) → SVG / Table → Worked Example → Exam Trap → Live Calculator → 50 Interactive MCQs.
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">Complete Zero-Omission Study Companion</div>
+      <h1>Introduction to Computer Programming</h1>
+      <p>Crystal-clear Hinglish explanations with clean English technical terms, formulas, code snippets, 7 theme-aware SVG diagrams, 26 worked examples, 2 live calculators, and 50 interactive MCQs for the BHEL Technical Exam.</p>
+      <div class="hero-tags">
+        <span>16 Sections (1.1–1.16)</span>
+        <span>26 Worked Examples</span>
+        <span>50 Interactive Questions (30 Book + 20 Bonus)</span>
+        <span>2 Live Calculators</span>
+      </div>
+    </section>
+
+    <div class="mobile-toc">
+      <details>
+        <summary>Section Navigator (Tap to Jump)</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+    </div>
+
+    <div id="content">
+
+      <!-- 0. LEARNING OBJECTIVES -->
+      <details class="chapter" id="sec-obj" data-num="OBJ" open>
+        <summary><span class="ch-badge">OBJ</span> Learning Objectives</summary>
+        <div class="chapter-body">
+          <p>After studying this chapter you should be able to:</p>
+          <ul>
+            <li>Explain how numbers and characters are represented inside a computer;</li>
+            <li>Describe primitive and composite data types, arrays, records and pointers;</li>
+            <li>Trace programs containing expressions, loops, functions and recursion;</li>
+            <li>Explain parameter passing, scope and the lifetime of variables;</li>
+            <li>Describe the principles of object-oriented programming;</li>
+            <li>Classify programming languages and type systems, and reduce simple lambda calculus expressions.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.1 WHAT IS A PROGRAM? -->
+      <details class="chapter" id="sec-1-1" data-num="1.1" open>
+        <summary><span class="ch-badge">1.1</span> What Is a Program?</summary>
+        <div class="chapter-body">
+          <div class="def-box">
+            <span class="box-label">Simple Definition</span>
+            <p>Computer ek bahut fast machine hai jiske paas koi common sense nahi hota. Yeh sirf <strong>4 basic kaam</strong> kar sakta hai: <strong>add</strong> (jodna), <strong>compare</strong> (tulna karna), <strong>copy</strong> (value ek jagah se dusri jagah rakhna), aur <strong>jump</strong> (dusri instruction par jaana). Kaam karwane ke exact step-by-step list ko <strong>program</strong> aur likhne ke kaam ko <strong>programming</strong> kehte hain.</p>
+          </div>
+          <div class="analogy-box">
+            <span class="box-label">Real-Life Analogy — Cooking Recipe</span>
+            <p><strong>Ingredients</strong> = Data · <strong>Steps</strong> = Statements · <em>"Stir until the sauce thickens"</em> = <strong>Loop</strong> (tab tak repeat jab tak condition true ho) · <em>"If gravy is too salty, add water"</em> = <strong>Decision (if-else)</strong> · <em>"Prepare dough as on page 12"</em> = <strong>Function</strong> (ek baar likha sub-recipe jo baar-baar reuse hota hai).</p>
+          </div>
+
+          <h3>1.1.1 From Source Code to Execution</h3>
+          <p>Hum programs high-level language (C, Java, Python) mein likhte hain, par CPU sirf <strong>machine code (0s and 1s)</strong> samajhta hai. Translator is gap ko bridge karta hai:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>Compiler</th><th>Interpreter</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Translation style</strong></td><td>Poore program ko <strong>ek saath</strong> machine code mein translate karta hai execution se pehle.</td><td><strong>Ek statement at a time</strong> translate aur execute karta hai.</td></tr>
+                <tr><td><strong>Execution speed</strong></td><td>Faster runtime (executable ban jaata hai).</td><td>Slightly slower (har line runtime par translate hoti hai).</td></tr>
+                <tr><td><strong>Examples</strong></td><td>C, C++</td><td>Python, classic JavaScript</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Translation ke baad <strong>Loader</strong> executable ko RAM mein rakhta hai, aur CPU lagataar <strong>Fetch → Decode → Execute</strong> cycle chalata hai.</p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1.1 Journey of a C program">
+              <defs>
+                <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"/>
+                </marker>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                <rect x="8" y="30" width="98" height="48" rx="9" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="57" y="51" fill="var(--ink)">Source Code</text>
+                <text x="57" y="66" fill="var(--muted)" font-size="9.5">(.c file)</text>
+                <line x1="106" y1="54" x2="128" y2="54" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="132" y="30" width="102" height="48" rx="9" fill="var(--panel2)" stroke="var(--cyan)" stroke-width="1.6"/>
+                <text x="183" y="51" fill="var(--ink)">Preprocessor</text>
+                <text x="183" y="66" fill="var(--muted)" font-size="9.5">#include / #define</text>
+                <line x1="234" y1="54" x2="256" y2="54" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="260" y="30" width="94" height="48" rx="9" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.6"/>
+                <text x="307" y="58" fill="var(--ink)">Compiler</text>
+                <line x1="354" y1="54" x2="376" y2="54" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="380" y="20" width="102" height="68" rx="9" fill="var(--panel2)" stroke="var(--line)" stroke-width="1.6"/>
+                <text x="431" y="48" fill="var(--ink)">Object Code</text>
+                <text x="431" y="63" fill="var(--cyan)" font-size="10">+ Libraries</text>
+                <line x1="482" y1="54" x2="504" y2="54" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="508" y="30" width="84" height="48" rx="9" fill="var(--panel2)" stroke="var(--coral)" stroke-width="1.6"/>
+                <text x="550" y="58" fill="var(--ink)">Linker</text>
+                <line x1="592" y1="54" x2="614" y2="54" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="618" y="30" width="134" height="48" rx="9" fill="var(--panel2)" stroke="var(--green)" stroke-width="1.8"/>
+                <text x="685" y="51" fill="var(--green)">Executable</text>
+                <text x="685" y="66" fill="var(--muted)" font-size="9.5">loaded in RAM (Loader)</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 1.1 — The journey of a C program from source code to execution in RAM.</div>
+          </div>
+
+          <h3>1.1.2 A First C Program</h3>
+<pre><code><span class="cm">// Preprocessor copies standard I/O declarations before compilation</span>
+<span class="kw">#include</span> <span class="st">&lt;stdio.h&gt;</span>
+
+<span class="ty">int</span> main() {                  <span class="cm">// Execution starts here</span>
+    <span class="ty">int</span> a = <span class="nu">5</span>, b = <span class="nu">7</span>;        <span class="cm">// Two integer variables declared &amp; initialised</span>
+    <span class="ty">int</span> sum = a + b;         <span class="cm">// Expression evaluated: 5 + 7 = 12</span>
+    printf(<span class="st">"Sum = %d"</span>, sum); <span class="cm">// %d = format specifier for int -&gt; prints: Sum = 12</span>
+    <span class="kw">return</span> <span class="nu">0</span>;                <span class="cm">// 0 tells the OS: program succeeded</span>
+}</code></pre>
+        </div>
+      </details>
+
+      <!-- 1.2 MACHINE REPRESENTATION OF DATA -->
+      <details class="chapter" id="sec-1-2" data-num="1.2" open>
+        <summary><span class="ch-badge">1.2</span> Machine Representation of Data</summary>
+        <div class="chapter-body">
+          <p>Computer ke andar sab kuch <strong>bits</strong> (<code>0</code> ya <code>1</code>) ke roop mein store hota hai. <strong>4 bits = 1 nibble</strong> · <strong>8 bits = 1 byte</strong>.</p>
+
+          <h3>1.2.1 Number Systems</h3>
+          <p>Bases: <strong>Decimal (10)</strong>, <strong>Binary (2)</strong>, <strong>Octal (8 — group of 3 bits)</strong>, <strong>Hexadecimal (16 — 0–9, A–F, group of 4 bits)</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dec</th><th>Bin (4-bit)</th><th>Hex</th><th>Dec</th><th>Bin (4-bit)</th><th>Hex</th><th>Dec</th><th>Bin (4-bit)</th><th>Hex</th><th>Dec</th><th>Bin (4-bit)</th><th>Hex</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td><code>0000</code></td><td>0</td><td>4</td><td><code>0100</code></td><td>4</td><td>8</td><td><code>1000</code></td><td>8</td><td>12</td><td><code>1100</code></td><td>C</td></tr>
+                <tr><td>1</td><td><code>0001</code></td><td>1</td><td>5</td><td><code>0101</code></td><td>5</td><td>9</td><td><code>1001</code></td><td>9</td><td>13</td><td><code>1101</code></td><td>D</td></tr>
+                <tr><td>2</td><td><code>0010</code></td><td>2</td><td>6</td><td><code>0110</code></td><td>6</td><td>10</td><td><code>1010</code></td><td>A</td><td>14</td><td><code>1110</code></td><td>E</td></tr>
+                <tr><td>3</td><td><code>0011</code></td><td>3</td><td>7</td><td><code>0111</code></td><td>7</td><td>11</td><td><code>1011</code></td><td>B</td><td>15</td><td><code>1111</code></td><td>F</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Any base → Decimal:</strong> Har digit ko <code>base^position</code> se multiply karo (right se 0 se count karke).</li>
+            <li><strong>Decimal integer → Any base:</strong> Base se baar-baar divide karo, remainders ko <strong>bottom-to-top</strong> padho.</li>
+            <li><strong>Decimal fraction → Any base:</strong> Base se baar-baar multiply karo, integer parts ko <strong>top-to-bottom</strong> padho.</li>
+          </ul>
+
+          <div class="example-box">
+            <span class="box-label">Example 1.1 — Binary to Decimal</span>
+            <p>Convert <code>(1011)₂</code> to decimal: <code>1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11</code>.</p>
+            <div class="ans-pill">✓ (11)₁₀</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-label">Example 1.2 — Decimal to Binary, Octal &amp; Hex</span>
+            <p>Convert <code>(253)₁₀</code> by repeated division by 2:</p>
+            <div class="table-wrap" style="margin:8px 0">
+              <table>
+                <thead><tr><th>Division</th><th>Quotient</th><th>Remainder</th><th>Division</th><th>Quotient</th><th>Remainder</th></tr></thead>
+                <tbody>
+                  <tr><td>253 ÷ 2</td><td>126</td><td><strong>1</strong> (LSB)</td><td>15 ÷ 2</td><td>7</td><td><strong>1</strong></td></tr>
+                  <tr><td>126 ÷ 2</td><td>63</td><td><strong>0</strong></td><td>7 ÷ 2</td><td>3</td><td><strong>1</strong></td></tr>
+                  <tr><td>63 ÷ 2</td><td>31</td><td><strong>1</strong></td><td>3 ÷ 2</td><td>1</td><td><strong>1</strong></td></tr>
+                  <tr><td>31 ÷ 2</td><td>15</td><td><strong>1</strong></td><td>1 ÷ 2</td><td>0</td><td><strong>1</strong> (MSB)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Bottom-to-top: <code>11111101₂</code> · Group of 3s: <code>011 111 101 = (375)₈</code> · Group of 4s: <code>1111 1101 = (FD)₁₆</code>.</p>
+            <div class="ans-pill">✓ 11111101₂ = 375₈ = FD₁₆</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-label">Example 1.3 — Fraction to Binary</span>
+            <p>Convert <code>(0.625)₁₀</code>: <code>0.625×2 = 1.25</code> (digit <strong>1</strong>), <code>0.25×2 = 0.5</code> (digit <strong>0</strong>), <code>0.5×2 = 1.0</code> (digit <strong>1</strong>). Read top-to-bottom:</p>
+            <div class="ans-pill">✓ (0.101)₂</div>
+          </div>
+
+          <h3>1.2.2 Representing Negative Integers</h3>
+          <p><strong>n bits</strong> se total <code>2ⁿ</code> patterns bante hain. <strong>Unsigned</strong> mein saare non-negative hote hain. Negative ke liye 3 schemes hain: <strong>Sign-Magnitude</strong> (MSB sign bit, +0/−0 do zeros), <strong>1's Complement</strong> (saare bits invert, +0/−0 do zeros), aur <strong>2's Complement</strong> (invert + 1; <strong>sirf ek zero</strong>, same adder circuit +/− dono ke liye kaam karta hai — universal!).</p>
+          <div class="formula-box">
+            <span class="box-label">Key Formulas — Ranges for n Bits</span>
+            <ul>
+              <li><strong>Unsigned:</strong> <code>0</code> to <code>2ⁿ − 1</code></li>
+              <li><strong>Sign-Magnitude &amp; 1's Complement:</strong> <code>−(2ⁿ⁻¹ − 1)</code> to <code>+(2ⁿ⁻¹ − 1)</code></li>
+              <li><strong>2's Complement:</strong> <code>−2ⁿ⁻¹</code> to <code>+(2ⁿ⁻¹ − 1)</code></li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.4 — Write −5 in 8-bit 2's Complement</span>
+            <p><code>+5 = 00000101</code> → Invert: <code>11111010</code> → Add 1: <code>11111011</code>. 8-bit signed range: <code>−2⁷</code> to <code>2⁷−1</code> = <strong>−128 to +127</strong>.</p>
+            <div class="ans-pill">✓ −5 = 11111011₂</div>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.5 — Decode 8-bit 2's Complement 11110110</span>
+            <p>MSB is <code>1</code> (negative). Invert: <code>00001001</code> → Add 1: <code>00001010</code> (= 10).</p>
+            <div class="ans-pill">✓ Value = −10</div>
+          </div>
+
+          <!-- INTERACTIVE TOOL 1 -->
+          <div class="calc-card">
+            <div class="calc-title">⚡ Interactive Tool 1 — Live Base Converter &amp; 8-bit 2's Complement Explorer</div>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="convDec">Enter Decimal Integer (e.g., -5, 42, 253)</label>
+                <input id="convDec" type="number" value="-5" step="1">
+              </div>
+            </div>
+            <div class="calc-out" id="convOut"></div>
+          </div>
+
+          <h3>1.2.3 Representing Real Numbers (IEEE 754)</h3>
+          <p>Formula: <code>(−1)^S × 1.M × 2^(E − Bias)</code>. Bias ki wajah se positive aur negative exponents unsigned integer ki tarah store hote hain.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Format</th><th>Total Bits</th><th>Sign (S)</th><th>Exponent (E)</th><th>Mantissa (M)</th><th>Bias</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Single Precision</strong></td><td>32</td><td>1</td><td>8</td><td>23</td><td><strong>127</strong></td></tr>
+                <tr><td><strong>Double Precision</strong></td><td>64</td><td>1</td><td>11</td><td>52</td><td><strong>1023</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IEEE 754 Single Precision 32-bit Layout">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="20" y="22" width="60" height="44" rx="7" fill="var(--panel2)" stroke="var(--coral)" stroke-width="1.8"/>
+                <text x="50" y="42" fill="var(--coral)">S (1 bit)</text>
+                <text x="50" y="57" fill="var(--muted)" font-size="9.5">bit 31</text>
+
+                <rect x="84" y="22" width="180" height="44" rx="7" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.8"/>
+                <text x="174" y="42" fill="var(--blue)">Exponent E (8 bits)</text>
+                <text x="174" y="57" fill="var(--muted)" font-size="9.5">bits 30–23 · Bias = 127</text>
+
+                <rect x="268" y="22" width="472" height="44" rx="7" fill="var(--panel2)" stroke="var(--green)" stroke-width="1.8"/>
+                <text x="504" y="42" fill="var(--green)">Mantissa / Fraction M (23 bits)</text>
+                <text x="504" y="57" fill="var(--muted)" font-size="9.5">bits 22–0 (hidden leading 1 in 1.M)</text>
+
+                <!-- Mapped example -6.75 -->
+                <rect x="20" y="76" width="60" height="28" rx="6" fill="var(--quote)" stroke="var(--coral)" stroke-width="1.2"/>
+                <text x="50" y="94" fill="var(--ink)" font-family="ui-monospace,monospace">1</text>
+                <rect x="84" y="76" width="180" height="28" rx="6" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.2"/>
+                <text x="174" y="94" fill="var(--ink)" font-family="ui-monospace,monospace">10000001 (129)</text>
+                <rect x="268" y="76" width="472" height="28" rx="6" fill="var(--quote)" stroke="var(--green)" stroke-width="1.2"/>
+                <text x="504" y="94" fill="var(--ink)" font-family="ui-monospace,monospace">10110000000000000000000  →  0xC0D80000</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure: IEEE 754 Single-Precision 32-bit Layout mapped for Example 1.6 (−6.75). Note digit zero in C0D80000.</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-label">Example 1.6 — Represent −6.75 in IEEE 754 Single Precision</span>
+            <p><code>6.75 = 110.11₂ = 1.1011 × 2²</code> → <code>S = 1</code>, <code>E = 2 + 127 = 129 = 10000001₂</code>, <code>M = 10110000000000000000000</code>.</p>
+            <p>Binary: <code>1 10000001 10110000000000000000000</code> (group in 4s: <code>1100 0000 1101 1000 0000 0000 0000 0000</code>).</p>
+            <div class="ans-pill">✓ Hex: C0D80000 (digit 0, NOT letter O)</div>
+          </div>
+
+          <h3>1.2.4 Representing Characters</h3>
+          <ul>
+            <li><strong>ASCII:</strong> 7-bit, 128 characters. Must memorize: <code>'A' = 65</code>, <code>'a' = 97</code>, <code>'0' = 48</code>.</li>
+            <li><strong>Extended ASCII:</strong> 8-bit, 256 characters.</li>
+            <li><strong>Unicode / UTF-8:</strong> Har bhasha ke characters ko code deta hai. UTF-8 variable length hai (1–4 bytes) aur ASCII ke saath backward-compatible hai.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.3 DATA TYPES, VARIABLES AND CONSTANTS -->
+      <details class="chapter" id="sec-1-3" data-num="1.3" open>
+        <summary><span class="ch-badge">1.3</span> Data Types, Variables and Constants</summary>
+        <div class="chapter-body">
+          <p><strong>Variable</strong> ek named memory box hai jiski value program ke dauran badal sakti hai. <strong>Constant</strong> ki value fix rehti hai: <code>const float PI = 3.14;</code> ya preprocessor macro <code>#define PI 3.14</code>.</p>
+          <div class="def-box">
+            <span class="box-label">Primitive vs. Composite Types</span>
+            <p><strong>Primitive types</strong> language mein built-in hote hain (<code>int, char, float, double, bool</code>). <strong>Composite types</strong> dusre types ko jod kar bante hain (arrays, records/<code>struct</code>, <code>union</code>, classes).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Type in C (64-bit typical)</th><th>Typical Size</th><th><code>printf</code> Format</th></tr></thead>
+              <tbody>
+                <tr><td><code>char</code></td><td>1 byte</td><td><code>%c</code></td></tr>
+                <tr><td><code>short</code></td><td>2 bytes</td><td><code>%hd</code></td></tr>
+                <tr><td><code>int</code></td><td>4 bytes</td><td><code>%d</code></td></tr>
+                <tr><td><code>long</code></td><td>8 bytes <em>(LP64 Linux; 4B on LLP64 Win)</em></td><td><code>%ld</code></td></tr>
+                <tr><td><code>float</code></td><td>4 bytes</td><td><code>%f</code></td></tr>
+                <tr><td><code>double</code></td><td>8 bytes</td><td><code>%lf</code></td></tr>
+                <tr><td>pointer (<code>*</code>)</td><td>8 bytes (4 bytes on 32-bit)</td><td><code>%p</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Identifier rules:</strong> sirf letters, digits, underscores (<code>_</code>); digit se start <strong>nahi</strong> ho sakta; keyword nahi ho sakta; case-sensitive hota hai. C89 mein <strong>32 reserved keywords</strong> hain.</p>
+          <div class="example-box">
+            <span class="box-label">Example 1.7 — Valid C Identifiers</span>
+            <p>Check: <code>total</code>, <code>2ndValue</code>, <code>float</code>, <code>my-var</code>, <code>rate_2</code>.</p>
+            <p><code>2ndValue</code> (starts with digit), <code>float</code> (reserved keyword), <code>my-var</code> (contains hyphen) — teeno invalid hain.</p>
+            <div class="ans-pill">✓ Valid: total and rate_2</div>
+          </div>
+          <h3>1.3.1 Type Conversion</h3>
+          <p>Mixed expression mein chota type automatically bade mein promote hota hai (<strong>implicit coercion</strong>): <code>char → int → float → double</code>. Force karne ke liye <strong>explicit cast</strong> use karo: <code>(float)7/2</code>.</p>
+          <div class="trap-box">
+            <span class="box-label">Exam Trap — Integer Division</span>
+            <p>Dono operands <code>int</code> hon toh decimal part cut (truncate) ho jaata hai: <code>7 / 2 = 3</code> aur <code>7 % 2 = 1</code>.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.8 — float x = 9/2; vs float y = 9/2.0;</span>
+            <p><code>9/2</code> integer division hai (= 4), so <code>x = 4.0</code>. <code>9/2.0</code> mein ek operand float hai, so <code>y = 4.5</code>.</p>
+            <div class="ans-pill">✓ x = 4.0, y = 4.5</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1.4 ARRAYS AND RECORDS -->
+      <details class="chapter" id="sec-1-4" data-num="1.4" open>
+        <summary><span class="ch-badge">1.4</span> Arrays, Strings, Structures &amp; Unions</summary>
+        <div class="chapter-body">
+          <h3>1.4.1 Arrays</h3>
+          <p>Array mein same type ke elements memory mein lagataar (<strong>contiguous</strong>) store hote hain. C, Java aur Python mein index <code>0</code> se start hota hai, aur <code>a[i]</code> access <strong>O(1)</strong> time leta hai.</p>
+          <div class="formula-box">
+            <span class="box-label">Key Formulas — Array Element Address</span>
+            <ul>
+              <li><strong>1D Array:</strong> <code>Addr(A[i]) = B + (i − LB) · w</code></li>
+              <li><strong>2D Row-Major</strong> (C, C++, Python): <code>B + [(i − LR)·n + (j − LC)] · w</code></li>
+              <li><strong>2D Column-Major</strong> (FORTRAN, MATLAB): <code>B + [(j − LC)·m + (i − LR)] · w</code></li>
+            </ul>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Row-major vs Column-major flattening">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <text x="86" y="18" fill="var(--ink)">2×3 Matrix</text>
+                <rect x="26" y="28" width="40" height="36" fill="var(--quote)" stroke="var(--blue)"/><text x="46" y="50" fill="var(--ink)">a00</text>
+                <rect x="66" y="28" width="40" height="36" fill="var(--quote)" stroke="var(--blue)"/><text x="86" y="50" fill="var(--ink)">a01</text>
+                <rect x="106" y="28" width="40" height="36" fill="var(--quote)" stroke="var(--blue)"/><text x="126" y="50" fill="var(--ink)">a02</text>
+                <rect x="26" y="64" width="40" height="36" fill="var(--panel2)" stroke="var(--cyan)"/><text x="46" y="86" fill="var(--ink)">a10</text>
+                <rect x="66" y="64" width="40" height="36" fill="var(--panel2)" stroke="var(--cyan)"/><text x="86" y="86" fill="var(--ink)">a11</text>
+                <rect x="106" y="64" width="40" height="36" fill="var(--panel2)" stroke="var(--cyan)"/><text x="126" y="86" fill="var(--ink)">a12</text>
+
+                <text x="275" y="20" fill="var(--blue)" text-anchor="start">Row-Major (C / C++ / Python)</text>
+                <rect x="275" y="30" width="72" height="34" fill="var(--quote)" stroke="var(--blue)"/><text x="311" y="51" fill="var(--ink)">a00</text>
+                <rect x="347" y="30" width="72" height="34" fill="var(--quote)" stroke="var(--blue)"/><text x="383" y="51" fill="var(--ink)">a01</text>
+                <rect x="419" y="30" width="72" height="34" fill="var(--quote)" stroke="var(--blue)"/><text x="455" y="51" fill="var(--ink)">a02</text>
+                <rect x="491" y="30" width="72" height="34" fill="var(--panel2)" stroke="var(--cyan)"/><text x="527" y="51" fill="var(--ink)">a10</text>
+                <rect x="563" y="30" width="72" height="34" fill="var(--panel2)" stroke="var(--cyan)"/><text x="599" y="51" fill="var(--ink)">a11</text>
+                <rect x="635" y="30" width="72" height="34" fill="var(--panel2)" stroke="var(--cyan)"/><text x="671" y="51" fill="var(--ink)">a12</text>
+
+                <text x="275" y="88" fill="var(--coral)" text-anchor="start">Column-Major (FORTRAN / MATLAB)</text>
+                <rect x="275" y="96" width="72" height="34" fill="var(--quote)" stroke="var(--coral)"/><text x="311" y="117" fill="var(--ink)">a00</text>
+                <rect x="347" y="96" width="72" height="34" fill="var(--panel2)" stroke="var(--coral)"/><text x="383" y="117" fill="var(--ink)">a10</text>
+                <rect x="419" y="96" width="72" height="34" fill="var(--quote)" stroke="var(--coral)"/><text x="455" y="117" fill="var(--ink)">a01</text>
+                <rect x="491" y="96" width="72" height="34" fill="var(--panel2)" stroke="var(--coral)"/><text x="527" y="117" fill="var(--ink)">a11</text>
+                <rect x="563" y="96" width="72" height="34" fill="var(--quote)" stroke="var(--coral)"/><text x="599" y="117" fill="var(--ink)">a02</text>
+                <rect x="635" y="96" width="72" height="34" fill="var(--panel2)" stroke="var(--coral)"/><text x="671" y="117" fill="var(--ink)">a12</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Flattening a 2×3 matrix into 1D contiguous RAM: Row-Major vs Column-Major order.</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-label">Example 1.9 &amp; 1.10 — 2D Address Numericals</span>
+            <p><strong>Ex 1.9 (Row-major):</strong> <code>int A[10][20]</code>, <code>B=1000</code>, <code>w=4</code>, 0-indexed → <code>A[5][8] = 1000 + (5×20 + 8)×4 = 1000 + 432 = 1432</code>.</p>
+            <p><strong>Ex 1.10 (Column-major):</strong> <code>int a[4][5]</code>, <code>B=500</code>, <code>w=2</code>, 0-indexed → <code>a[2][3] = 500 + (3×4 + 2)×2 = 500 + 28 = 528</code>.</p>
+            <div class="ans-pill">✓ Ex 1.9: 1432 &nbsp;|&nbsp; Ex 1.10: 528</div>
+          </div>
+
+          <!-- INTERACTIVE TOOL 2 -->
+          <div class="calc-card">
+            <div class="calc-title">⚡ Interactive Tool 2 — Live 2D Array Address Calculator</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Order</label><select id="arrOrder"><option value="row">Row-Major</option><option value="col">Column-Major</option></select></div>
+              <div class="calc-field"><label>Base B</label><input id="arrB" type="number" value="1000"></div>
+              <div class="calc-field"><label>Elem size w</label><input id="arrW" type="number" value="4" min="1"></div>
+              <div class="calc-field"><label>Rows m</label><input id="arrM" type="number" value="10" min="1"></div>
+              <div class="calc-field"><label>Cols n</label><input id="arrN" type="number" value="20" min="1"></div>
+              <div class="calc-field"><label>LR</label><input id="arrLR" type="number" value="0"></div>
+              <div class="calc-field"><label>LC</label><input id="arrLC" type="number" value="0"></div>
+              <div class="calc-field"><label>i</label><input id="arrI" type="number" value="5"></div>
+              <div class="calc-field"><label>j</label><input id="arrJ" type="number" value="8"></div>
+            </div>
+            <div class="calc-out" id="arrOut"></div>
+          </div>
+
+          <h3>1.4.2 Strings</h3>
+          <p>C mein string null-terminated <code>char</code> array hai (<code>'\0'</code>). <code>char s[] = "CAT";</code> takes <strong>4 bytes</strong>. <code>strlen(s)</code> null char se pehle count karta hai; <code>sizeof(s)</code> total declared array size deta hai.</p>
+          <div class="example-box">
+            <span class="box-label">Example 1.11 — sizeof vs strlen</span>
+            <p><code>char s[10] = "BHEL"; printf("%d %d", sizeof(s), strlen(s));</code> <em>(Modern C standard uses <code>%zu</code> for <code>size_t</code>.)</em></p>
+            <div class="ans-pill">✓ Output: 10 4</div>
+          </div>
+
+          <h3>1.4.3 Records, Structures and Unions</h3>
+          <p><code>struct</code> alag-alag types ko ek naam ke neeche group karta hai. Member access: <code>s.roll</code> (dot) ya pointer se <code>p-&gt;roll</code> (≡ <code>(*p).roll</code>). CPU alignment ki wajah se compiler <strong>padding bytes</strong> daalta hai.</p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="struct padding byte grid comparison">
+              <g font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+                <text x="16" y="20" text-anchor="start" fill="var(--coral)">struct S { char c; int i; char d; } → 12 bytes</text>
+                <g transform="translate(16,28)">
+                  <rect x="0" y="0" width="54" height="28" fill="var(--cyan)"/><text x="27" y="18" fill="#fff">0: c</text>
+                  <rect x="54" y="0" width="162" height="28" fill="var(--panel2)" stroke="var(--coral)" stroke-dasharray="3 2"/><text x="135" y="18" fill="var(--coral)">1–3: pad (3B)</text>
+                  <rect x="216" y="0" width="216" height="28" fill="var(--blue)"/><text x="324" y="18" fill="#fff">4–7: int i (4B)</text>
+                  <rect x="432" y="0" width="54" height="28" fill="var(--cyan)"/><text x="459" y="18" fill="#fff">8: d</text>
+                  <rect x="486" y="0" width="162" height="28" fill="var(--panel2)" stroke="var(--coral)" stroke-dasharray="3 2"/><text x="567" y="18" fill="var(--coral)">9–11: pad (3B)</text>
+                </g>
+
+                <text x="16" y="76" text-anchor="start" fill="var(--green)">Reordered { int i; char c; char d; } → 8 bytes (saves 4B!)</text>
+                <g transform="translate(16,84)">
+                  <rect x="0" y="0" width="216" height="28" fill="var(--blue)"/><text x="108" y="18" fill="#fff">0–3: int i (4B)</text>
+                  <rect x="216" y="0" width="54" height="28" fill="var(--cyan)"/><text x="243" y="18" fill="#fff">4: c</text>
+                  <rect x="270" y="0" width="54" height="28" fill="var(--cyan)"/><text x="297" y="18" fill="#fff">5: d</text>
+                  <rect x="324" y="0" width="108" height="28" fill="var(--panel2)" stroke="var(--green)" stroke-dasharray="3 2"/><text x="378" y="18" fill="var(--green)">6–7: pad (2B)</text>
+                </g>
+              </g>
+            </svg>
+            <div class="diagram-caption">Example 1.12 — Struct padding byte-grid: 12 bytes vs reordered 8 bytes.</div>
+          </div>
+
+          <p><strong><code>union</code>:</strong> saare members same memory share karte hain → size = largest member (alignment ke liye rounded up). <strong><code>enum</code>:</strong> named integer constants starting from <code>0</code>. <strong><code>typedef</code>:</strong> existing type ko naya alias name deta hai.</p>
+        </div>
+      </details>
+
+      <!-- 1.5 EXPRESSIONS AND OPERATORS -->
+      <details class="chapter" id="sec-1-5" data-num="1.5" open>
+        <summary><span class="ch-badge">1.5</span> Expressions, Operators &amp; Bitwise Ops</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Operators (High → Low)</th><th>Associativity</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>()  []  .  -&gt;</code></td><td>Left → Right</td></tr>
+                <tr><td>2</td><td><code>!  ~  ++  --  unary +  -  *  &amp;  sizeof</code></td><td>Right → Left</td></tr>
+                <tr><td>3</td><td><code>*  /  %</code></td><td>Left → Right</td></tr>
+                <tr><td>4</td><td><code>+  -</code></td><td>Left → Right</td></tr>
+                <tr><td>5</td><td><code>&lt;&lt;  &gt;&gt;</code></td><td>Left → Right</td></tr>
+                <tr><td>6</td><td><code>&lt;  &lt;=  &gt;  &gt;=</code></td><td>Left → Right</td></tr>
+                <tr><td>7</td><td><code>==  !=</code></td><td>Left → Right</td></tr>
+                <tr><td>8</td><td>Bitwise: <code>&amp;</code>, then <code>^</code>, then <code>|</code> <em>(3 distinct levels)</em></td><td>Left → Right</td></tr>
+                <tr><td>9</td><td>Logical: <code>&amp;&amp;</code>, then <code>||</code></td><td>Left → Right</td></tr>
+                <tr><td>10</td><td><code>?:</code> (ternary)</td><td>Right → Left</td></tr>
+                <tr><td>11</td><td><code>=  +=  -=  *=  /=  %=</code> etc.</td><td>Right → Left</td></tr>
+                <tr><td>12</td><td><code>,</code> (comma)</td><td>Left → Right</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.13 — Evaluate x = 10 + 4 * 3 / 2 % 5</span>
+            <p><code>*, /, %</code> equal precedence (L→R): <code>4*3 = 12</code> → <code>12/2 = 6</code> → <code>6%5 = 1</code> → <code>10 + 1 = 11</code>.</p>
+            <div class="ans-pill">✓ x = 11</div>
+          </div>
+          <p><strong>Short-circuit evaluation:</strong> <code>A &amp;&amp; B</code> mein agar <code>A</code> false hai toh <code>B</code> evaluate nahi hota; <code>A || B</code> mein agar <code>A</code> true hai toh <code>B</code> skip ho jaata hai. <strong><code>++x</code> (pre)</strong> pehle badhta hai phir use; <strong><code>x++</code> (post)</strong> pehle purani value use phir badhta hai.</p>
+          <h3>1.5.1 Bitwise Operators</h3>
+          <p><code>5 = 101₂</code>, <code>3 = 011₂</code> → <strong><code>5 &amp; 3 = 1</code></strong> (001), <strong><code>5 | 3 = 7</code></strong> (111), <strong><code>5 ^ 3 = 6</code></strong> (110). Left shift <code>&lt;&lt; n</code> multiplies by <code>2ⁿ</code>; Right shift <code>&gt;&gt; n</code> divides by <code>2ⁿ</code> (truncates remainder). In 2's complement: <strong><code>~x = −(x + 1)</code></strong>.</p>
+        </div>
+      </details>
+
+      <!-- 1.6 CONTROL STATEMENTS -->
+      <details class="chapter" id="sec-1-6" data-num="1.6" open>
+        <summary><span class="ch-badge">1.6</span> Control Statements &amp; Loop Tracing</summary>
+        <div class="chapter-body">
+          <ul>
+            <li><strong>Selection:</strong> <code>if</code>, <code>if-else</code>, <code>switch</code> (bina <code>break</code> ke next case mein gir jaane ko <strong>fall-through</strong> kehte hain).</li>
+            <li><strong>Iteration:</strong> <code>for</code>, <code>while</code> (entry-controlled); <strong><code>do-while</code></strong> (exit-controlled, <strong>kam se kam 1 baar</strong> chalta hai).</li>
+            <li><strong>Jump:</strong> <code>break</code> (innermost loop/switch exit), <code>continue</code> (current iteration skip), <code>return</code> (exit function), <code>goto</code> (jump to label).</li>
+          </ul>
+          <div class="example-box">
+            <span class="box-label">Example 1.14, 1.15 &amp; 1.16 — Loop Traces</span>
+            <p><strong>Ex 1.14:</strong> <code>for (i=1; i&lt;=100; i=i*2) printf("Hello");</code> → <code>i = 1, 2, 4, 8, 16, 32, 64</code> → <strong>7 times</strong>. General formula: <code>⌊log₂ n⌋ + 1</code>.</p>
+            <p><strong>Ex 1.15:</strong> <code>for(i=0;i&lt;n;i++) for(j=0;j&lt;i;j++) count++;</code> → <code>0+1+...+(n−1) = </code><strong><code>n(n−1)/2</code></strong>.</p>
+            <p><strong>Ex 1.16:</strong> <code>int n=1234, r=0; while(n&gt;0){ r=r*10+n%10; n/=10; }</code> → reverses digits:</p>
+            <div class="table-wrap" style="margin:8px 0">
+              <table>
+                <thead><tr><th>Iter</th><th>n (before)</th><th>n % 10</th><th>r (after)</th><th>n (after /=10)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>1234</td><td>4</td><td>4</td><td>123</td></tr>
+                  <tr><td>2</td><td>123</td><td>3</td><td>43</td><td>12</td></tr>
+                  <tr><td>3</td><td>12</td><td>2</td><td>432</td><td>1</td></tr>
+                  <tr><td>4</td><td>1</td><td>1</td><td><strong>4321</strong></td><td>0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ans-pill">✓ Ex 1.14: 7 · Ex 1.15: n(n−1)/2 · Ex 1.16: r = 4321</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1.7 PROCEDURES AND FUNCTIONS -->
+      <details class="chapter" id="sec-1-7" data-num="1.7" open>
+        <summary><span class="ch-badge">1.7</span> Procedures, Functions, Scope &amp; Storage Classes</summary>
+        <div class="chapter-body">
+          <h3>1.7.1 Parameter Passing</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>How It Works</th><th>Example / Key Fact</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Call by value</strong></td><td>Copy of actual parameter pass hoti hai; caller unchanged.</td><td>Default in C &amp; Java primitives.</td></tr>
+                <tr><td><strong>Call by reference</strong></td><td>Address pass hota hai; original variable badalta hai.</td><td>C++ <code>&amp;</code>; C simulates via pointers.</td></tr>
+                <tr><td><strong>Call by value-result</strong></td><td>Start mein copy-in, end mein copy-back.</td><td>Differs from reference under aliasing.</td></tr>
+                <tr><td><strong>Call by name</strong></td><td>Expression har use par re-evaluate hoti hai.</td><td>ALGOL 60.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.17 — swap(x, y) by Value</span>
+            <p><code>swap(x, y)</code> receives copies, so <code>main()</code> prints <strong><code>3 7</code></strong> (unchanged). Fix: pass addresses <code>swap(&amp;x, &amp;y)</code> using pointers.</p>
+          </div>
+
+          <h3>1.7.2 Scope, Lifetime &amp; Storage Classes</h3>
+          <p><strong>Scope</strong> = visibility; <strong>Lifetime</strong> = memory duration. <strong>Static (lexical) scoping</strong> (C, Java, Python) resolves names from program text; <strong>Dynamic scoping</strong> (early LISP) uses the active call stack.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Storage Class</th><th>Where Stored</th><th>Default Value</th><th>Lifetime</th></tr></thead>
+              <tbody>
+                <tr><td><code>auto</code></td><td>Stack</td><td>Garbage</td><td>Until block ends</td></tr>
+                <tr><td><code>register</code></td><td>CPU register (request)</td><td>Garbage</td><td>Until block ends</td></tr>
+                <tr><td><code>static</code></td><td>Data segment</td><td><strong>0</strong></td><td>Entire program</td></tr>
+                <tr><td><code>extern</code></td><td>Data segment</td><td><strong>0</strong></td><td>Entire program</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.18 — static Local Variable</span>
+            <p><code>void f(){ static int c=0; c++; printf("%d ", c); }</code> called 3 times → <strong><code>1 2 3</code></strong> (bina <code>static</code> ke <code>1 1 1</code> print hota).</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1.8 RECURSION -->
+      <details class="chapter" id="sec-1-8" data-num="1.8" open>
+        <summary><span class="ch-badge">1.8</span> Recursion &amp; Call Stack</summary>
+        <div class="chapter-body">
+          <p>Har recursive function mein 2 cheezein zaroori hain: <strong>(1) Base case</strong> (stops recursion) aur <strong>(2) Recursive case</strong> (moves toward base). Missing base case causes <strong>stack overflow</strong>. Data structure used: <strong>Stack</strong> (activation records). <strong>Tail recursion</strong> = last action is recursive call (optimizable to loop). <strong>Tower of Hanoi (n discs): <code>2ⁿ − 1</code> moves</strong>.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1.2 Call stack for fact(3)">
+              <defs>
+                <marker id="arrSt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+                </marker>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                <rect x="160" y="130" width="220" height="32" rx="6" fill="var(--panel2)" stroke="var(--muted)" stroke-width="1.5"/>
+                <text x="270" y="150" fill="var(--ink)">main() — bottom of stack</text>
+                <rect x="160" y="94" width="220" height="32" rx="6" fill="var(--quote)" stroke="var(--blue)" stroke-width="1.5"/>
+                <text x="270" y="114" fill="var(--blue)">fact(3): 3 * fact(2)</text>
+                <rect x="160" y="58" width="220" height="32" rx="6" fill="var(--quote)" stroke="var(--cyan)" stroke-width="1.5"/>
+                <text x="270" y="78" fill="var(--cyan)">fact(2): 2 * fact(1)</text>
+                <rect x="160" y="22" width="220" height="32" rx="6" fill="var(--panel2)" stroke="var(--green)" stroke-width="1.8"/>
+                <text x="270" y="42" fill="var(--green)">fact(1) = 1 — top of stack</text>
+                <path d="M 390 38 Q 450 56 392 74" fill="none" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrSt)"/>
+                <text x="455" y="60" fill="var(--green)" font-size="10.5">returns 1</text>
+                <path d="M 390 74 Q 450 92 392 110" fill="none" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrSt)"/>
+                <text x="455" y="96" fill="var(--green)" font-size="10.5">returns 2</text>
+                <path d="M 390 110 Q 450 128 392 146" fill="none" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrSt)"/>
+                <text x="455" y="132" fill="var(--green)" font-size="10.5">returns 6</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 1.2 — Activation records on the stack while computing fact(3) and unwinding return values.</div>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Examples 1.19, 1.20 &amp; 1.21</span>
+            <p><strong>Ex 1.19:</strong> <code>p(n)</code> prints <em>after</em> recursive call → <code>p(3)</code> prints <strong><code>1 2 3</code></strong> (before call → <code>3 2 1</code>).</p>
+            <p><strong>Ex 1.20 (Euclid GCD):</strong> <code>g(48,18) → g(18,12) → g(12,6) → g(6,0) = </code><strong><code>6</code></strong>.</p>
+            <p><strong>Ex 1.21 (fib(4) total calls):</strong> <code>C(0)=C(1)=1</code>, <code>C(n)=1+C(n−1)+C(n−2)</code> → <code>C(2)=3</code>, <code>C(3)=5</code>, <code>C(4)=</code><strong><code>9</code></strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1.9 POINTERS & DYNAMIC MEMORY -->
+      <details class="chapter" id="sec-1-9" data-num="1.9" open>
+        <summary><span class="ch-badge">1.9</span> Pointers &amp; Dynamic Memory</summary>
+        <div class="chapter-body">
+          <p><strong>Pointer</strong> woh variable hai jo kisi dusre variable ka <strong>memory address</strong> store karta hai. <code>&amp;x</code> = address-of, <code>*p</code> = dereference. Pointer arithmetic scaled hoti hai: agar <code>p = 1000</code> aur <code>int = 4B</code>, toh <code>p + 1 = 1004</code>. <code>a[i] ≡ *(a + i)</code>. Do pointers minus karne par <strong>element count</strong> milta hai, bytes nahi!</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pointer / Bug Type</th><th>Simple Hinglish Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Null pointer</strong></td><td>Points to nothing (<code>NULL</code>).</td></tr>
+                <tr><td><strong>Wild pointer</strong></td><td>Uninitialized pointer (holds random garbage address).</td></tr>
+                <tr><td><strong>Dangling pointer</strong></td><td>Freed/deallocated memory ka address abhi bhi hold karta hai.</td></tr>
+                <tr><td><strong>Memory leak</strong></td><td>Heap memory allocate ki, par <code>free()</code> karna bhool gaye.</td></tr>
+                <tr><td><strong><code>void *</code> pointer</strong></td><td>Generic pointer; dereference karne se pehle cast karna zaroori hai.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.22 &amp; 1.23</span>
+            <p><strong>Ex 1.22:</strong> <code>int a[]={10,20,30,40}; int *p=a; p+=2; printf("%d", *p);</code> → <code>p</code> points to <code>a[2]</code> → <strong><code>30</code></strong>.</p>
+            <p><strong>Ex 1.23:</strong> <code>int x=10, *p=&amp;x, **q=&amp;p; **q=20; printf("%d", x);</code> → double dereference modifies <code>x</code> → <strong><code>20</code></strong>.</p>
+          </div>
+          <h3>1.9.1 Dynamic Memory &amp; C Memory Layout</h3>
+          <p>Heap functions: <code>malloc(n)</code> (uninitialized), <code>calloc(k, n)</code> (<strong>zero-initialized</strong>), <code>realloc</code> (resize), <code>free</code> (release).</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 640 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C program running memory layout">
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <text x="48" y="18" fill="var(--muted)" font-size="9.5">Low Addr</text>
+                <text x="592" y="18" fill="var(--muted)" font-size="9.5">High Addr</text>
+                <rect x="14" y="28" width="94" height="46" rx="7" fill="var(--panel2)" stroke="var(--blue)" stroke-width="1.5"/><text x="61" y="55" fill="var(--blue)">Code / Text</text>
+                <rect x="112" y="28" width="88" height="46" rx="7" fill="var(--panel2)" stroke="var(--cyan)" stroke-width="1.5"/><text x="156" y="55" fill="var(--cyan)">Init Data</text>
+                <rect x="204" y="28" width="66" height="46" rx="7" fill="var(--panel2)" stroke="var(--gold)" stroke-width="1.5"/><text x="237" y="55" fill="var(--gold)">BSS</text>
+                <rect x="274" y="28" width="110" height="46" rx="7" fill="var(--quote)" stroke="var(--green)" stroke-width="1.6"/><text x="329" y="50" fill="var(--green)">Heap →</text><text x="329" y="65" fill="var(--muted)" font-size="9">grows UP</text>
+                <rect x="388" y="28" width="120" height="46" rx="7" fill="var(--panel)" stroke="var(--line)" stroke-dasharray="4 3"/><text x="448" y="55" fill="var(--muted)">Free Space</text>
+                <rect x="512" y="28" width="114" height="46" rx="7" fill="var(--quote)" stroke="var(--coral)" stroke-width="1.6"/><text x="569" y="50" fill="var(--coral)">← Stack</text><text x="569" y="65" fill="var(--muted)" font-size="9">grows DOWN</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Typical running C program memory layout from low to high address.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1.10 ABSTRACTION & HIGHER-ORDER FUNCTIONS -->
+      <details class="chapter" id="sec-1-10" data-num="1.10" open>
+        <summary><span class="ch-badge">1.10</span> Abstraction &amp; Higher-Order Functions</summary>
+        <div class="chapter-body">
+          <p><strong>Data abstraction</strong> = ADT (e.g., Stack with <code>push/pop</code> hides internal storage). <strong>Control abstraction</strong> = functions, loops, iterators. Modern compilers remove call overhead via <strong>inlining</strong>.</p>
+          <p><strong>Higher-order functions</strong> take or return functions: <code>map</code>, <code>filter</code>, <code>reduce</code>. Python: <code>list(map(lambda x: x*x, [1,2,3])) → [1, 4, 9]</code>.</p>
+          <p><strong>Imperative</strong> changes state via assignment (<code>x = x + 1</code>); <strong>Purely functional</strong> avoids mutation &amp; side effects (same input → always same output).</p>
+        </div>
+      </details>
+
+      <!-- 1.11 OBJECT-ORIENTED PROGRAMMING -->
+      <details class="chapter" id="sec-1-11" data-num="1.11" open>
+        <summary><span class="ch-badge">1.11</span> Object-Oriented Programming &amp; Exceptions</summary>
+        <div class="chapter-body">
+          <p><strong>Class</strong> = blueprint; <strong>Object</strong> = instance.</p>
+<pre><code><span class="kw">class</span> <span class="ty">Account</span> {
+<span class="kw">private</span>: <span class="ty">double</span> balance;
+<span class="kw">public</span>:
+    <span class="ty">Account</span>(<span class="ty">double</span> b) { balance = b; }
+    <span class="ty">void</span> deposit(<span class="ty">double</span> x) { balance += x; }
+    <span class="ty">double</span> get() { <span class="kw">return</span> balance; }
+};
+<span class="ty">Account</span> a(<span class="nu">1000</span>); a.deposit(<span class="nu">500</span>); <span class="cm">// a.get() returns 1500</span></code></pre>
+          <div class="diagram-box">
+            <svg viewBox="0 0 740 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OOP Four Pillars and Diamond Problem">
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="14" y="18" width="114" height="40" rx="8" fill="var(--quote)" stroke="var(--blue)"/><text x="71" y="42" fill="var(--blue)">Encapsulation</text>
+                <rect x="138" y="18" width="106" height="40" rx="8" fill="var(--panel2)" stroke="var(--cyan)"/><text x="191" y="42" fill="var(--cyan)">Abstraction</text>
+                <rect x="14" y="70" width="114" height="40" rx="8" fill="var(--panel2)" stroke="var(--green)"/><text x="71" y="94" fill="var(--green)">Inheritance</text>
+                <rect x="138" y="70" width="106" height="40" rx="8" fill="var(--quote)" stroke="var(--coral)"/><text x="191" y="94" fill="var(--coral)">Polymorphism</text>
+
+                <!-- Diamond Problem -->
+                <text x="515" y="16" fill="var(--muted)" font-size="10">Diamond Problem (C++: virtual base | Java: interfaces)</text>
+                <circle cx="515" cy="36" r="14" fill="var(--blue)"/><text x="515" y="40" fill="#fff">A</text>
+                <line x1="504" y1="45" x2="466" y2="62" stroke="var(--ink)" stroke-width="1.5"/>
+                <line x1="526" y1="45" x2="564" y2="62" stroke="var(--ink)" stroke-width="1.5"/>
+                <circle cx="458" cy="70" r="14" fill="var(--cyan)"/><text x="458" y="74" fill="#061a24">B</text>
+                <circle cx="572" cy="70" r="14" fill="var(--cyan)"/><text x="572" y="74" fill="#061a24">C</text>
+                <line x1="468" y1="80" x2="504" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
+                <line x1="562" y1="80" x2="526" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
+                <circle cx="515" cy="106" r="14" fill="var(--coral)"/><text x="515" y="110" fill="#fff">D</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">OOP Four Pillars &amp; Multiple-Inheritance Diamond Problem.</div>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.24 — C++ Virtual Function (Run-time Polymorphism)</span>
+            <p><code>A *p = new B(); p-&gt;show();</code> prints <strong><code>B</code></strong> when <code>show()</code> is <code>virtual</code> (dynamic binding). Without <code>virtual</code>, it prints <strong><code>A</code></strong>.</p>
+          </div>
+          <p><strong>Key OOP terms:</strong> Constructor (base → derived), Destructor (derived → base), <code>this</code> (current object), <code>static</code> member (shared by all objects), Abstract class (cannot instantiate), <strong>Aggregation</strong> (weak "has-a") vs <strong>Composition</strong> (strong "has-a"). <strong>Exceptions:</strong> <code>try</code>, <code>catch/except</code>, <code>finally</code>. Java: <em>checked</em> (<code>IOException</code>, compile-time) vs <em>unchecked</em> (<code>NullPointerException</code>).</p>
+        </div>
+      </details>
+
+      <!-- 1.12 LOOP INVARIANTS & INDUCTION -->
+      <details class="chapter" id="sec-1-12" data-num="1.12" open>
+        <summary><span class="ch-badge">1.12</span> Loop Invariants &amp; Induction</summary>
+        <div class="chapter-body">
+          <div class="def-box">
+            <span class="box-label">Loop Invariant</span>
+            <p>A condition that is true before the loop begins and remains true after every iteration. Proof steps: <strong>(1) Initialisation</strong>, <strong>(2) Maintenance</strong>, <strong>(3) Termination</strong>.</p>
+          </div>
+          <div class="example-box">
+            <span class="box-label">Example 1.25 — Sum Loop Invariant</span>
+            <p><code>s=0; for(i=0; i&lt;n; i++) s=s+a[i];</code> → Invariant: <code>s = a[0] + ... + a[i−1]</code>. Initially <code>i=0, s=0</code>; each step adds <code>a[i]</code>; at termination <code>i=n</code> ⇒ sum of all elements.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1.13 PROGRAMMING LANGUAGE CONCEPTS -->
+      <details class="chapter" id="sec-1-13" data-num="1.13" open>
+        <summary><span class="ch-badge">1.13</span> Language Paradigms, Types &amp; Lambda Calculus</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Paradigm</th><th>Idea &amp; Examples</th><th>Gen</th><th>Level</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Imperative</strong></td><td>State-changing commands: C, Pascal, FORTRAN</td><td>1GL / 2GL</td><td>Machine / Assembly</td></tr>
+                <tr><td><strong>OOP</strong></td><td>Objects + messages: C++, Java, Python, Smalltalk</td><td>3GL</td><td>High-level (C, Java)</td></tr>
+                <tr><td><strong>Functional</strong></td><td>Pure function application: LISP, Scheme, ML, Haskell</td><td>4GL</td><td>SQL / app languages</td></tr>
+                <tr><td><strong>Logic / Decl.</strong></td><td>Facts &amp; rules / <em>what</em> not <em>how</em>: Prolog, SQL, HTML</td><td>5GL</td><td>AI / logic (Prolog)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Type systems:</strong> Static (C, C++, Java) vs Dynamic (Python, JS); Strong vs Weak (JS <code>"5"+1 = "51"</code>); Type inference (Haskell, ML, C++ <code>auto</code>). <strong>Liskov Substitution Principle</strong> = subtyping. <strong>Cardelli &amp; Wegner:</strong> <em>Ad hoc</em> (overloading, coercion) vs <em>Universal</em> (parametric = generics/templates, inclusion = subtyping).</p>
+          <h3>1.13.4 Lambda Calculus (Alonzo Church, 1930s)</h3>
+          <p>Turing complete. 3 forms: variable <code>x</code>, abstraction <code>λx. M</code>, application <code>(M N)</code>. Rewriting rules: <strong>α-conversion</strong> (rename bound var), <strong>β-reduction</strong> (apply/substitute: <code>(λx. x+1) 5 → 6</code>), <strong>η-conversion</strong> (<code>λx. (f x) ≡ f</code>).</p>
+          <div class="example-box">
+            <span class="box-label">Example 1.26 — Reduce (λx. λy. x) a b</span>
+            <p>Apply to <code>a</code>: <code>(λy. a) b</code> → apply to <code>b</code>: <strong><code>a</code></strong> (Church encoding of <strong>TRUE</strong>).</p>
+          </div>
+          <p><strong>Virtual Machines:</strong> Java source → bytecode → <strong>JVM + JIT compiler</strong> ("write once, run anywhere" + GC). .NET uses <strong>CLR</strong>.</p>
+        </div>
+      </details>
+
+      <!-- 1.14 SUMMARY (ALL 35 POINTS) -->
+      <details class="chapter" id="sec-1-14" data-num="1.14" open>
+        <summary><span class="ch-badge">1.14</span> Summary — All 35 Rapid-Fire Points</summary>
+        <div class="chapter-body">
+          <div class="table-wrap"><table id="summary35"><thead><tr><th>#</th><th>Key Fact</th><th>#</th><th>Key Fact</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </details>
+
+      <!-- 1.16 EXAM HOTSPOTS (ALL 13 ROWS) -->
+      <details class="chapter" id="sec-1-16" data-num="1.16" open>
+        <summary><span class="ch-badge">1.16</span> Exam Hotspots — Night-Before Revision (13 Topics)</summary>
+        <div class="chapter-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Topic</th><th>Important Point (Expected Question)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Number systems</strong></td><td>Binary, octal, hex conversions; n-bit 2's comp range −2ⁿ⁻¹ to 2ⁿ⁻¹−1 (8-bit: −128 to 127); 1 zero in 2's comp, 2 in 1's comp.</td></tr>
+                <tr><td>2</td><td><strong>IEEE 754</strong></td><td>Single: 1 sign, 8 exp, 23 mantissa, bias 127; Double: 11 exp, 52 mantissa, bias 1023.</td></tr>
+                <tr><td>3</td><td><strong>Character codes</strong></td><td>ASCII 'A'=65, 'a'=97, '0'=48; Unicode / UTF-8 for all scripts.</td></tr>
+                <tr><td>4</td><td><strong>Data types &amp; mem</strong></td><td>Union size = largest member (aligned); struct includes padding; contiguous arrays; a[i] ≡ *(a+i).</td></tr>
+                <tr><td>5</td><td><strong>Operators</strong></td><td>Precedence &amp; associativity; pre vs post inc; short-circuit &amp;&amp; and ||; integer division truncates.</td></tr>
+                <tr><td>6</td><td><strong>Control flow</strong></td><td>do-while exit-controlled (runs ≥1); break vs continue; switch fall-through.</td></tr>
+                <tr><td>7</td><td><strong>Param passing</strong></td><td>C uses call by value; ref via pointers; Java passes object refs by value.</td></tr>
+                <tr><td>8</td><td><strong>Recursion</strong></td><td>Needs base case; uses stack; missing base → stack overflow; tail recursion optimizable.</td></tr>
+                <tr><td>9</td><td><strong>Pointers</strong></td><td>Dangling, null, wild, memory leak; malloc vs calloc (zero-init); heap allocation.</td></tr>
+                <tr><td>10</td><td><strong>OOP</strong></td><td>4 pillars; overloading compile-time, overriding run-time; abstract class w/ pure virtual fn.</td></tr>
+                <tr><td>11</td><td><strong>Paradigms</strong></td><td>Imperative (C), OOP (Java), Functional (LISP, Haskell), Logic (Prolog), Declarative (SQL); lambda calculus (Church).</td></tr>
+                <tr><td>12</td><td><strong>Correctness</strong></td><td>Loop invariant: init, maintenance, termination; proof by induction.</td></tr>
+                <tr><td>13</td><td><strong>Translation</strong></td><td>Compiler vs interpreter; Java → bytecode → JVM; linker &amp; loader.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE PRACTICE LAB (50 QUESTIONS: 30 BOOK + 20 BONUS) -->
+      <details class="chapter" id="practice-lab" data-num="50Q" open>
+        <summary><span class="ch-badge">50Q</span> Interactive Practice Lab (30 Book MCQs + 20 Bonus BHEL Practice)</summary>
+        <div class="chapter-body">
+          <div class="quiz-controls">
+            <div class="quiz-filters" id="quizFilters">
+              <button class="quiz-chip active" data-qf="all" type="button">All (50)</button>
+              <button class="quiz-chip" data-qf="book" type="button">Book MCQs (30)</button>
+              <button class="quiz-chip" data-qf="bonus" type="button">Bonus Practice (20)</button>
+              <button class="quiz-chip" data-qf="wrong" type="button">Wrong</button>
+              <button class="quiz-chip" data-qf="unanswered" type="button">Unanswered</button>
+            </div>
+            <div class="quiz-stats" id="quizStats">Score: 0 / 0 attempted</div>
+            <button class="quiz-btn" id="quizReset" type="button">Reset Score</button>
+          </div>
+          <div class="quiz-grid" id="quizGrid"></div>
+        </div>
+      </details>
+
+    </div><!-- /#content -->
+
+    <div class="no-results" id="noResults">No matching section found. Try keywords like <strong>IEEE</strong>, <strong>pointer</strong>, <strong>lambda</strong>, or <strong>static</strong>.</div>
+    <div class="footer">BHEL Technical Exam · CS/IT · Chapter 1: Introduction to Computer Programming · 100% Offline Companion</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const KEY_THEME = 'bhel_cp1_theme';
+  const KEY_QUIZ  = 'bhel_cp1_quiz_v1';
+
+  // 1. THEME
+  const root = document.documentElement;
+  try { const t = localStorage.getItem(KEY_THEME); if(t === 'dark' || t === 'light') root.dataset.theme = t; } catch(e){}
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(KEY_THEME, next); } catch(e){}
+  });
+
+  // 2. LIVE TOOL 1: BASE CONVERTER & 8-BIT 2'S COMPLEMENT
+  const convDec = document.getElementById('convDec');
+  const convOut = document.getElementById('convOut');
+  function updateConv(){
+    const n = parseInt(convDec.value, 10);
+    if(isNaN(n)){ convOut.textContent = 'Please enter a valid integer.'; return; }
+    const abs = Math.abs(n);
+    const bin = (n < 0 ? '-' : '') + abs.toString(2);
+    const oct = (n < 0 ? '-' : '') + abs.toString(8);
+    const hex = (n < 0 ? '-' : '') + abs.toString(16).toUpperCase();
+    let html = `Binary: <strong>${bin}₂</strong> &nbsp;|&nbsp; Octal: <strong>${oct}₈</strong> &nbsp;|&nbsp; Hex: <strong>${hex}₁₆</strong><br>`;
+    if(n >= -128 && n <= 127){
+      const pad8 = (v) => v.toString(2).padStart(8,'0');
+      const mag7 = abs.toString(2).padStart(7,'0');
+      const signMag = n === 0 ? '00000000 (+0) / 10000000 (-0)' : (n < 0 ? '1' + mag7 : '0' + mag7);
+      const ones = n >= 0 ? pad8(n) : pad8(abs ^ 0xFF);
+      const twos = pad8(n & 0xFF);
+      html += `8-bit Sign-Mag: <strong>${signMag}</strong> &nbsp;|&nbsp; 1's Comp: <strong>${ones}</strong> &nbsp;|&nbsp; 2's Comp: <strong>${twos}</strong>`;
+      if(n < 0 && n >= -127){
+        html += `<br><em>Steps:</em> +${abs} = ${pad8(abs)} → invert = ${ones} → +1 = <strong>${twos}</strong>`;
+      }
+    } else {
+      html += `<span style="color:var(--coral)">⚠ Out of 8-bit signed 2's complement range (−128 to +127).</span>`;
+    }
+    convOut.innerHTML = html;
+  }
+  convDec.addEventListener('input', updateConv);
+  updateConv();
+
+  // 3. LIVE TOOL 2: 2D ARRAY ADDRESS CALCULATOR
+  const arrIds = ['arrOrder','arrB','arrW','arrM','arrN','arrLR','arrLC','arrI','arrJ'];
+  function updateArr(){
+    const ord = document.getElementById('arrOrder').value;
+    const B = +document.getElementById('arrB').value || 0;
+    const w = +document.getElementById('arrW').value || 1;
+    const m = +document.getElementById('arrM').value || 1;
+    const n = +document.getElementById('arrN').value || 1;
+    const LR = +document.getElementById('arrLR').value || 0;
+    const LC = +document.getElementById('arrLC').value || 0;
+    const i = +document.getElementById('arrI').value || 0;
+    const j = +document.getElementById('arrJ').value || 0;
+    const out = document.getElementById('arrOut');
+    if(ord === 'row'){
+      const idx = (i - LR) * n + (j - LC);
+      out.innerHTML = `Row-Major: <code>${B} + [(${i}−${LR})×${n} + (${j}−${LC})] × ${w}</code> = ${B} + ${idx}×${w} = <strong>${B + idx*w}</strong>`;
+    } else {
+      const idx = (j - LC) * m + (i - LR);
+      out.innerHTML = `Column-Major: <code>${B} + [(${j}−${LC})×${m} + (${i}−${LR})] × ${w}</code> = ${B} + ${idx}×${w} = <strong>${B + idx*w}</strong>`;
+    }
+  }
+  arrIds.forEach(id => document.getElementById(id).addEventListener('input', updateArr));
+  updateArr();
+
+  // 4. SUMMARY 35 POINTS
+  const sum35 = [
+    '1 byte = 8 bits; 1 nibble = 4 bits.','Range of 8-bit 2\'s complement: −128 to +127.',
+    'Number of zeros in 2\'s complement: one.','ASCII \'A\' = 65 and \'a\' = 97.',
+    'IEEE 754 single precision exponent bias: 127.','Size of union = largest member (aligned).',
+    'Array elements stored in contiguous memory.','Default parameter passing in C: call by value.',
+    'Exit-controlled loop: do-while.','continue skips rest of current iteration.',
+    'Data structure for recursion: stack.','Recursion without base case: stack overflow.',
+    'a[i] is equivalent to *(a + i).','Pointer to freed memory: dangling pointer.',
+    'calloc initialises memory to zero.','Dynamic memory comes from: heap.',
+    'Wrapping data & methods together: encapsulation.','Function overloading: compile-time polymorphism.',
+    'Function overriding: run-time polymorphism.','Java multiple inheritance via: interfaces (not classes).',
+    'Class with pure virtual function: abstract class.','Lambda calculus introduced by: Alonzo Church.',
+    'Applying a lambda function: β-reduction.','Prolog belongs to: logic programming paradigm.',
+    'LISP and Haskell are: functional languages.','SQL is a: declarative (4GL) language.',
+    'Python is: dynamically and strongly typed.','Java source compiles into: bytecode.',
+    'Runs Java bytecode: JVM.','Scoping in C and Java: static (lexical).',
+    'Tower of Hanoi (n discs): 2ⁿ − 1 moves.','Combines object files: linker.',
+    'Takes function as argument: higher-order function.','True before & after every iteration: loop invariant.',
+    'Liskov Substitution Principle relates to: subtyping.'
+  ];
+  const tb35 = document.querySelector('#summary35 tbody');
+  for(let i=0;i<18;i++){
+    const tr = document.createElement('tr');
+    const r = sum35[i+18];
+    tr.innerHTML = `<td class="num"><strong>${i+1}</strong></td><td>${sum35[i]}</td>` +
+      (r ? `<td class="num"><strong>${i+19}</strong></td><td>${r}</td>` : '<td></td><td></td>');
+    tb35.appendChild(tr);
+  }
+
+  // 5. ALL 50 INTERACTIVE MCQs (30 Book + 20 Bonus)
+  const quizData = [
+    {id:'MCQ 1',g:'book',t:'Operators',q:'What is the output of printf("%d", 10/3*3); in C?',o:['10','9','9.99','3'],a:1,e:'Integer division 10/3 = 3 hota hai, phir 3 × 3 = 9.'},
+    {id:'MCQ 2',g:'book',t:'Number Sys',q:'Range of a 16-bit signed (2\'s complement) integer is:',o:['−32767 to 32767','0 to 65535','−32768 to 32767','−65536 to 65535'],a:2,e:'Formula: −2¹⁵ to 2¹⁵ − 1 = −32768 to 32767.'},
+    {id:'MCQ 3',g:'book',t:'Loops',q:'Which loop executes its body at least once?',o:['for','while','do-while','nested for'],a:2,e:'do-while exit-controlled loop hai — condition body ke baad check hoti hai.'},
+    {id:'MCQ 4',g:'book',t:'Bitwise',q:'Value of 5 ^ 3 in C is:',o:['125','6','8','2'],a:1,e:'XOR: 101 ^ 011 = 110 = 6.'},
+    {id:'MCQ 5',g:'book',t:'Types',q:'sizeof(char) in C is always:',o:['1','2','4','Depends on compiler'],a:0,e:'C standard ke hisab se sizeof(char) hamesha 1 byte hota hai.'},
+    {id:'MCQ 6',g:'book',t:'Pointers',q:'If int *p holds 2000 and int is 4 bytes, p+3 is:',o:['2003','2012','2006','2024'],a:1,e:'Pointer arithmetic scaled hoti hai: 2000 + 3 × 4 = 2012.'},
+    {id:'MCQ 7',g:'book',t:'Syntax',q:'Which is NOT a valid C identifier?',o:['_count','count1','1count','Count'],a:2,e:'Identifier kabhi digit se start nahi ho sakta.'},
+    {id:'MCQ 8',g:'book',t:'Functions',q:'Parameter passing method in which changes inside the function affect the caller:',o:['Call by value','Call by reference','Call by constant','Call by copy'],a:1,e:'Original address pass hota hai, isliye caller ki value badal jaati hai.'},
+    {id:'MCQ 9',g:'book',t:'Recursion',q:'Data structure used to implement recursion is:',o:['Queue','Stack','Heap','Tree'],a:1,e:'Activation records call stack par push/pop hote hain.'},
+    {id:'MCQ 10',g:'book',t:'Operators',q:'Output of int x=7; x = x++ * 0 + x; (exam left-to-right convention):',o:['7','8','0','15'],a:1,e:'Exam convention: x++ gives 7 (x becomes 8); 7×0 + 8 = 8. (Exam Trap: strict C standard mein yeh Undefined Behavior hai kyunki bina sequence point x modify aur read ho raha hai!)'},
+    {id:'MCQ 11',g:'book',t:'OOP',q:'Which feature allows one function name with different parameter lists?',o:['Overriding','Overloading','Inheritance','Encapsulation'],a:1,e:'Function overloading compile-time polymorphism hai.'},
+    {id:'MCQ 12',g:'book',t:'OOP',q:'A class that cannot be instantiated is:',o:['Final class','Static class','Abstract class','Friend class'],a:2,e:'Abstract class mein kam se kam 1 pure virtual / abstract method hota hai.'},
+    {id:'MCQ 13',g:'book',t:'Paradigms',q:'Which of these is a purely functional language?',o:['C','Haskell','Java','Pascal'],a:1,e:'Haskell pure functional language hai (no side effects).'},
+    {id:'MCQ 14',g:'book',t:'Lambda',q:'In lambda calculus, (λx. x × x) 3 reduces to:',o:['3','6','9','x × x'],a:2,e:'β-reduction x ki jagah 3 substitute karta hai: 3 × 3 = 9.'},
+    {id:'MCQ 15',g:'book',t:'Types',q:'Which language checks types at run time?',o:['C','Java','Python','Pascal'],a:2,e:'Python dynamically typed language hai.'},
+    {id:'MCQ 16',g:'book',t:'OOP',q:'In Java, multiple inheritance is achieved using:',o:['Classes','Interfaces','Packages','Abstract classes'],a:1,e:'Ek Java class multiple interfaces implement kar sakti hai.'},
+    {id:'MCQ 17',g:'book',t:'Memory',q:'Memory allocated by malloc comes from:',o:['Stack','Heap','Code segment','Registers'],a:1,e:'Dynamic memory hamesha Heap se milti hai.'},
+    {id:'MCQ 18',g:'book',t:'Pointers',q:'A pointer pointing to a deallocated memory location is:',o:['Null pointer','Void pointer','Dangling pointer','Wild pointer'],a:2,e:'Memory free ho chuki hai par pointer abhi bhi uska purana address hold kar raha hai.'},
+    {id:'MCQ 19',g:'book',t:'Recursion',q:'Number of moves to solve Tower of Hanoi with 5 discs:',o:['25','31','32','15'],a:1,e:'Formula: 2ⁿ − 1 = 2⁵ − 1 = 31.'},
+    {id:'MCQ 20',g:'book',t:'Storage',q:'Default value of a static int variable in C is:',o:['Garbage','1','0','−1'],a:2,e:'Static aur global variables automatically 0 se initialize hote hain.'},
+    {id:'MCQ 21',g:'book',t:'Bitwise',q:'Output of printf("%d", 1 << 4); (PDF scan note: rendered near 144, exact op is 1 << 4):',o:['4','5','16','8'],a:2,e:'Left shift: 1 × 2⁴ = 16.'},
+    {id:'MCQ 22',g:'book',t:'OOP',q:'Which binds a function call at run time?',o:['Static binding','Early binding','Dynamic binding','Inline binding'],a:2,e:'Virtual functions dynamic (late) binding use karte hain.'},
+    {id:'MCQ 23',g:'book',t:'Languages',q:'Bytecode in Java is executed by:',o:['Compiler','JVM','Assembler','Linker'],a:1,e:'JVM bytecode ko interpret / JIT-compile karke chalata hai.'},
+    {id:'MCQ 24',g:'book',t:'Scope',q:'The scoping rule used by C is:',o:['Dynamic','Static (lexical)','Global only','None'],a:1,e:'C mein names program text ke nearest enclosing block se resolve hote hain.'},
+    {id:'MCQ 25',g:'book',t:'Structs',q:'Size of union { int a; char b[10]; double c; } (8-byte alignment):',o:['22','10','16','8'],a:2,e:'Largest member 10B, double alignment (multiple of 8) tak round up → 16B.'},
+    {id:'MCQ 26',g:'book',t:'Python',q:'Which is a mutable type in Python?',o:['tuple','str','list','int'],a:2,e:'Python list in-place modify ho sakti hai.'},
+    {id:'MCQ 27',g:'book',t:'Python',q:'"COMPUTER"[2:5] in Python gives:',o:['OMP','MPU','MPUT','OMPU'],a:1,e:'Indices 2, 3, 4 (5 excluded): M, P, U.'},
+    {id:'MCQ 28',g:'book',t:'Compiler',q:'Which phase of compilation produces tokens?',o:['Syntax analysis','Lexical analysis','Code generation','Semantic analysis'],a:1,e:'Lexical analyser (scanner) source code ko tokens mein todta hai.'},
+    {id:'MCQ 29',g:'book',t:'Correctness',q:'A condition that holds before and after every iteration of a loop is called:',o:['Base case','Loop invariant','Post-condition','Assertion error'],a:1,e:'Loop invariant se loop ki correctness prove hoti hai.'},
+    {id:'MCQ 30',g:'book',t:'Types',q:'Which is an example of parametric polymorphism?',o:['Function overloading','Templates / generics','Type coercion','Virtual functions'],a:1,e:'Templates/generics kisi bhi type ke liye uniformly kaam karte hain.'},
+    // 20 BONUS BHEL PRACTICE QUESTIONS
+    {id:'B1',g:'bonus',t:'Number Sys',q:'Convert (3A.4)₁₆ to binary:',o:['0011 1010 . 0100','0011 1100 . 0100','0010 1010 . 0010','0011 1010 . 0010'],a:0,e:'3=0011, A=1010, .4=0100 (decimal 58.25).'},
+    {id:'B2',g:'bonus',t:'Number Sys',q:'Which 8-bit 2\'s complement value has NO positive counterpart in 8-bit signed?',o:['−127','−128','−1','0'],a:1,e:'Range −128 to +127 hai, so −128 (10000000) ka positive counterpart 8 bits mein nahi aata.'},
+    {id:'B3',g:'bonus',t:'IEEE 754',q:'Convert IEEE 754 single-precision 0x41400000 to decimal:',o:['6.0','10.0','12.0','16.0'],a:2,e:'S=0, E=10000010(130 → exp=3), M=100... → 1.5 × 2³ = 12.0.'},
+    {id:'B4',g:'bonus',t:'ASCII',q:'What is \'d\' - \'a\' + \'A\' in C?',o:['\'C\' (67)','\'D\' (68)','\'E\' (69)','\'d\' (100)'],a:1,e:'\'d\'-\'a\' = 3; 65 + 3 = 68 = \'D\'.'},
+    {id:'B5',g:'bonus',t:'Arrays',q:'2D array A[1..5][2..6] (5×5), column-major, B=2000, w=4. Address of A[3][4]?',o:['2040','2044','2048','2052'],a:2,e:'2000 + [(4−2)×5 + (3−1)]×4 = 2000 + 12×4 = 2048.'},
+    {id:'B6',g:'bonus',t:'Strings',q:'char s[] = "BHEL"; char *p = "BHEL"; sizeof(s) vs sizeof(p) on 64-bit:',o:['4 and 4','5 and 8','4 and 8','5 and 4'],a:1,e:'s includes \'\\0\' (5 bytes); p is a 64-bit pointer (8 bytes).'},
+    {id:'B7',g:'bonus',t:'Structs',q:'struct X { char a; double b; char c; }; typical 64-bit size:',o:['10 bytes','16 bytes','20 bytes','24 bytes'],a:3,e:'1(a) + 7 pad + 8(b) + 1(c) + 7 pad = 24 bytes (reordered {double b; char a; char c;} = 16 bytes).'},
+    {id:'B8',g:'bonus',t:'Operators',q:'int a=0, b=5; if (a && ++b) b+=10; printf("%d", b);',o:['5','6','15','16'],a:0,e:'Short-circuit: a is false (0), so ++b execute hi nahi hota! Output: 5.'},
+    {id:'B9',g:'bonus',t:'Bitwise',q:'Value of ~5 in 2\'s complement:',o:['−4','−5','−6','5'],a:2,e:'Formula: ~x = −(x + 1) = −(5 + 1) = −6.'},
+    {id:'B10',g:'bonus',t:'Control',q:'int k=2; switch(k){ case 1: printf("A"); case 2: printf("B"); case 3: printf("C"); break; default: printf("D"); }',o:['B','BC','BCD','ABC'],a:1,e:'case 2 ke baad break nahi hai → fall-through to case 3 → prints BC.'},
+    {id:'B11',g:'bonus',t:'Loops',q:'int c=0; for(int i=16; i>=1; i/=2) c++; Value of c?',o:['4','5','6','3'],a:1,e:'i takes 16, 8, 4, 2, 1 → 5 iterations.'},
+    {id:'B12',g:'bonus',t:'Functions',q:'When the same variable x is passed twice f(x, x), call by value-result vs call by reference:',o:['Always identical','Can differ due to aliasing','Always fails compile','Same speed'],a:1,e:'Reference turant x modify karta hai; value-result end mein copy-back karta hai (aliasing difference).'},
+    {id:'B13',g:'bonus',t:'Scope',q:'Global x=10; f() returns x; g() declares local x=20 and calls f(). Output (Static / Dynamic):',o:['10 / 10','20 / 20','10 / 20','20 / 10'],a:2,e:'Static scoping sees global 10; Dynamic scoping sees caller g\'s local 20.'},
+    {id:'B14',g:'bonus',t:'Recursion',q:'void fun(int n){ if(n==0) return; printf("%d ", n); fun(n-1); printf("%d ", n); } for fun(3):',o:['3 2 1','1 2 3','3 2 1 1 2 3','1 2 3 3 2 1'],a:2,e:'Print before call (3 2 1) + print after unwind (1 2 3).'},
+    {id:'B15',g:'bonus',t:'Pointers',q:'int a[] = {10,20,30,40,50,60}; printf("%td", &a[5] - &a[1]);',o:['16','4','5','20'],a:1,e:'Pointer subtraction returns element distance (5 − 1 = 4), bytes nahi!'},
+    {id:'B16',g:'bonus',t:'Memory',q:'Which C function allocates zero-initialized heap memory for k elements of size n?',o:['malloc(k, n)','calloc(k, n)','realloc(k, n)','zalloc(k, n)'],a:1,e:'calloc(k, n) allocates and zero-initialises k items.'},
+    {id:'B17',g:'bonus',t:'OOP',q:'C++ constructor/destructor order for Derived d inheriting from Base:',o:['Base c → Derived c → Derived d → Base d','Derived c → Base c → Base d → Derived d','Base c → Derived c → Base d → Derived d','Random'],a:0,e:'Constructors base→derived chalte hain; destructors reverse order (derived→base).'},
+    {id:'B18',g:'bonus',t:'OOP',q:'How does C++ solve the multiple-inheritance Diamond Problem?',o:['Interfaces','Virtual base classes','Static methods','Final keyword'],a:1,e:'C++ virtual base classes se common base ki sirf 1 copy inherit hoti hai.'},
+    {id:'B19',g:'bonus',t:'Python',q:'list(filter(lambda x: x % 2 == 0, [1,2,3,4,5,6])):',o:['[1, 3, 5]','[2, 4, 6]','[True, False]','[4, 8, 12]'],a:1,e:'filter sirf even elements rakhta hai: [2, 4, 6].'},
+    {id:'B20',g:'bonus',t:'Lambda',q:'(λf. λx. f (f x)) (λy. y + 2) 3 reduces to:',o:['5','6','7','8'],a:2,e:'Church numeral 2 applies (+2) twice to 3: (3+2)+2 = 7.'}
+  ];
+
+  let qState = {};
+  try { qState = JSON.parse(localStorage.getItem(KEY_QUIZ) || '{}'); } catch(e){ qState = {}; }
+  let activeFilter = 'all';
+  const qGrid = document.getElementById('quizGrid');
+
+  function updateQuizStats(){
+    const keys = Object.keys(qState);
+    const correct = keys.filter(k => qState[k] === quizData.find(x => x.id === k)?.a).length;
+    document.getElementById('quizStats').textContent = `Score: ${correct} / ${keys.length} attempted`;
+  }
+  function saveQuiz(){ try { localStorage.setItem(KEY_QUIZ, JSON.stringify(qState)); } catch(e){} }
+
+  function renderQuiz(){
+    qGrid.innerHTML = '';
+    quizData.filter(q => {
+      if(activeFilter === 'book') return q.g === 'book';
+      if(activeFilter === 'bonus') return q.g === 'bonus';
+      if(activeFilter === 'wrong') return (q.id in qState) && qState[q.id] !== q.a;
+      if(activeFilter === 'unanswered') return !(q.id in qState);
+      return true;
+    }).forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-head"><span class="q-id ${q.g==='bonus'?'bonus':''}">${q.id}${q.g==='bonus'?' · Bonus':''}</span><span class="q-topic">${q.t}</span></div>` +
+        `<div class="q-text">${q.q}</div>`;
+      const opts = document.createElement('div');
+      opts.className = 'q-opts';
+      const ansDiv = document.createElement('div');
+      ansDiv.className = 'q-ans' + ((q.id in qState) ? ' show' : '');
+      ansDiv.innerHTML = `<strong>Answer: (${['a','b','c','d'][q.a]}) ${q.o[q.a]}</strong><br>${q.e}`;
+
+      q.o.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'q-opt';
+        btn.textContent = `${['a','b','c','d'][idx]}) ${optText}`;
+        if(q.id in qState){
+          if(idx === q.a) btn.classList.add('correct');
+          else if(idx === qState[q.id]) btn.classList.add('wrong');
+        }
+        btn.addEventListener('click', () => {
+          if(q.id in qState) return;
+          qState[q.id] = idx;
+          saveQuiz();
+          if(idx === q.a) btn.classList.add('correct');
+          else { btn.classList.add('wrong'); opts.children[q.a].classList.add('correct'); }
+          ansDiv.classList.add('show');
+          updateQuizStats();
+        });
+        opts.appendChild(btn);
+      });
+
+      const rev = document.createElement('button');
+      rev.type = 'button'; rev.className = 'q-reveal';
+      rev.textContent = ansDiv.classList.contains('show') ? 'Hide Answer & Why' : 'Show Answer & Why';
+      rev.addEventListener('click', () => {
+        const s = ansDiv.classList.toggle('show');
+        rev.textContent = s ? 'Hide Answer & Why' : 'Show Answer & Why';
+      });
+      card.appendChild(opts);
+      card.appendChild(rev);
+      card.appendChild(ansDiv);
+      qGrid.appendChild(card);
+    });
+    updateQuizStats();
+  }
+
+  document.querySelectorAll('.quiz-chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      activeFilter = ch.dataset.qf;
+      document.querySelectorAll('.quiz-chip').forEach(c => c.classList.toggle('active', c === ch));
+      renderQuiz();
+    });
+  });
+  document.getElementById('quizReset').addEventListener('click', () => {
+    qState = {}; saveQuiz(); renderQuiz();
+  });
+  renderQuiz();
+
+  // 6. SIDEBAR TOC & SCROLL SPY
+  const chapters = Array.from(document.querySelectorAll('#content > details.chapter'));
+  const tocLinks = [];
+  function fillToc(el){
+    chapters.forEach(ch => {
+      const a = document.createElement('a');
+      a.href = '#' + ch.id;
+      const num = ch.dataset.num;
+      const title = ch.querySelector('summary').textContent.replace(num, '').trim();
+      a.innerHTML = `<span class="num">${num}</span><span>${title}</span>`;
+      a.addEventListener('click', () => {
+        ch.open = true;
+        const m = document.querySelector('.mobile-toc details');
+        if(m && window.innerWidth <= 780) m.open = false;
+      });
+      el.appendChild(a);
+      tocLinks.push(a);
+    });
+  }
+  fillToc(document.getElementById('tocDesktop'));
+  fillToc(document.getElementById('tocMobile'));
+
+  // 7. COPY CODE BUTTONS
+  document.querySelectorAll('pre').forEach(pre => {
+    const code = pre.querySelector('code');
+    if(!code) return;
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = code.textContent; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); btn.textContent = 'Copied!'; }
+      catch(e){ btn.textContent = 'Select text'; }
+      document.body.removeChild(ta);
+      setTimeout(() => btn.textContent = 'Copy', 1200);
+    });
+    pre.appendChild(btn);
+  });
+
+  // 8. LIVE SEARCH, EXPAND/COLLAPSE & PRINT
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const searchMeta = document.getElementById('searchMeta');
+  const noResults = document.getElementById('noResults');
+  chapters.forEach(c => c.dataset.search = c.textContent.toLowerCase());
+
+  function runSearch(){
+    const q = searchInput.value.trim().toLowerCase();
+    searchClear.style.display = q ? 'block' : 'none';
+    let shown = 0;
+    chapters.forEach(c => {
+      const m = !q || c.dataset.search.includes(q);
+      c.style.display = m ? '' : 'none';
+      if(m){ shown++; if(q) c.open = true; }
+    });
+    searchMeta.style.display = q ? 'inline' : 'none';
+    searchMeta.textContent = `${shown}/${chapters.length}`;
+    noResults.style.display = shown ? 'none' : 'block';
+  }
+  searchInput.addEventListener('input', runSearch);
+  searchClear.addEventListener('click', () => { searchInput.value = ''; runSearch(); searchInput.focus(); });
+  document.getElementById('expandAll').addEventListener('click', () => chapters.forEach(c => c.open = true));
+  document.getElementById('collapseAll').addEventListener('click', () => chapters.forEach(c => c.open = false));
+  document.getElementById('printBtn').addEventListener('click', () => {
+    chapters.forEach(c => c.open = true);
+    window.print();
+  });
+
+  // 9. READING PROGRESS & SCROLL SPY
+  const pBar = document.getElementById('progressBar');
+  const readPct = document.getElementById('readPct');
+  function updateProgress(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0;
+    pBar.style.width = pct + '%';
+    readPct.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const idx = chapters.indexOf(entry.target);
+        tocLinks.forEach((a, i) => a.classList.toggle('active', i === idx || i === idx + chapters.length));
+      }
+    });
+  }, {rootMargin:'-15% 0px -75% 0px'});
+  chapters.forEach(c => obs.observe(c));
+})();
+</script>
+</body>
+</html>
